@@ -1,0 +1,21 @@
+{
+  "toplam": 6,
+  "kategoriler": {
+    "a_renk_hatasi": 0,
+    "b_cift_ici_hata": 1,
+    "c_yanlis_blob_grubu": 5
+  },
+  "grup": {
+    "sayili": 0,
+    "as": 1,
+    "resim": 5
+  },
+  "kartlar": {
+    "33": {"kod": "CK-002", "gercek": "clubs", "tahmin": "spades", "kategori": "c_yanlis_blob_grubu", "neden": "resim kartında sinek yerine figür içindeki 8 küçük koyu parça seçilmiş"},
+    "36": {"kod": "CQ-003", "gercek": "clubs", "tahmin": "spades", "kategori": "c_yanlis_blob_grubu", "neden": "resim kartında elbise üzerindeki 10 küçük siyah nokta seçilmiş"},
+    "108": {"kod": "HJ-004", "gercek": "hearts", "tahmin": "diamonds", "kategori": "c_yanlis_blob_grubu", "neden": "köşe kalpleriyle birlikte figür içindeki kırmızı parçalar seçilmiş"},
+    "112": {"kod": "HQ-002", "gercek": "hearts", "tahmin": "diamonds", "kategori": "c_yanlis_blob_grubu", "neden": "morfolojik kapama ile köşedeki Q harfi ve kalp birleşmiş"},
+    "144": {"kod": "SA-004", "gercek": "spades", "tahmin": "clubs", "kategori": "b_cift_ici_hata", "neden": "süslü maça asının iç deseni sağ kenarı girintili yapmış, sinek sanılmış"},
+    "148": {"kod": "SJ-005", "gercek": "spades", "tahmin": "clubs", "kategori": "c_yanlis_blob_grubu", "neden": "tek blob kuralıyla maça yerine figürün elbise parçası seçilmiş"}
+  }
+}

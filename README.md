@@ -2,48 +2,68 @@
 
 Üniversite **Görüntü İşleme** dersi projesi. İskambil kartı görüntülerinden simgeyi (`hearts`, `diamonds`, `spades`, `clubs`) yalnızca **klasik görüntü işleme yöntemleriyle** tanır.
 
-**Kullanılan yöntemler:** HSV renk uzayı, uyarlamalı/Otsu eşikleme, morfolojik açma-kapama, kontur analizi (`RETR_CCOMP`), dışbükey zarf (`convexHull`), dışbükeylik kusurları (`convexityDefects`), `approxPolyDP`, `minAreaRect`, Hu momentleri, radyal mesafe profili ve yerel tepe sayısı.  
+**Kullanılan yöntemler:** HSV renk uzayı, uyarlamalı/Otsu eşikleme, morfolojik açma-kapama, kontur analizi (`RETR_CCOMP`), dışbükey zarf (`convexHull`), dışbükeylik kusurları (`convexityDefects`), `approxPolyDP`, `minAreaRect`, Hu momentleri, radyal mesafe profili ve yerel tepe sayısı, perspektif dönüşümü (`cv2.warpPerspective`).  
 **Kullanılmayanlar:** Derin öğrenme, `sklearn`, YOLO veya hazır sınıflandırıcı yoktur; tüm karar kuralları ve eşikler elle belirlenmiştir.
+
+Proje hem [`kart_simge_tanima.py`](kart_simge_tanima.py) (`# %%` hücreli) hem de [`kart_simge_tanima.ipynb`](kart_simge_tanima.ipynb) (Jupyter Notebook, 43 hücre) biçimindedir.
 
 ---
 
 ## Yöntem Özeti
 
 1. **Vazgeçilen yöntem (sabit köşe ROI):** İlk incelemede kartların eğik, elde tutulan veya arka planlı olabildiği görüldü (`ciktilar/a2_roi_20kart.png`). Sabit köşe ROI'si 20 rastgele kartın ~9'unda simgeyi ıskaladığı için bırakıldı.
-2. **Aday blob + grup seçimi:** Tüm kartta kırmızı (`H ≤ 10` veya `H ≥ 170`, `S ≥ 110`, `V ≥ 60`) ve koyu (`V ≤ clip(0.6 * medyan(V), 80, 140)`) maskeleri birleştirilir. Kenara değen büyük zemin konturlarının iç delikleri de aday olarak alınır (`RETR_CCOMP`). Alan, en/boy oranı ve `solidity ≥ 0.70` filtresinden sonra benzer alanlı (`±%35`) en güçlü tekrar eden grup (`n² × ortalama alan`) seçilir.
-3. **Dönmeye dayanıklı özellikler ve karar:** Seçilen grubun medyan özellikleri hesaplanır.
-   - **Güven kontrolü:** Grup en az 2 blob içerip alan CV ≤ 0.225 ve solidity std ≤ 0.06 ise karar verilir; tek bloblu gruplarda (as kartları) sıkı alan/solidity şartı aranır. Aksi hâlde `"emin degil"` döner.
+2. **Aday blob + grup seçimi:** Tüm kartta kırmızı (`H ≤ 10` veya `H ≥ 170`, `S ≥ 110`, `V ≥ 60`) ve koyu (`V ≤ clip(0.6 * medyan(V), 80, 140)`) maskeleri birleştirilir. Kenara değen büyük zemin konturlarının iç delikleri de aday olarak alınır (`RETR_CCOMP`). Alan (`40–12000 px²`), en/boy oranı (`≤ 2.2`) ve `solidity ≥ 0.70` filtresinden sonra benzer alanlı (`±%35`) en güçlü tekrar eden grup (`n² × ortalama alan`) seçilir.
+3. **Dönmeye dayanıklı özellikler ve karar (`ESIKLER` dondurulmuş):**
+   - **Güven kontrolü:** Grup `≥ 2` blob içerip alan CV ≤ 0.225 ve solidity std ≤ 0.06 ise karar verilir; tek bloblu gruplarda sıkı şartlar (`2500 ≤ alan ≤ 12000`, `solidity ≥ 0.80`, resmin en büyük adayı) aranır. Aksi hâlde `"emin degil"` döner.
    - **Renk:** Blob içi kırmızı piksel oranı ≥ 0.5 → kırmızı grup (`hearts`/`diamonds`), değilse siyah grup (`spades`/`clubs`).
-   - **Şekil (kırmızı):** `hu3 > 3.33`, `tepe_say > 3.0`, `dikdortgen > 0.759` ölçütlerinden ≥1 tanesi sağlanırsa `diamonds`, değilse `hearts`.
-   - **Şekil (siyah):** `kusur_say > 3.5`, `cevre_oran > 1.131`, `kose > 11` ölçütlerinden ≥2 tanesi sağlanırsa `clubs`, değilse `spades`.
-4. **Bağımsız telefon fotoğrafı önişlemesi (`playing-cards-master`):** `V - 2*S` beyazlık skoru üzerinde Otsu + morfoloji + `approxPolyDP`/`minAreaRect` + `cv2.warpPerspective` ile kart 224×224'e gerdirilir.
+   - **Şekil (kırmızı):** `hu3 > 3.33`, `tepe_say > 3.0`, `dikdortgen > 0.759` ölçütlerinden ≥1 tanesi → `diamonds`, değilse `hearts`.
+   - **Şekil (siyah):** `kusur_say > 3.5`, `cevre_oran > 1.131`, `kose > 11` ölçütlerinden ≥2 tanesi → `clubs`, değilse `spades`.
+4. **Bağımsız telefon fotoğrafı önişlemesi (`playing-cards-master`, `KART_BULMA` dondurulmuş):** `V - 2*S` beyazlık skoru üzerinde Otsu + morfoloji + kademeli `approxPolyDP` (`0.02..0.06`) → `convexHull` → `minAreaRect` + gerekirse 2. geçiş + `cv2.warpPerspective` ile kart 224×224'e gerdirilir.
 
 ---
 
-## Kaggle TEST Sonuçları (donuk eşikler, tek çalıştırma)
+## Değerlendirme Sonuçları (donuk eşikler, tek çalıştırma)
 
-| Grup | Kart | Karar | Doğru | Kapsama | Karar verilenlerde doğruluk | Uçtan uca |
-|---|---:|---:|---:|---:|---:|---:|
-| **GENEL** | 260 | 191 | 164 | %73,46 | **%85,86** | %63,08 |
-| **Sayılı (2–10)** *(ana ölçüt)* | 180 | 141 | 127 | %78,33 | **%90,07** | %70,56 |
-| As *(güvenilmez, n<30)* | 20 | 15 | 12 | %75,00 | %80,00 | %60,00 |
-| Resim kartları (J, Q, K) | 60 | 35 | 25 | %58,33 | %71,43 | %41,67 |
+### Kaggle TEST (260 kart) vs Bağımsız DEĞERLENDİRME (`playing-cards-master`, 156 kart)
 
-Tüm grafikler ve ham JSON/CSV çıktıları [`ciktilar/`](ciktilar/) klasöründedir.
+| Ölçüt | Kaggle TEST (260) | Bağımsız DEĞERLENDİRME (156) |
+|---|---:|---:|
+| Kart bulunma oranı | — *(hazır 224×224)* | **%100,00** (156/156) |
+| Genel kapsama | %73,46 (191/260) | %65,38 (102/156) |
+| Genel doğruluk *(karar verilenlerde)* | %85,86 (164/191) | **%94,12** (96/102) |
+| Genel uçtan uca doğruluk | %63,08 (164/260) | %61,54 (96/156) |
+| **Sayılı kartlar doğruluk** *(ana ölçüt)* | **%90,07** (127/141) | **%100,00** (79/79) |
+| Sayılı kartlar kapsama / uçtan uca | %78,33 / %70,56 | %73,15 / %73,15 |
+| As kartları doğruluk *(n<30, GÜVENİLMEZ)* | %80,00 (12/15) | %85,71 (6/7) |
+| Resim kartları (J, Q, K) doğruluk | %71,43 (25/35) | %68,75 (11/16, *n<30*) |
+| `>=2 blob` kararı doğruluk | %85,31 (151/177) | %95,92 (94/98) |
+| `tek blob` kararı doğruluk *(n<30)* | %92,86 (13/14) | %50,00 (2/4) |
+
+### Kendi Kartlarım (`n=5`, gözlem amaçlı — istatistiksel olarak güvenilmez)
+- **3/3 sayılı kart doğru** (`diamonds_1.jpeg` 7♦, `clubs_1.jpg` 3♣, `clubs_2.jpg` 5♣).
+- **2/2 resim kartı yanlış** (`hearts_1.jpg` Q♥ → `diamonds`, düşük çözünürlüklü küçük köşe kalbi; `spades_1.jpg` K♠ → `clubs`, tek blob kuralıyla figür gövdesi seçilmiş).
+- Görsel: [`ciktilar/g_kendi_kartlarim.png`](ciktilar/g_kendi_kartlarim.png).
+
+---
+
+## Sınırlar ve Bilinen Hatalar
+
+- **Resim kartları (J, Q, K):** Figür içindeki elbise/yüz/süs desenleri pip grubunun önüne geçtiği için en zayıf gruptur (%68–%71).
+- **Tek blob (as) kuralı:** Mutlak alan sınırları (`2500–12000 px²`) desteye göre değişir; ayrıca süslü maça aslarında iç desen konturu girintili yapabilir.
+- **Kapsama–doğruluk ödünleşimi:** Güven filtresi doğruluğu yükseltir ama kartların %27–%35'inde `"emin degil"` döner (bağımsız testte `spades` kapsaması %39,02).
+- **Standart dışı renk/dokular:** Siyah zeminde beyaz/mavi/altın pip'li veya aşırı dokulu/yıpranmış parşömen kartlar renk ve şekil hatası üretir.
+- **Düşük çözünürlükte maça–sinek:** Küçük köşe sineklerinde yaprak girintileri bulanıklaşabilir.
 
 ---
 
 ## Kurulum ve Çalıştırma
 
-1. Bağımlılıkları kurun:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Veri setlerini proje köküne indirin (büyük oldukları için repoya dahil edilmemiştir):
-   - **Kaggle Cards Image Dataset Classification** → `archive/` (`train/`, `valid/`, `test/` klasörleri)
-   - **dip-course/playing-cards** → `playing-cards-master/img/`
-3. Kodu çalıştırın (VS Code / Jupyter'de `# %%` hücreleri hâlinde veya doğrudan):
-   ```bash
-   python kart_simge_tanima.py
-   ```
-   *(TEST kümesini ilk kez çalıştırmak için `TEST_CALISTIR=1` ortam değişkeni gerekir.)*
+```bash
+pip install -r requirements.txt
+python kart_simge_tanima.py
+```
+
+Veri setleri (büyük oldukları için repoya dahil edilmemiştir):
+- Kaggle *Cards Image Dataset Classification* → `archive/` (`train/`, `valid/`, `test/`)
+- `dip-course/playing-cards` → `playing-cards-master/img/`
+- *(İlk kez çalıştırmak için `TEST_CALISTIR=1` ve `F_DEG_CALISTIR=1` ortam değişkenleri kullanılır.)*

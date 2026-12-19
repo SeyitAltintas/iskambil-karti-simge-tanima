@@ -1059,6 +1059,8 @@ def bagimsiz_listele():
 
 F_GEL, F_DEG = bagimsiz_listele()
 print("playing-cards-master -> GELİŞTİRME (-001):", len(F_GEL), " DEĞERLENDİRME (diğerleri):", len(F_DEG))
+from collections import Counter as _C
+print("  nnn dağılımı (joker hariç 208 kart):", dict(sorted(_C(k[4] for k in F_GEL + F_DEG).items())))
 
 
 # %% Hücre 33: (f-1a) Etiket kontrolü: her takım harfi için 6 rastgele kod (toplam 24, sadece GELİŞTİRME)
@@ -1082,13 +1084,33 @@ plt.suptitle("(f-1a) Etiket kontrolü: dosya adındaki kod -> eşlenen takım (s
 kaydet("f1_etiket_kontrol.png")
 
 
-# %% Hücre 34: (f-1b) Kart bulma ve 224x224'e perspektif gerdirme (yeni önişleme, sadece bu veri seti için)
-F_UZUN_KENAR = 1000
-F_ALAN_MIN_ORAN = 0.05
+# %% Hücre 34: (f-1b) Kart bulma parametreleri (KART_BULMA sözlüğü) ve yardımcı fonksiyonlar
+KART_BULMA = dict(
+    UZUN_KENAR=1000,
+    BEYAZLIK_K_S=2.0,                # beyazlık skoru = V - 2.0 * S
+    ALAN_MIN_ORAN=0.05,              # ilk geçiş: kart alanı >= %5
+    ALAN_MAX_ORAN=0.75,              # ilk geçiş: kart alanı <= %75 (zemin elenir)
+    MORF_KAPAMA_1=15,
+    MORF_ACMA_1=7,
+    EPS_LIST=(0.02, 0.03, 0.04, 0.05, 0.06),  # kademeli approxPolyDP epsilonları
+    IKI_GECIS=True,                  # kenar ahşap oranı > eşik ise 224x224 üzerinde 2. geçiş
+    IKI_GECIS_AHSAP_ESIK=0.05,
+    ALAN_MIN_ORAN_2=0.40,
+    ALAN_MAX_ORAN_2=0.98,
+    MORF_KAPAMA_2=7,
+    MORF_ACMA_2=3,
+    KENAR_SERIT_PX=6,                # otomatik kesim kalitesi ölçütü: dış 6 px şerit
+    WARP_MOD="kare",                 # "kare" (224x224) -> Kaggle pip en/boy oranına daha yakın
+)
+KART_BULMA_DONDURULDU = dict(KART_BULMA)
+
+
+def kart_bulma_kontrol():
+    assert KART_BULMA == KART_BULMA_DONDURULDU, "KART_BULMA değiştirilmiş!"
+    print("kart_bulma_kontrol: kart bulma parametreleri dondurulduğu değerlerle aynı.")
 
 
 def koseleri_sirala(pts):
-    # 4 köşeyi sol-üst, sağ-üst, sağ-alt, sol-alt sırasına dizer; yatay kartı dikeye çevirir
     pts = np.array(pts, dtype=np.float32).reshape(4, 2)
     s = pts.sum(axis=1)
     f = np.diff(pts, axis=1).reshape(-1)
@@ -1098,111 +1120,320 @@ def koseleri_sirala(pts):
     return sirali
 
 
-def karti_kes_224(img):
-    # 1) uzun kenarı ~1000 px'e küçült
+def dort_kose_bul(c, eps_list=None):
+    if eps_list is None:
+        eps_list = KART_BULMA["EPS_LIST"]
+    cevre = cv2.arcLength(c, True)
+    for ep in eps_list:
+        yak = cv2.approxPolyDP(c, ep * cevre, True)
+        if len(yak) == 4 and cv2.isContourConvex(yak):
+            return koseleri_sirala(yak), "approx_kontur"
+    hull = cv2.convexHull(c)
+    h_cevre = cv2.arcLength(hull, True)
+    for ep in eps_list:
+        yak = cv2.approxPolyDP(hull, ep * h_cevre, True)
+        if len(yak) == 4 and cv2.isContourConvex(yak):
+            return koseleri_sirala(yak), "approx_hull"
+    return koseleri_sirala(cv2.boxPoints(cv2.minAreaRect(c))), "minAreaRect"
+
+
+def kart_kontur_bul(kucuk, alan_min_oran, alan_max_oran, kc, ko):
+    kh, kw = kucuk.shape[:2]
+    hsv = cv2.cvtColor(kucuk, cv2.COLOR_BGR2HSV)
+    skor = np.clip(hsv[:, :, 2].astype(np.float32) - KART_BULMA["BEYAZLIK_K_S"] * hsv[:, :, 1].astype(np.float32), 0, 255).astype(np.uint8)
+    skor = cv2.GaussianBlur(skor, (5, 5), 0)
+    _, bw = cv2.threshold(skor, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    bw = cv2.morphologyEx(bw, cv2.MORPH_CLOSE, np.ones((kc, kc), np.uint8))
+    bw = cv2.morphologyEx(bw, cv2.MORPH_OPEN, np.ones((ko, ko), np.uint8))
+    kt, _ = cv2.findContours(bw, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    aday = [c for c in kt if alan_min_oran * kh * kw <= cv2.contourArea(c) <= alan_max_oran * kh * kw]
+    return max(aday, key=cv2.contourArea) if aday else None
+
+
+def kenar_ahsap_orani(img224, serit=None):
+    # Dış şeritte kahverengi/ahşap benzeri piksel oranı (otomatik kesim kalitesi ölçütü)
+    if serit is None:
+        serit = KART_BULMA["KENAR_SERIT_PX"]
+    hsv = cv2.cvtColor(img224, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    skor = np.clip(v.astype(np.float32) - 2.0 * s.astype(np.float32), 0, 255)
+    ahsap = (h >= 8) & (h <= 35) & (s >= 45) & (skor < 80)
+    mask = np.zeros(img224.shape[:2], bool)
+    mask[:serit, :] = True; mask[-serit:, :] = True; mask[:, :serit] = True; mask[:, -serit:] = True
+    return float(np.mean(ahsap[mask]))
+
+
+def warp_kart(kucuk, koseler, mod="kare"):
+    if mod == "kare":
+        hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
+        return cv2.warpPerspective(kucuk, cv2.getPerspectiveTransform(koseler, hedef), (224, 224))
+    hedef = np.array([[0, 0], [159, 0], [159, 223], [0, 223]], dtype=np.float32)
+    w160 = cv2.warpPerspective(kucuk, cv2.getPerspectiveTransform(koseler, hedef), (160, 224))
+    med_renk = np.median(w160.reshape(-1, 3), axis=0).astype(np.uint8)
+    tuval = np.full((224, 224, 3), med_renk, dtype=np.uint8)
+    tuval[:, 32:192] = w160
+    return tuval
+
+
+def karti_kes_224(img, iki_gecis=None, mod=None):
+    if iki_gecis is None:
+        iki_gecis = KART_BULMA["IKI_GECIS"]
+    if mod is None:
+        mod = KART_BULMA["WARP_MOD"]
     h, w = img.shape[:2]
-    if max(h, w) > F_UZUN_KENAR:
-        olcek = F_UZUN_KENAR / max(h, w)
+    uk = KART_BULMA["UZUN_KENAR"]
+    if max(h, w) > uk:
+        olcek = uk / max(h, w)
         kucuk = cv2.resize(img, (int(w * olcek), int(h * olcek)), interpolation=cv2.INTER_AREA)
     else:
         kucuk = img.copy()
-    kh, kw = kucuk.shape[:2]
-    # 2) Beyazlık skoru (V - 2*S): beyaz kart yüksek V + düşük S olduğu için
-    #    hem kahverengi tahta masadan hem koyu zeminden Otsu ile temiz ayrılır.
-    hsv = cv2.cvtColor(kucuk, cv2.COLOR_BGR2HSV)
-    skor = np.clip(hsv[:, :, 2].astype(np.float32) - 2.0 * hsv[:, :, 1].astype(np.float32), 0, 255).astype(np.uint8)
-    skor = cv2.GaussianBlur(skor, (5, 5), 0)
-    _, bw = cv2.threshold(skor, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    bw = cv2.morphologyEx(bw, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
-    bw = cv2.morphologyEx(bw, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
-    konturlar, _ = cv2.findContours(bw, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    aday = [c for c in konturlar if F_ALAN_MIN_ORAN * kh * kw <= cv2.contourArea(c) <= 0.75 * kh * kw]
-    if not aday:
-        return None, kucuk, None, "uygun alanlı kart konturu yok (%5-%75)"
-    en_buyuk = max(aday, key=cv2.contourArea)
-    # 3) 4 köşe: approxPolyDP 4 köşe verirse onu, vermezse minAreaRect kutusunu al
-    cevre = cv2.arcLength(en_buyuk, True)
-    yak = cv2.approxPolyDP(en_buyuk, 0.03 * cevre, True)
-    if len(yak) == 4 and cv2.isContourConvex(yak):
-        koseler = koseleri_sirala(yak)
-        yontem = "approxPolyDP"
-    else:
-        koseler = koseleri_sirala(cv2.boxPoints(cv2.minAreaRect(en_buyuk)))
-        yontem = "minAreaRect"
-    # 4) 224x224 perspektif dönüşümü (Kaggle ile aynı boyut)
-    hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
-    M = cv2.getPerspectiveTransform(koseler, hedef)
-    kesilmis = cv2.warpPerspective(kucuk, M, (224, 224))
-    return kesilmis, kucuk, koseler, yontem
+    c = kart_kontur_bul(kucuk, KART_BULMA["ALAN_MIN_ORAN"], KART_BULMA["ALAN_MAX_ORAN"],
+                        KART_BULMA["MORF_KAPAMA_1"], KART_BULMA["MORF_ACMA_1"])
+    if c is None:
+        return None, kucuk, None, "kart konturu yok", False
+    koseler, yontem = dort_kose_bul(c)
+    kes = warp_kart(kucuk, koseler, mod)
+    tetik = False
+    if iki_gecis and kenar_ahsap_orani(kes) > KART_BULMA["IKI_GECIS_AHSAP_ESIK"]:
+        tetik = True
+        c2 = kart_kontur_bul(kes, KART_BULMA["ALAN_MIN_ORAN_2"], KART_BULMA["ALAN_MAX_ORAN_2"],
+                             KART_BULMA["MORF_KAPAMA_2"], KART_BULMA["MORF_ACMA_2"])
+        if c2 is not None:
+            kos2, _ = dort_kose_bul(c2)
+            kes = warp_kart(kes, kos2, mod)
+    return kes, kucuk, koseler, yontem, tetik
 
 
-# GELİŞTİRME kümesinde (52 kart) kart bulmayı çalıştır
+# %% Hücre 35: GELİŞTİRME (-001, 52 kart) üzerinde kesim kalitesi, alan-ölçeği, yeni f2 ve KART_BULMA dondurma
+esik_kontrol()
+kart_bulma_kontrol()
+print("\n================ KART_BULMA (DONDURULDU) ================")
+for ad, v in KART_BULMA.items():
+    print(f"  {ad:22s} = {v}")
+
 f_gel_sonuc = []
 f_gel_basarisiz = []
-yontem_say = {"approxPolyDP": 0, "minAreaRect": 0}
+yont_gel = {"approx_kontur": 0, "approx_hull": 0, "minAreaRect": 0}
+tetik_gel = 0
 for yol, takim, rank, kod, no in F_GEL:
-    kes, kucuk, koseler, bilgi = karti_kes_224(oku(yol))
+    kes, kucuk, koseler, bilgi, tetik = karti_kes_224(oku(yol))
     if kes is None:
         f_gel_basarisiz.append((kod, os.path.basename(yol), bilgi))
     else:
-        yontem_say[bilgi] += 1
-        f_gel_sonuc.append((yol, takim, rank, kod, kes, kucuk, koseler, bilgi))
+        yont_gel[bilgi] += 1
+        tetik_gel += int(tetik)
+        f_gel_sonuc.append((yol, takim, rank, kod, kes, kucuk, koseler, bilgi, kenar_ahsap_orani(kes)))
 
-print(f"GELİŞTİRME kart bulma: {len(f_gel_sonuc)}/{len(F_GEL)} bulundu, {len(f_gel_basarisiz)} başarısız. Yöntem: {yontem_say}")
-if f_gel_basarisiz:
-    print("Başarısızlar:", f_gel_basarisiz)
+ah_gel = np.array([x[8] for x in f_gel_sonuc])
+print(f"\nGELİŞTİRME kart bulma (dondurulmuş): {len(f_gel_sonuc)}/{len(F_GEL)} bulundu, {len(f_gel_basarisiz)} başarısız.")
+print(f"  4 köşe yöntemleri: {yont_gel} | 2. geçiş tetiklenen: {tetik_gel}")
+print(f"  kenar ahşap oranı: ort={ah_gel.mean()*100:.2f}%, medyan={np.median(ah_gel)*100:.2f}%, >%5: {int((ah_gel>0.05).sum())}/52, >%15: {int((ah_gel>0.15).sum())}/52")
 
-# 20 rastgele GELİŞTİRME kartında: orijinal | bulunan kart konturu | 224x224 sonuç
-ornek20_f = random.Random(13).sample(f_gel_sonuc, min(20, len(f_gel_sonuc)))
+# Yeni f2 görseli: daha önce kusurlu olan H9, D0, SK, SJ, S9 + 15 rastgele GELİŞTİRME kartı
+oncelikli = ["H9", "D0", "SK", "SJ", "S9"]
+sec_onc = [x for x in f_gel_sonuc if x[3] in oncelikli]
+diger = [x for x in f_gel_sonuc if x[3] not in oncelikli]
+ornek20_f = sec_onc + random.Random(13).sample(diger, 20 - len(sec_onc))
 plt.figure(figsize=(15, 22))
-for i, (yol, takim, rank, kod, kes, kucuk, koseler, bilgi) in enumerate(ornek20_f):
+for i, (yol, takim, rank, kod, kes, kucuk, koseler, bilgi, ah) in enumerate(ornek20_f):
     cizim = kucuk.copy()
     cv2.polylines(cizim, [koseler.astype(int)], True, (0, 255, 0), 6)
-    # 20 kart x 3 sütun -> 10 satır x 6 sütun (her satırda 2 kart)
     sat, sut_baz = divmod(i, 2)
-    for j, (gor, bsl) in enumerate([(kucuk, f"{kod} orijinal"), (cizim, f"kontur ({bilgi[:6]})"), (kes, "224x224")]):
+    for j, (gor, bsl) in enumerate([(kucuk, f"{kod} orijinal"), (cizim, f"kontur ({bilgi[:8]})"), (kes, f"224x224 ahş:{ah*100:.0f}%")]):
         plt.subplot(10, 6, sat * 6 + sut_baz * 3 + j + 1)
         plt.imshow(cv2.cvtColor(gor, cv2.COLOR_BGR2RGB))
         plt.title(bsl, fontsize=7)
         plt.axis("off")
-plt.suptitle("(f-1b) GELİŞTİRME (-001) 20 rastgele kart: orijinal | bulunan kontur | 224x224")
+plt.suptitle("(f-1b) GELİŞTİRME (-001) yeni 20 kart (H9, D0, SK, SJ, S9 dahil): orijinal | kontur | 224x224")
 kaydet("f2_onisleme_20kart.png")
 
 
-# %% Hücre 35: (f-1c) Alan-ölçeği kontrolü: 5 kırpılmış kart vs 5 Kaggle kartı + medyan pip alanı
-f_sayili = [x for x in f_gel_sonuc if rank_grubu(x[2]) == "sayili"]
-k_sayili = [k for k in AYAR if rank_grubu(k[2]) == "sayili"]
-f5 = random.Random(17).sample(f_sayili, 5)
-k5 = random.Random(17).sample(k_sayili, 5)
+# %% Hücre 36: (f-2a) DEĞERLENDİRME (156 kart) — SADECE kart bulma (simge pipeline'ı ÇALIŞTIRILMAZ)
+esik_kontrol()
+kart_bulma_kontrol()
 
-plt.figure(figsize=(14, 6))
-for i in range(5):
-    # üst satır: playing-cards-master 224x224
-    kes = f5[i][4]
-    _, kt = adaylari_bul(kes); sec = grup_sec(aday_filtrele(kt))
-    al = np.median([cv2.contourArea(c) for c in sec]) if sec else 0
-    cz = kes.copy(); cv2.drawContours(cz, sec, -1, (0, 255, 0), 2)
-    plt.subplot(2, 5, i + 1)
-    plt.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
-    plt.title(f"F: {f5[i][3]} (pip~{al:.0f} px²)", fontsize=8); plt.axis("off")
-    # alt satır: Kaggle AYAR
-    kim = oku(k5[i][0])
-    _, kt2 = adaylari_bul(kim); sec2 = grup_sec(aday_filtrele(kt2))
-    al2 = np.median([cv2.contourArea(c) for c in sec2]) if sec2 else 0
-    cz2 = kim.copy(); cv2.drawContours(cz2, sec2, -1, (0, 255, 0), 2)
-    plt.subplot(2, 5, 5 + i + 1)
-    plt.imshow(cv2.cvtColor(cz2, cv2.COLOR_BGR2RGB))
-    plt.title(f"K: {k5[i][2]} {k5[i][1]} (~{al2:.0f} px²)", fontsize=8); plt.axis("off")
-plt.suptitle("(f-1c) Alan-ölçeği kontrolü: üst = playing-cards-master 224x224, alt = Kaggle AYAR")
-kaydet("f3_alan_olcegi.png")
+f_deg_sonuc = []
+f_deg_basarisiz = []
+yont_deg = {"approx_kontur": 0, "approx_hull": 0, "minAreaRect": 0}
+tetik_deg = 0
+for yol, takim, rank, kod, no in F_DEG:
+    kes, kucuk, koseler, bilgi, tetik = karti_kes_224(oku(yol))
+    if kes is None:
+        f_deg_basarisiz.append((kod, os.path.basename(yol), bilgi))
+    else:
+        yont_deg[bilgi] += 1
+        tetik_deg += int(tetik)
+        f_deg_sonuc.append((yol, takim, rank, kod, no, kes, kucuk, koseler, bilgi, kenar_ahsap_orani(kes)))
 
-# Medyan pip alanı karşılaştırması (sayılı kartlar, n>=2 grup)
-f_alanlar = []
-for x in f_sayili:
-    _, kt = adaylari_bul(x[4]); sec = grup_sec(aday_filtrele(kt))
-    if len(sec) >= 2:
-        f_alanlar.append(np.median([cv2.contourArea(c) for c in sec]))
-k_alanlar = ozA["alan"][RA["var"] & (RA["grup"] == "sayili") & (RA["n"] >= 2)]
-print(f"Medyan pip alanı (sayılı kartlar, n>=2):")
-print(f"  playing-cards-master GELİŞTİRME (n={len(f_alanlar)}): medyan={np.median(f_alanlar):.1f} px²  (P25={np.percentile(f_alanlar,25):.1f}, P75={np.percentile(f_alanlar,75):.1f})")
-print(f"  Kaggle AYAR                     (n={len(k_alanlar)}): medyan={np.median(k_alanlar):.1f} px²  (P25={np.percentile(k_alanlar,25):.1f}, P75={np.percentile(k_alanlar,75):.1f})")
+ah_deg = np.array([x[9] for x in f_deg_sonuc])
+print(f"\n===== (f-2a) DEĞERLENDİRME KART BULMA (simge pipeline ÇALIŞTIRILMADI) =====")
+print(f"  Kart bulunan: {len(f_deg_sonuc)}/{len(F_DEG)} ({100*len(f_deg_sonuc)/len(F_DEG):.2f}%), başarısız: {len(f_deg_basarisiz)}")
+if f_deg_basarisiz:
+    print("  Başarısız listesi:", f_deg_basarisiz)
+print(f"  4 köşe yöntemleri: {yont_deg} | 2. geçiş tetiklenen: {tetik_deg}")
+print(f"  kenar ahşap oranı: ort={ah_deg.mean()*100:.2f}%, medyan={np.median(ah_deg)*100:.2f}%, >%5: {int((ah_deg>0.05).sum())}/{len(f_deg_sonuc)}, >%15: {int((ah_deg>0.15).sum())}/{len(f_deg_sonuc)}")
+
+# 24 rastgele DEĞERLENDİRME kırpması: orijinal+kontur | 224x224 sonuç
+ornek24_d = random.Random(29).sample(f_deg_sonuc, min(24, len(f_deg_sonuc)))
+plt.figure(figsize=(16, 20))
+for i, (yol, takim, rank, kod, no, kes, kucuk, koseler, bilgi, ah) in enumerate(ornek24_d):
+    cizim = kucuk.copy()
+    cv2.polylines(cizim, [koseler.astype(int)], True, (0, 255, 0), 6)
+    sat, sut_baz = divmod(i, 3)   # 8 satır x 6 sütun (her satırda 3 kart x 2 görsel)
+    plt.subplot(8, 6, sat * 6 + sut_baz * 2 + 1)
+    plt.imshow(cv2.cvtColor(cizim, cv2.COLOR_BGR2RGB))
+    plt.title(f"{kod}-{no} ({bilgi[:8]})", fontsize=7); plt.axis("off")
+    plt.subplot(8, 6, sat * 6 + sut_baz * 2 + 2)
+    plt.imshow(cv2.cvtColor(kes, cv2.COLOR_BGR2RGB))
+    plt.title(f"224x224 ahş:{ah*100:.0f}%", fontsize=7); plt.axis("off")
+plt.suptitle("(f-2a) DEĞERLENDİRME 24 rastgele kırpma (orijinal+kontur | 224x224; simge pipeline henüz çalışmadı)")
+kaydet("f4_deg_24kart.png")
+
+
+# %% Hücre 37: (f-2b) Dondurulmuş pipeline ile GELİŞTİRME (bilgi) ve DEĞERLENDİRME (TEK SEFER) değerlendirmesi
+esik_kontrol()
+kart_bulma_kontrol()
+
+
+def kayit_hesapla_kesilmis(sonuc_listesi, kes_idx):
+    # karti_kes_224 ile üretilmiş 224x224 görsellere AYNI kart_ozellik uygulanır (eşik/kural değişmez)
+    R = dict(takim=[], grup=[], rank=[], yol=[], var=[], n=[], alan_cv=[], sol_std=[], en_buyuk=[], F=[])
+    for item in sonuc_listesi:
+        yol, takim, rank = item[0], item[1], item[2]
+        kes = item[kes_idx]
+        r = kart_ozellik(kes)
+        R["takim"].append(takim); R["grup"].append(rank_grubu(rank)); R["rank"].append(rank); R["yol"].append(yol)
+        if r is None:
+            R["var"].append(False); R["n"].append(0); R["alan_cv"].append(0.0); R["sol_std"].append(0.0)
+            R["en_buyuk"].append(False); R["F"].append([np.nan] * len(OZ_ADLARI))
+        else:
+            R["var"].append(True); R["n"].append(r["n"]); R["alan_cv"].append(r["alan_cv"])
+            R["sol_std"].append(r["sol_std"]); R["en_buyuk"].append(r["en_buyuk"]); R["F"].append(list(r["f"]))
+    for k in R:
+        R[k] = np.array(R[k])
+    return R
+
+
+# 1) GELİŞTİRME (52 kart, bilgi amaçlı)
+RF_GEL = kayit_hesapla_kesilmis(f_gel_sonuc, kes_idx=4)
+SF_GEL, predFG, kayFG = rapor_tam(RF_GEL, "BAĞIMSIZ GELİŞTİRME (-001, 52 kart; bilgi amaçlı)", "f_gel")
+
+# 2) DEĞERLENDİRME (156 kart, YALNIZCA BİR KEZ hesaplanır; önbelleğe kaydedilir)
+F_DEG_CACHE = os.path.join(CIKTI, "f_deg_kayitlari.pkl")
+if os.path.exists(F_DEG_CACHE):
+    RF_DEG = pickle.load(open(F_DEG_CACHE, "rb"))
+    print("BAĞIMSIZ DEĞERLENDİRME kayıtları DOSYADAN okundu (yeniden çalıştırılmadı).")
+elif os.environ.get("F_DEG_CALISTIR") == "1":
+    RF_DEG = kayit_hesapla_kesilmis(f_deg_sonuc, kes_idx=5)
+    pickle.dump(RF_DEG, open(F_DEG_CACHE, "wb"))
+    print("BAĞIMSIZ DEĞERLENDİRME bir kez çalıştırıldı ve", F_DEG_CACHE, "dosyasına kaydedildi.")
+else:
+    RF_DEG = None
+    print("BAĞIMSIZ DEĞERLENDİRME bu çalıştırmada KAPALI (F_DEG_CALISTIR=1 ile bir kez açılır).")
+
+if RF_DEG is not None:
+    SF_DEG, predFD, kayFD = rapor_tam(RF_DEG, "BAĞIMSIZ DEĞERLENDİRME (156 kart; ilk ve tek çalıştırma)", "f_deg")
+    # Yanlış kararların galerisi (kırpılmış 224x224 üzerinde seçilen grup yeşil, diğer adaylar sarı)
+    idx_fd = np.where((predFD != "emin degil") & (predFD != RF_DEG["takim"]))[0]
+    print("BAĞIMSIZ DEĞERLENDİRME yanlış karar indeksleri:", list(map(int, idx_fd)))
+    for s in range(0, len(idx_fd), 24):
+        parca = idx_fd[s:s + 24]
+        plt.figure(figsize=(17, 3.2 * int(np.ceil(len(parca) / 6)) + 0.6))
+        for j, i in enumerate(parca):
+            kes = f_deg_sonuc[i][5]
+            _, kont = adaylari_bul(kes)
+            ad = aday_filtrele(kont); sec = grup_sec(ad)
+            cz = kes.copy()
+            cv2.drawContours(cz, ad, -1, (0, 255, 255), 1)
+            cv2.drawContours(cz, sec, -1, (0, 255, 0), 2)
+            plt.subplot(int(np.ceil(len(parca) / 6)), 6, j + 1)
+            plt.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
+            plt.title(f"#{i} {f_deg_sonuc[i][3]}-{f_deg_sonuc[i][4]} {RF_DEG['takim'][i]}\n->{predFD[i]} n={int(RF_DEG['n'][i])} ahş:{f_deg_sonuc[i][9]*100:.0f}%", fontsize=7.5)
+            plt.axis("off")
+        plt.suptitle(f"f_deg: yanlış kararlar, sayfa {s // 24 + 1} (yeşil: seçilen grup, sarı: diğer adaylar)")
+        kaydet(f"f_deg_yanlis_sayfa{s // 24 + 1}.png")
+
+
+# =====================================================================
+# (g) KENDİ KARTLARIM (C:\Users\seyit\Desktop\kendi_kartlarim\)
+# Etiket = alt klasör adı. 224x224'e en/boy oranı korunarak düz dolgu ile küçültülür.
+# =====================================================================
+
+# %% Hücre 38: Kendi fotoğraflarımda donuk pipeline testi (ESIKLER değişmez)
+esik_kontrol()
+KENDI_KLASOR = r"C:\Users\seyit\Desktop\kendi_kartlarim"
+
+
+def kucult_dolgulu_224(img):
+    # En/boy oranını bozmadan uzun kenarı 224 yapar, kenarlara düz beyaz dolgu ekler
+    h, w = img.shape[:2]
+    olcek = 224.0 / max(h, w)
+    nw, nh = int(round(w * olcek)), int(round(h * olcek))
+    kucuk = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA)
+    tuval = np.full((224, 224, 3), 255, dtype=np.uint8)
+    y0, x0 = (224 - nh) // 2, (224 - nw) // 2
+    tuval[y0:y0 + nh, x0:x0 + nw] = kucuk
+    return tuval
+
+
+kendi_sonuc = []
+if os.path.isdir(KENDI_KLASOR):
+    for takim in TAKIMLAR:
+        alt = os.path.join(KENDI_KLASOR, takim)
+        if not os.path.isdir(alt):
+            continue
+        for ad in sorted(os.listdir(alt)):
+            if not ad.lower().endswith((".jpg", ".jpeg", ".png")):
+                continue
+            yol = os.path.join(alt, ad)
+            im224 = kucult_dolgulu_224(oku(yol))
+            r = kart_ozellik(im224)
+            if r is None:
+                tah, kay = "emin degil", "aday yok"
+                n_b = 0
+            else:
+                tah, kay = karar_ver(True, r["n"], r["alan_cv"], r["sol_std"], r["en_buyuk"], dict(zip(OZ_ADLARI, r["f"])))
+                n_b = int(r["n"])
+            kendi_sonuc.append(dict(dosya=ad, gercek=takim, tahmin=tah, kaynak=kay, n_blob=n_b, im224=im224))
+
+    N_k = len(kendi_sonuc)
+    karar_k = sum(1 for x in kendi_sonuc if x["tahmin"] != "emin degil")
+    dogru_k = sum(1 for x in kendi_sonuc if x["tahmin"] == x["gercek"])
+    print(f"\n===== KENDİ KARTLARIM (n={N_k}; n<30 -> istatistiksel olarak GÜVENİLMEZ, gözlem amaçlı) =====")
+    print(f"  karar: {karar_k}/{N_k} (kapsama {100*karar_k/max(N_k,1):.1f}%) | karar verilenlerde doğruluk: {dogru_k}/{karar_k} ({100*dogru_k/max(karar_k,1):.1f}%) | uçtan uca: {dogru_k}/{N_k} ({100*dogru_k/max(N_k,1):.1f}%)")
+    for x in kendi_sonuc:
+        print(f"  {x['dosya']:18s} gerçek={x['gercek']:8s} -> tahmin={x['tahmin']:10s} ({x['kaynak']}, n={x['n_blob']})")
+
+    plt.figure(figsize=(3.5 * max(N_k, 1), 4.2))
+    for i, x in enumerate(kendi_sonuc):
+        im224 = x["im224"]
+        _, kt = adaylari_bul(im224)
+        ad_l = aday_filtrele(kt); sec = grup_sec(ad_l)
+        cz = im224.copy()
+        cv2.drawContours(cz, ad_l, -1, (0, 255, 255), 1)
+        cv2.drawContours(cz, sec, -1, (0, 255, 0), 2)
+        plt.subplot(1, N_k, i + 1)
+        plt.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
+        plt.title(f"{x['dosya']}\nG:{x['gercek']} -> T:{x['tahmin']}\n({x['kaynak']}, n={x['n_blob']})", fontsize=8)
+        plt.axis("off")
+    plt.suptitle("(g) Kendi kartlarım (224x224 dolgulu; yeşil: seçilen grup, sarı: diğer adaylar)")
+    kaydet("g_kendi_kartlarim.png")
+
+    json.dump(dict(N=N_k, karar=karar_k, dogru=dogru_k,
+                   kartlar=[{k: v for k, v in x.items() if k != "im224"} for x in kendi_sonuc]),
+              open(os.path.join(CIKTI, "sonuc_kendi_kartlarim.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+else:
+    print("Kendi kartlarım klasörü bulunamadı:", KENDI_KLASOR)
+
+
+# %% [markdown]
+# ## Sınırlar ve Bilinen Hatalar (Dürüst Değerlendirme)
+#
+# 1. **Sabit köşe ROI'sinden neden vazgeçildi?** İlk 20 rastgele kartın ~9'unda (eğik, elde tutulan, arka planlı kartlar) sabit ROI simgeyi ıskaladı (`ciktilar/a2_roi_20kart.png`). Tüm kartta aday blob + grup seçimi yöntemine geçildi.
+# 2. **Resim kartları (J, Q, K) en zayıf grup:** Kaggle TEST'te %71,43 (25/35), bağımsız DEĞERLENDİRME'de %68,75 (11/16, n<30). Resim kartlarında yalnızca 2 köşe simgesi varken figür içindeki elbise/yüz/süs desenleri çok sayıda benzer alanlı kontur üreterek pip grubunun önüne geçiyor.
+# 3. **Tek blob (as) kuralı sınırlı:** Mutlak alan eşiği (`2500–12000 px²`) desteden desteye değişiyor (ör. `playing-cards-master` sinek ası 1362 px² ile kapsam dışı kalıyor; süslü maça ası iç desen nedeniyle girintili kontur verip sinek sanılabiliyor). Ayrıca `n<30` nedeniyle as doğruluğu istatistiksel olarak güvenilmez.
+# 4. **Kapsama–doğruluk ödünleşimi:** Güven filtresi doğruluğu yükseltiyor (Kaggle TEST sayılı %90,07; bağımsız DEĞERLENDİRME sayılı %100,00) ama kartların %27–%35'inde `"emin degil"` dönüyor. Özellikle bağımsız testte `spades` kapsaması %39,02 (16/41) düzeyinde kaldı; uçtan uca doğruluk her iki testte %61–%63 bandında.
+# 5. **Standart dışı renk ve dokular:** Renk kuralı kırmızı (HSV) vs koyu (V) varsayımına dayanır. Siyah zeminde beyaz/mavi/altın pip'li desteler, pembe/kırmızı zeminli kartlar ve aşırı dokulu/yıpranmış parşömen desteler sistematik hata veya aday kaybı üretir (Kaggle TEST'teki 4 saf renk hatasının tamamı bu destelerden).
+# 6. **Düşük çözünürlükte maça–sinek örtüşmesi:** 224×224 çözünürlükte küçük köşe simgelerinde sineğin üç yaprak girintisi bulanıklaşıp maça gibi görünebiliyor; tersine geniş saplı maça tasarımları sinek oyuna girebiliyor.
+# 7. **Telefon fotoğraflarında zemin varsayımı:** `KART_BULMA`'daki `V - 2*S` beyazlık skoru beyaz kartı koyu veya renkli/ahşap zeminden iyi ayırır (156/156 bulundu), ancak beyaz masa üzerinde beyaz kart veya çok karmaşık dergi zeminlerinde köşe kayması/ahşap şeridi bırakabilir.
+# 8. **VALID kümesi notu:** Eski (d) denemesinde `valid` sonuçları görüldüğü için `valid` tam tarafsız sayılmamış, bu nedenle train'den ayrı bir `DOĞRULAMA-B` (400 kart) oluşturulmuş; `TEST` (260 kart) ve bağımsız `DEĞERLENDİRME` (156 kart) ise eşikler dondurulduktan sonra yalnızca birer kez çalıştırılmıştır.
