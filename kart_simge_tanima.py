@@ -11,6 +11,11 @@
 import os
 import glob
 import random
+import re
+import json
+import csv
+import pickle
+from collections import Counter
 import numpy as np
 import cv2
 import matplotlib.pyplot as plt
@@ -238,7 +243,6 @@ b_gorsel(random.sample(hs_train, 20), "b1_adaylar_20kart.png",
          "(b) mavi: tüm konturlar | sarı: filtreden geçen | yeşil: seçilen grup")
 
 
-
 # =====================================================================
 # (c) ÖZELLİK ÇIKARMA VE DAĞILIM GRAFİKLERİ  (4 takım, takım başına ~120 train resmi)
 # =====================================================================
@@ -420,8 +424,8 @@ def cift_grafik(t1, t2, ozl, dosya, baslik):
     kaydet(dosya)
 
 
-cift_grafik("hearts", "diamonds", ["solidity", "kose", "kusur_say", "kusur_max"] if False else
-            ["solidity", "kusur_max", "kose", "oran"], "c2_hearts_diamonds.png", "Hearts vs Diamonds")
+cift_grafik("hearts", "diamonds", ["solidity", "kusur_max", "kose", "oran"],
+            "c2_hearts_diamonds.png", "Hearts vs Diamonds")
 cift_grafik("spades", "clubs", ["solidity", "kusur_max", "kusur_say", "dairesellik"],
             "c3_spades_clubs.png", "Spades vs Clubs")
 
@@ -443,7 +447,6 @@ kaydet("c4_guven.png")
 for g in gr_renk:
     s = grup_a == g
     print(g, "kart:", s.sum(), " n=1:", int((s & (n_a == 1)).sum()), " n>=2:", int((s & (n_a >= 2)).sum()))
-
 
 
 # =====================================================================
@@ -527,7 +530,6 @@ kaydet("c5_adaysiz_kartlar.png")
 b_set = set(k[0] for k in random.Random(3).sample(hs_train, 20))
 c_set = set(k[0] for k in ornek)
 print("(b)'deki 20 resim ile (c)'deki 480 resim arasında ortak resim:", len(b_set & c_set))
-
 
 
 # =====================================================================
@@ -795,7 +797,6 @@ esik_kontrol()
 # =====================================================================
 # (e) DEĞERLENDİRME  (VALID + TEST; eşikler donuk)
 # =====================================================================
-import json, csv, pickle
 
 # %% Hücre 26: Önce eşik kontrolü, sözlüğü bas
 esik_kontrol()
@@ -1026,7 +1027,6 @@ if RT is not None and os.path.exists(ETIKET_DOSYA):
 # =====================================================================
 
 # %% Hücre 32: Eşik kontrolü ve playing-cards-master veri listesi (GELİŞTİRME / DEĞERLENDİRME bölümü)
-import re
 esik_kontrol()
 
 BAGIMSIZ_KLASOR = os.path.join(PROJE, "playing-cards-master", "img")
@@ -1059,8 +1059,7 @@ def bagimsiz_listele():
 
 F_GEL, F_DEG = bagimsiz_listele()
 print("playing-cards-master -> GELİŞTİRME (-001):", len(F_GEL), " DEĞERLENDİRME (diğerleri):", len(F_DEG))
-from collections import Counter as _C
-print("  nnn dağılımı (joker hariç 208 kart):", dict(sorted(_C(k[4] for k in F_GEL + F_DEG).items())))
+print("  nnn dağılımı (joker hariç 208 kart):", dict(sorted(Counter(k[4] for k in F_GEL + F_DEG).items())))
 
 
 # %% Hücre 33: (f-1a) Etiket kontrolü: her takım harfi için 6 rastgele kod (toplam 24, sadece GELİŞTİRME)
