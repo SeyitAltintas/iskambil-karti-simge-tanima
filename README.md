@@ -5,7 +5,9 @@
 **Kullanılan yöntemler:** HSV renk uzayı, uyarlamalı/Otsu eşikleme, morfolojik açma-kapama, kontur analizi (`RETR_CCOMP`), dışbükey zarf (`convexHull`), dışbükeylik kusurları (`convexityDefects`), `approxPolyDP`, `minAreaRect`, Hu momentleri, radyal mesafe profili ve yerel tepe sayısı, perspektif dönüşümü (`cv2.warpPerspective`).  
 **Kullanılmayanlar:** Derin öğrenme, `sklearn`, YOLO veya hazır sınıflandırıcı yoktur; tüm karar kuralları ve eşikler elle belirlenmiştir.
 
-Proje hem [`kart_simge_tanima.py`](kart_simge_tanima.py) (`# %%` hücreli) hem de [`kart_simge_tanima.ipynb`](kart_simge_tanima.ipynb) (Jupyter Notebook, 43 hücre) biçimindedir.
+Proje sade bir **iki dosya** yapısındadır:
+- **[`cekirdek.py`](cekirdek.py)** (~245 satır): Yalnızca asıl görüntü işleme algoritması (`ESIKLER`, `KART_BULMA`, aday bulma, özellikler, karar kuralları, kart kesme ve tek kart CLI denemesi). Sunumda sadece bu dosya anlatılabilir.
+- **[`deneyler.ipynb`](deneyler.ipynb)** / **[`deneyler.py`](deneyler.py)** (8 hücre): `cekirdek.py` dosyasını içe aktararak Kaggle VALID/TEST, bağımsız `playing-cards-master` ve `kendi_kartlarim` değerlendirmelerini çalıştırır.
 
 ---
 
@@ -60,7 +62,14 @@ Proje hem [`kart_simge_tanima.py`](kart_simge_tanima.py) (`# %%` hücreli) hem d
 
 ```bash
 pip install -r requirements.txt
-python kart_simge_tanima.py
+# Tüm değerlendirmeleri çalıştırmak için:
+python deneyler.py
+
+# Tek bir kart fotoğrafını hemen denemek için:
+python cekirdek.py "C:\Users\seyit\Desktop\kendi_kartlarim\clubs\clubs_1.jpg"
+
+# Masa üstü telefon fotoğrafı için (--kes önce kartı bulup 224x224'e keser):
+python cekirdek.py "playing-cards-master\img\cards-[H7]-002.jpg" --kes
 ```
 
 Veri setleri (büyük oldukları için repoya dahil edilmemiştir):
