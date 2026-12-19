@@ -1,0 +1,11 @@
+# Büyük veri setleri (GitHub'a yüklenmez, README'deki bağlantılardan indirilir)
+archive/
+playing-cards-master/
+
+# Önbellek ve geçici dosyalar
+*.pkl
+*.h5
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/

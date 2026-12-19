@@ -1,0 +1,47 @@
+{
+ "toplam": 27,
+ "kategoriler": {
+  "a_renk_hatasi": 4,
+  "b_cift_ici_hata": 9,
+  "c_yanlis_blob_grubu": 14
+ },
+ "c_icinde": {
+  "renk": 7,
+  "cift_ici": 7
+ },
+ "zor_sayili": 10,
+ "grup": {
+  "sayili": 14,
+  "as": 3,
+  "resim": 10
+ },
+ "kart_kategori": {
+  "3": "c_yanlis_blob_grubu",
+  "6": "a_renk_hatasi",
+  "13": "a_renk_hatasi",
+  "22": "c_yanlis_blob_grubu",
+  "49": "c_yanlis_blob_grubu",
+  "50": "a_renk_hatasi",
+  "66": "a_renk_hatasi",
+  "72": "b_cift_ici_hata",
+  "77": "b_cift_ici_hata",
+  "80": "c_yanlis_blob_grubu",
+  "93": "c_yanlis_blob_grubu",
+  "112": "c_yanlis_blob_grubu",
+  "116": "c_yanlis_blob_grubu",
+  "133": "c_yanlis_blob_grubu",
+  "140": "c_yanlis_blob_grubu",
+  "143": "c_yanlis_blob_grubu",
+  "146": "c_yanlis_blob_grubu",
+  "153": "c_yanlis_blob_grubu",
+  "154": "c_yanlis_blob_grubu",
+  "159": "b_cift_ici_hata",
+  "162": "b_cift_ici_hata",
+  "203": "b_cift_ici_hata",
+  "209": "c_yanlis_blob_grubu",
+  "219": "b_cift_ici_hata",
+  "223": "b_cift_ici_hata",
+  "232": "b_cift_ici_hata",
+  "257": "b_cift_ici_hata"
+ }
+}

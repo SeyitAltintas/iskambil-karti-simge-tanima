@@ -1,0 +1,185 @@
+{
+ "ad": "TEST (260 kart; ilk ve tek çalıştırma)",
+ "N": 260,
+ "adaysiz": 22,
+ "adaysiz_oran": 0.08461538461538462,
+ "genel": {
+  "N": 260,
+  "karar": 191,
+  "dogru": 164,
+  "kapsama": 0.7346153846153847,
+  "dogruluk": 0.8586387434554974,
+  "uctan_uca": 0.6307692307692307,
+  "guvenilmez": false
+ },
+ "grup": {
+  "sayili": {
+   "N": 180,
+   "karar": 141,
+   "dogru": 127,
+   "kapsama": 0.7833333333333333,
+   "dogruluk": 0.900709219858156,
+   "uctan_uca": 0.7055555555555556,
+   "guvenilmez": false
+  },
+  "as": {
+   "N": 20,
+   "karar": 15,
+   "dogru": 12,
+   "kapsama": 0.75,
+   "dogruluk": 0.8,
+   "uctan_uca": 0.6,
+   "guvenilmez": true
+  },
+  "resim": {
+   "N": 60,
+   "karar": 35,
+   "dogru": 25,
+   "kapsama": 0.5833333333333334,
+   "dogruluk": 0.7142857142857143,
+   "uctan_uca": 0.4166666666666667,
+   "guvenilmez": false
+  }
+ },
+ "takim": {
+  "hearts": {
+   "N": 65,
+   "karar": 43,
+   "dogru": 34,
+   "kapsama": 0.6615384615384615,
+   "dogruluk": 0.7906976744186046,
+   "uctan_uca": 0.5230769230769231,
+   "guvenilmez": false
+  },
+  "diamonds": {
+   "N": 65,
+   "karar": 50,
+   "dogru": 45,
+   "kapsama": 0.7692307692307693,
+   "dogruluk": 0.9,
+   "uctan_uca": 0.6923076923076923,
+   "guvenilmez": false
+  },
+  "spades": {
+   "N": 65,
+   "karar": 49,
+   "dogru": 44,
+   "kapsama": 0.7538461538461538,
+   "dogruluk": 0.8979591836734694,
+   "uctan_uca": 0.676923076923077,
+   "guvenilmez": false
+  },
+  "clubs": {
+   "N": 65,
+   "karar": 49,
+   "dogru": 41,
+   "kapsama": 0.7538461538461538,
+   "dogruluk": 0.8367346938775511,
+   "uctan_uca": 0.6307692307692307,
+   "guvenilmez": false
+  }
+ },
+ "kaynak": {
+  ">=2 blob": {
+   "N": 177,
+   "karar": 177,
+   "dogru": 151,
+   "kapsama": 1.0,
+   "dogruluk": 0.8531073446327684,
+   "uctan_uca": 0.8531073446327684,
+   "guvenilmez": false,
+   "kapsama_tum": 0.6807692307692308
+  },
+  "tek blob": {
+   "N": 14,
+   "karar": 14,
+   "dogru": 13,
+   "kapsama": 1.0,
+   "dogruluk": 0.9285714285714286,
+   "uctan_uca": 0.9285714285714286,
+   "guvenilmez": true,
+   "kapsama_tum": 0.05384615384615385
+  }
+ },
+ "nedenler": {
+  "tek blob (sart saglanmadi)": 24,
+  "aday yok": 22,
+  "grup tutarsiz": 23
+ },
+ "yanlis_toplam": 27,
+ "renk_hatasi": 11,
+ "cift_ici_hata": 16,
+ "cift_ici_sayili": {
+  "siyah (spades-clubs)": {
+   "n": 73,
+   "dogru": 66,
+   "dogruluk": 0.9041095890410958,
+   "guvenilmez": false
+  },
+  "kirmizi (hearts-diamonds)": {
+   "n": 63,
+   "dogru": 61,
+   "dogruluk": 0.9682539682539683,
+   "guvenilmez": false
+  }
+ },
+ "cift_ici_hepsi": {
+  "siyah (spades-clubs)": {
+   "n": 98,
+   "dogru": 85,
+   "dogruluk": 0.8673469387755102,
+   "guvenilmez": false
+  },
+  "kirmizi (hearts-diamonds)": {
+   "n": 82,
+   "dogru": 79,
+   "dogruluk": 0.9634146341463414,
+   "guvenilmez": false
+  }
+ },
+ "karisiklik": {
+  "satirlar": [
+   "hearts",
+   "diamonds",
+   "spades",
+   "clubs"
+  ],
+  "sutunlar": [
+   "hearts",
+   "diamonds",
+   "spades",
+   "clubs",
+   "karar yok"
+  ],
+  "matris": [
+   [
+    34,
+    3,
+    5,
+    1,
+    22
+   ],
+   [
+    0,
+    45,
+    4,
+    1,
+    15
+   ],
+   [
+    0,
+    0,
+    44,
+    5,
+    16
+   ],
+   [
+    0,
+    0,
+    8,
+    41,
+    16
+   ]
+  ]
+ }
+}

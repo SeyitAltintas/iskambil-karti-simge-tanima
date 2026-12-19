@@ -1,0 +1,261 @@
+﻿indeks,yol,gercek,rank,grup,tahmin,kaynak_veya_neden,n_blob,alan_cv,sol_std
+0,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of clubs\1.jpg,clubs,ace,as,clubs,>=2 blob,2,0.013071895424836602,0.01250497094064068
+1,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of clubs\2.jpg,clubs,ace,as,clubs,tek blob,1,0.0,0.0
+2,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of clubs\3.jpg,clubs,ace,as,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+3,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of clubs\4.jpg,clubs,ace,as,spades,>=2 blob,4,0.11155987502698646,0.05085238399331329
+4,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of clubs\5.jpg,clubs,ace,as,clubs,tek blob,1,0.0,0.0
+5,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of diamonds\1.jpg,diamonds,ace,as,diamonds,tek blob,1,0.0,0.0
+6,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of diamonds\2.jpg,diamonds,ace,as,spades,>=2 blob,2,0.037037037037037035,0.018518518518518545
+7,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of diamonds\3.jpg,diamonds,ace,as,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+8,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of diamonds\4.jpg,diamonds,ace,as,diamonds,>=2 blob,8,0.068577072887372,0.03396773604252529
+9,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of diamonds\5.jpg,diamonds,ace,as,diamonds,tek blob,1,0.0,0.0
+10,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of hearts\1.jpg,hearts,ace,as,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+11,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of hearts\2.jpg,hearts,ace,as,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+12,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of hearts\3.jpg,hearts,ace,as,hearts,tek blob,1,0.0,0.0
+13,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of hearts\4.jpg,hearts,ace,as,spades,>=2 blob,2,0.0012706480304955528,0.0023713772323338267
+14,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of hearts\5.jpg,hearts,ace,as,hearts,>=2 blob,4,0.1234098724930486,0.05304843477985112
+15,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of spades\1.jpg,spades,ace,as,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+16,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of spades\2.jpg,spades,ace,as,spades,>=2 blob,3,0.13578309512606299,0.03631517968215409
+17,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of spades\3.jpg,spades,ace,as,spades,tek blob,1,0.0,0.0
+18,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of spades\4.jpg,spades,ace,as,spades,tek blob,1,0.0,0.0
+19,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ace of spades\5.jpg,spades,ace,as,spades,tek blob,1,0.0,0.0
+20,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of clubs\1.jpg,clubs,eight,sayili,clubs,>=2 blob,6,0.005892964660047579,0.004496132962628278
+21,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of clubs\2.jpg,clubs,eight,sayili,clubs,>=2 blob,6,0.10259448447118957,0.02029629519079847
+22,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of clubs\3.jpg,clubs,eight,sayili,spades,>=2 blob,9,0.10506196943072642,0.01930625193253698
+23,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of clubs\4.jpg,clubs,eight,sayili,clubs,>=2 blob,8,0.028243068386904668,0.019364474692878556
+24,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of clubs\5.jpg,clubs,eight,sayili,clubs,>=2 blob,8,0.0053494439427134695,0.00592056459702299
+25,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of diamonds\1.jpg,diamonds,eight,sayili,diamonds,>=2 blob,8,0.013795480359601748,0.002384781470032187
+26,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of diamonds\2.jpg,diamonds,eight,sayili,emin degil,aday yok,0,0.0,0.0
+27,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of diamonds\3.jpg,diamonds,eight,sayili,diamonds,>=2 blob,7,0.06149469194382682,0.05776517994964766
+28,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of diamonds\4.jpg,diamonds,eight,sayili,diamonds,>=2 blob,8,0.013857498158253755,0.004856515455356916
+29,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of diamonds\5.jpg,diamonds,eight,sayili,diamonds,>=2 blob,8,0.037226347193464134,0.0019308312700135081
+30,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of hearts\1.jpg,hearts,eight,sayili,hearts,>=2 blob,8,0.04421264461547219,0.013031417187275853
+31,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of hearts\2.jpg,hearts,eight,sayili,hearts,>=2 blob,8,0.014292567430291423,0.021015181613735008
+32,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of hearts\3.jpg,hearts,eight,sayili,emin degil,aday yok,0,0.0,0.0
+33,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of hearts\4.jpg,hearts,eight,sayili,hearts,>=2 blob,8,0.004093599698338441,0.0034076346296106116
+34,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of hearts\5.jpg,hearts,eight,sayili,hearts,>=2 blob,7,0.01910086577411859,0.025025110629270715
+35,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of spades\1.jpg,spades,eight,sayili,spades,>=2 blob,8,0.04759188490600542,0.008805207317842284
+36,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of spades\2.jpg,spades,eight,sayili,emin degil,aday yok,0,0.0,0.0
+37,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of spades\3.jpg,spades,eight,sayili,spades,>=2 blob,7,0.01983430018010044,0.016396075487467337
+38,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of spades\4.jpg,spades,eight,sayili,spades,>=2 blob,8,0.04069270380061651,0.041892368327284664
+39,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\eight of spades\5.jpg,spades,eight,sayili,spades,>=2 blob,8,0.038576455589039944,0.007995389565963941
+40,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of clubs\1.jpg,clubs,five,sayili,clubs,>=2 blob,2,0.021311814607903993,0.004117621025349516
+41,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of clubs\2.jpg,clubs,five,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+42,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of clubs\3.jpg,clubs,five,sayili,clubs,>=2 blob,5,0.018028305670300348,0.010748436951040463
+43,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of clubs\4.jpg,clubs,five,sayili,clubs,>=2 blob,5,0.006666292973213962,0.00841838604695934
+44,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of clubs\5.jpg,clubs,five,sayili,clubs,>=2 blob,5,0.00617786264934949,0.005312179203178716
+45,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of diamonds\1.jpg,diamonds,five,sayili,diamonds,>=2 blob,5,0.09342660818775912,0.007904057645308524
+46,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of diamonds\2.jpg,diamonds,five,sayili,diamonds,>=2 blob,5,0.005276177974230194,0.007506225177097542
+47,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of diamonds\3.jpg,diamonds,five,sayili,diamonds,>=2 blob,5,0.0027315619567916567,0.007681054602849793
+48,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of diamonds\4.jpg,diamonds,five,sayili,diamonds,>=2 blob,5,0.0016757093980345774,0.0009059616514338029
+49,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of diamonds\5.jpg,diamonds,five,sayili,clubs,tek blob,1,0.0,0.0
+50,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of hearts\1.jpg,hearts,five,sayili,spades,>=2 blob,6,0.09539876373978791,0.00273129211333442
+51,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of hearts\2.jpg,hearts,five,sayili,emin degil,grup tutarsiz,5,0.03904467152573803,0.0898864308565993
+52,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of hearts\3.jpg,hearts,five,sayili,hearts,>=2 blob,5,0.0026701876932383913,0.004597763802144944
+53,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of hearts\4.jpg,hearts,five,sayili,emin degil,aday yok,0,0.0,0.0
+54,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of hearts\5.jpg,hearts,five,sayili,hearts,>=2 blob,7,0.03459956801491406,0.03535924475570437
+55,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of spades\1.jpg,spades,five,sayili,spades,>=2 blob,5,0.00927699883281271,0.004236635137336691
+56,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of spades\2.jpg,spades,five,sayili,spades,>=2 blob,6,0.13402227730343783,0.005584928745835929
+57,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of spades\3.jpg,spades,five,sayili,spades,>=2 blob,6,0.13086519594572116,0.013174678439015073
+58,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of spades\4.jpg,spades,five,sayili,spades,>=2 blob,5,0.0030722322807653275,0.00411171156857121
+59,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\five of spades\5.jpg,spades,five,sayili,spades,>=2 blob,5,0.005039041022384196,0.005413718506094571
+60,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of clubs\1.jpg,clubs,four,sayili,clubs,>=2 blob,4,0.001691693587716423,0.0005299714440527291
+61,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of clubs\2.jpg,clubs,four,sayili,clubs,>=2 blob,4,0.004382254242868041,0.0035095878447987446
+62,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of clubs\3.jpg,clubs,four,sayili,clubs,>=2 blob,6,0.05539525241672843,0.032029717068693536
+63,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of clubs\4.jpg,clubs,four,sayili,clubs,>=2 blob,2,0.03679476696647588,0.0024379263007853758
+64,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of clubs\5.jpg,clubs,four,sayili,clubs,>=2 blob,4,0.001546358865281639,0.001662801649791437
+65,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of diamonds\1.jpg,diamonds,four,sayili,diamonds,>=2 blob,4,0.0042948945406718645,0.0058166917575630485
+66,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of diamonds\2.jpg,diamonds,four,sayili,spades,>=2 blob,4,0.007145153970166952,0.0048389976813736
+67,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of diamonds\3.jpg,diamonds,four,sayili,diamonds,>=2 blob,5,0.11798190766980479,0.011463843616098372
+68,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of diamonds\4.jpg,diamonds,four,sayili,diamonds,>=2 blob,4,0.005492116477317638,0.007979405273023307
+69,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of diamonds\5.jpg,diamonds,four,sayili,diamonds,>=2 blob,4,0.027706161954862966,0.02018789414231654
+70,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of hearts\1.jpg,hearts,four,sayili,hearts,>=2 blob,4,0.00589817577011669,0.009399959668590007
+71,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of hearts\2.jpg,hearts,four,sayili,emin degil,aday yok,0,0.0,0.0
+72,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of hearts\3.jpg,hearts,four,sayili,diamonds,>=2 blob,3,0.1343047281371732,0.010211933781971275
+73,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of hearts\4.jpg,hearts,four,sayili,hearts,>=2 blob,4,0.0019881838163401627,0.005486322648330599
+74,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of hearts\5.jpg,hearts,four,sayili,hearts,>=2 blob,4,0.01086319520835629,0.0026509214030298943
+75,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of spades\1.jpg,spades,four,sayili,spades,>=2 blob,4,0.07261611483767516,0.005852518972661885
+76,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of spades\2.jpg,spades,four,sayili,emin degil,aday yok,0,0.0,0.0
+77,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of spades\3.jpg,spades,four,sayili,clubs,>=2 blob,4,0.10146977761099793,0.039424978929899254
+78,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of spades\4.jpg,spades,four,sayili,spades,>=2 blob,4,0.002390493882296119,0.003829120588825357
+79,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\four of spades\5.jpg,spades,four,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+80,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of clubs\1.jpg,clubs,jack,resim,spades,>=2 blob,4,0.1163001658129327,0.031786065855175044
+81,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of clubs\2.jpg,clubs,jack,resim,emin degil,grup tutarsiz,14,0.28302471797426687,0.10381769707820936
+82,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of clubs\3.jpg,clubs,jack,resim,emin degil,aday yok,0,0.0,0.0
+83,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of clubs\4.jpg,clubs,jack,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+84,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of clubs\5.jpg,clubs,jack,resim,emin degil,grup tutarsiz,3,0.022475316679668587,0.06272376742274285
+85,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of diamonds\1.jpg,diamonds,jack,resim,diamonds,>=2 blob,2,0.12734864300626306,0.021004286589099808
+86,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of diamonds\2.jpg,diamonds,jack,resim,diamonds,>=2 blob,2,0.007293007293007293,0.014467449100476593
+87,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of diamonds\3.jpg,diamonds,jack,resim,diamonds,>=2 blob,4,0.10363648146239729,0.019059065014711458
+88,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of diamonds\4.jpg,diamonds,jack,resim,emin degil,grup tutarsiz,4,0.19943436287900063,0.11958919422636581
+89,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of diamonds\5.jpg,diamonds,jack,resim,emin degil,grup tutarsiz,3,0.1917715823863006,0.08205867718549886
+90,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of hearts\1.jpg,hearts,jack,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+91,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of hearts\2.jpg,hearts,jack,resim,hearts,tek blob,1,0.0,0.0
+92,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of hearts\3.jpg,hearts,jack,resim,hearts,>=2 blob,2,0.001314060446780552,0.0012531328320802282
+93,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of hearts\4.jpg,hearts,jack,resim,spades,>=2 blob,2,0.006837606837606838,0.0006052338906400445
+94,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of hearts\5.jpg,hearts,jack,resim,hearts,>=2 blob,2,0.04638529043042206,0.0012607957715400353
+95,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of spades\1.jpg,spades,jack,resim,spades,>=2 blob,2,0.021043000914913082,0.006625286141926423
+96,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of spades\2.jpg,spades,jack,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+97,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of spades\3.jpg,spades,jack,resim,emin degil,grup tutarsiz,8,0.1258008654793103,0.08612388009156186
+98,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of spades\4.jpg,spades,jack,resim,spades,>=2 blob,4,0.07411292352850854,0.015621656914939969
+99,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\jack of spades\5.jpg,spades,jack,resim,emin degil,grup tutarsiz,2,0.16058823529411764,0.08808802262390619
+100,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of clubs\1.jpg,clubs,king,resim,clubs,>=2 blob,4,0.09529342306380986,0.007110354145348017
+101,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of clubs\2.jpg,clubs,king,resim,clubs,>=2 blob,2,0.0,0.0
+102,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of clubs\3.jpg,clubs,king,resim,emin degil,aday yok,0,0.0,0.0
+103,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of clubs\4.jpg,clubs,king,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+104,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of clubs\5.jpg,clubs,king,resim,emin degil,grup tutarsiz,6,0.21814460798231639,0.08595410705069763
+105,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of diamonds\1.jpg,diamonds,king,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+106,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of diamonds\2.jpg,diamonds,king,resim,diamonds,>=2 blob,2,0.006769825918762089,0.004152634141010747
+107,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of diamonds\3.jpg,diamonds,king,resim,emin degil,grup tutarsiz,10,0.25157461044459223,0.08355115915371283
+108,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of diamonds\4.jpg,diamonds,king,resim,emin degil,grup tutarsiz,2,0.17486338797814208,0.09280507714594494
+109,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of diamonds\5.jpg,diamonds,king,resim,emin degil,grup tutarsiz,8,0.07594766245617801,0.07052397383113235
+110,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of hearts\1.jpg,hearts,king,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+111,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of hearts\2.jpg,hearts,king,resim,hearts,>=2 blob,2,0.013081837541831457,0.002192121918153489
+112,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of hearts\3.jpg,hearts,king,resim,clubs,>=2 blob,4,0.12966233116711154,0.057187084200489714
+113,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of hearts\4.jpg,hearts,king,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+114,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of hearts\5.jpg,hearts,king,resim,emin degil,grup tutarsiz,4,0.17140392252772643,0.08842684048596973
+115,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of spades\1.jpg,spades,king,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+116,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of spades\2.jpg,spades,king,resim,clubs,>=2 blob,2,0.021644734661407403,0.013627900031972229
+117,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of spades\3.jpg,spades,king,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+118,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of spades\4.jpg,spades,king,resim,spades,>=2 blob,2,0.032397408207343416,0.0005820892243935671
+119,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\king of spades\5.jpg,spades,king,resim,spades,tek blob,1,0.0,0.0
+120,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of clubs\1.jpg,clubs,nine,sayili,clubs,>=2 blob,9,0.007879601307281991,0.007176999728704665
+121,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of clubs\2.jpg,clubs,nine,sayili,emin degil,grup tutarsiz,2,0.03249630723781388,0.06058848895240254
+122,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of clubs\3.jpg,clubs,nine,sayili,clubs,>=2 blob,2,0.004567555621040224,0.004591347510777166
+123,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of clubs\4.jpg,clubs,nine,sayili,clubs,>=2 blob,3,0.1354833139369879,0.024403952360131705
+124,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of clubs\5.jpg,clubs,nine,sayili,clubs,>=2 blob,5,0.1937928269592963,0.0022459860785566414
+125,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of diamonds\1.jpg,diamonds,nine,sayili,diamonds,>=2 blob,9,0.00414993122358441,0.001318077194411598
+126,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of diamonds\2.jpg,diamonds,nine,sayili,diamonds,>=2 blob,2,0.09197080291970802,0.002634566451360343
+127,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of diamonds\3.jpg,diamonds,nine,sayili,emin degil,aday yok,0,0.0,0.0
+128,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of diamonds\4.jpg,diamonds,nine,sayili,diamonds,>=2 blob,9,0.025696715122380864,0.012768177248281864
+129,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of diamonds\5.jpg,diamonds,nine,sayili,diamonds,>=2 blob,9,0.010340315431364254,0.01092324208599813
+130,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of hearts\1.jpg,hearts,nine,sayili,hearts,>=2 blob,9,0.020289189769144112,0.008195472534191024
+131,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of hearts\2.jpg,hearts,nine,sayili,emin degil,aday yok,0,0.0,0.0
+132,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of hearts\3.jpg,hearts,nine,sayili,hearts,>=2 blob,9,0.0045431082657962606,0.00629900281468944
+133,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of hearts\4.jpg,hearts,nine,sayili,spades,>=2 blob,2,0.04203492131924984,0.001917785917785908
+134,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of hearts\5.jpg,hearts,nine,sayili,hearts,>=2 blob,9,0.014599134969966933,0.008687250877601622
+135,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of spades\1.jpg,spades,nine,sayili,spades,>=2 blob,6,0.0059997638362896495,0.005296347060863124
+136,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of spades\2.jpg,spades,nine,sayili,spades,>=2 blob,6,0.040453365034290735,0.01389916727421626
+137,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of spades\3.jpg,spades,nine,sayili,spades,>=2 blob,9,0.014441019901749022,0.007516154199626607
+138,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of spades\4.jpg,spades,nine,sayili,spades,>=2 blob,9,0.005636917362819671,0.0050611106874944595
+139,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\nine of spades\5.jpg,spades,nine,sayili,spades,>=2 blob,3,0.03312749172243981,0.027481532421945346
+140,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of clubs\1.jpg,clubs,queen,resim,spades,>=2 blob,16,0.2117934669670887,0.016449719044501977
+141,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of clubs\2.jpg,clubs,queen,resim,clubs,>=2 blob,2,0.0,0.0
+142,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of clubs\3.jpg,clubs,queen,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+143,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of clubs\4.jpg,clubs,queen,resim,spades,>=2 blob,6,0.12932133807550183,0.04080466306989
+144,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of clubs\5.jpg,clubs,queen,resim,clubs,>=2 blob,2,0.0056022408963585435,0.020664707972079033
+145,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of diamonds\1.jpg,diamonds,queen,resim,diamonds,>=2 blob,2,0.0,0.00033036910576134115
+146,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of diamonds\2.jpg,diamonds,queen,resim,spades,>=2 blob,2,0.053824362606232294,0.018867924528301883
+147,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of diamonds\3.jpg,diamonds,queen,resim,diamonds,>=2 blob,3,0.16601003414620097,0.02257091141523375
+148,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of diamonds\4.jpg,diamonds,queen,resim,diamonds,>=2 blob,2,0.014492753623188406,0.01834862385321101
+149,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of diamonds\5.jpg,diamonds,queen,resim,diamonds,>=2 blob,2,0.0015313935681470138,0.00681353280924113
+150,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of hearts\1.jpg,hearts,queen,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+151,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of hearts\2.jpg,hearts,queen,resim,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+152,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of hearts\3.jpg,hearts,queen,resim,hearts,>=2 blob,2,0.002672367717797969,0.0051759450235579485
+153,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of hearts\4.jpg,hearts,queen,resim,diamonds,>=2 blob,4,0.16658072079940467,0.059504995503792374
+154,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of hearts\5.jpg,hearts,queen,resim,spades,>=2 blob,2,0.12121212121212122,0.052122641509433965
+155,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of spades\1.jpg,spades,queen,resim,spades,>=2 blob,2,0.0015552099533437014,0.0052309199966661946
+156,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of spades\2.jpg,spades,queen,resim,spades,>=2 blob,2,0.004142502071251036,0.015483786094849683
+157,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of spades\3.jpg,spades,queen,resim,spades,>=2 blob,2,0.017114914425427872,0.000971362475931381
+158,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of spades\4.jpg,spades,queen,resim,spades,>=2 blob,6,0.21458080500128612,0.04208102676851329
+159,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\queen of spades\5.jpg,spades,queen,resim,clubs,>=2 blob,2,0.00021791239921551536,0.002784453449162505
+160,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of clubs\1.jpg,clubs,seven,sayili,clubs,>=2 blob,6,0.0060984128429873,0.002969565208575888
+161,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of clubs\2.jpg,clubs,seven,sayili,clubs,>=2 blob,6,0.008208848980971383,0.005921265405700121
+162,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of clubs\3.jpg,clubs,seven,sayili,spades,>=2 blob,7,0.02691006857192557,0.01793616737911737
+163,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of clubs\4.jpg,clubs,seven,sayili,clubs,>=2 blob,6,0.02295588978185965,0.017544544562104233
+164,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of clubs\5.jpg,clubs,seven,sayili,clubs,>=2 blob,7,0.0057011667173882015,0.008503572708418734
+165,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of diamonds\1.jpg,diamonds,seven,sayili,diamonds,>=2 blob,7,0.0676859109752483,0.05555207397550094
+166,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of diamonds\2.jpg,diamonds,seven,sayili,diamonds,>=2 blob,7,0.00762448268838053,0.005632070883587185
+167,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of diamonds\3.jpg,diamonds,seven,sayili,emin degil,aday yok,0,0.0,0.0
+168,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of diamonds\4.jpg,diamonds,seven,sayili,diamonds,>=2 blob,4,0.1188455962341673,0.04782016562597765
+169,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of diamonds\5.jpg,diamonds,seven,sayili,diamonds,>=2 blob,7,0.029564921915496426,0.001574462516604508
+170,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of hearts\1.jpg,hearts,seven,sayili,hearts,>=2 blob,7,0.003429704289555627,0.005316175190979591
+171,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of hearts\2.jpg,hearts,seven,sayili,hearts,>=2 blob,7,0.004780687630004925,0.009386896945740698
+172,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of hearts\3.jpg,hearts,seven,sayili,hearts,>=2 blob,9,0.036641177024605676,0.005211105718901933
+173,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of hearts\4.jpg,hearts,seven,sayili,emin degil,aday yok,0,0.0,0.0
+174,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of hearts\5.jpg,hearts,seven,sayili,hearts,>=2 blob,9,0.04262426638052224,0.05380755051016206
+175,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of spades\1.jpg,spades,seven,sayili,spades,>=2 blob,7,0.003444079862874988,0.0056151903047014185
+176,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of spades\2.jpg,spades,seven,sayili,spades,>=2 blob,7,0.0065559957509326115,0.004959355749673311
+177,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of spades\3.jpg,spades,seven,sayili,spades,>=2 blob,7,0.005279476786230742,0.0032631586179937976
+178,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of spades\4.jpg,spades,seven,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+179,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\seven of spades\5.jpg,spades,seven,sayili,spades,>=2 blob,6,0.0459341924709504,0.016487763921986726
+180,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of clubs\1.jpg,clubs,six,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+181,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of clubs\2.jpg,clubs,six,sayili,clubs,tek blob,1,0.0,0.0
+182,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of clubs\3.jpg,clubs,six,sayili,clubs,>=2 blob,6,0.01420706313161543,0.007041728048921109
+183,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of clubs\4.jpg,clubs,six,sayili,clubs,>=2 blob,8,0.07258133560406783,0.021702270459680564
+184,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of clubs\5.jpg,clubs,six,sayili,emin degil,aday yok,0,0.0,0.0
+185,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of diamonds\1.jpg,diamonds,six,sayili,diamonds,>=2 blob,6,0.010139426863867188,0.009383780140333175
+186,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of diamonds\2.jpg,diamonds,six,sayili,emin degil,aday yok,0,0.0,0.0
+187,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of diamonds\3.jpg,diamonds,six,sayili,diamonds,>=2 blob,6,0.07226101167566823,0.015164161738112397
+188,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of diamonds\4.jpg,diamonds,six,sayili,diamonds,>=2 blob,8,0.11675815887808715,0.05570994123271438
+189,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of diamonds\5.jpg,diamonds,six,sayili,diamonds,>=2 blob,6,0.09326373615269616,0.0401902770506753
+190,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of hearts\1.jpg,hearts,six,sayili,hearts,>=2 blob,6,0.10745142295817163,0.00652781054017905
+191,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of hearts\2.jpg,hearts,six,sayili,emin degil,aday yok,0,0.0,0.0
+192,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of hearts\3.jpg,hearts,six,sayili,hearts,>=2 blob,6,0.0018209432316950386,0.002511129518298005
+193,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of hearts\4.jpg,hearts,six,sayili,emin degil,grup tutarsiz,10,0.14670241483454322,0.07333035810032053
+194,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of hearts\5.jpg,hearts,six,sayili,hearts,>=2 blob,6,0.005811634612291592,0.007513815232041668
+195,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of spades\1.jpg,spades,six,sayili,spades,>=2 blob,6,0.005421551238661899,0.007220521280406234
+196,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of spades\2.jpg,spades,six,sayili,spades,>=2 blob,6,0.005813016611431502,0.00603359063578055
+197,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of spades\3.jpg,spades,six,sayili,spades,>=2 blob,6,0.00562308597216721,0.007509171667033075
+198,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of spades\4.jpg,spades,six,sayili,spades,>=2 blob,6,0.00801245011479534,0.006080713635312787
+199,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\six of spades\5.jpg,spades,six,sayili,emin degil,grup tutarsiz,9,0.2322630757664531,0.05272263195977811
+200,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of clubs\1.jpg,clubs,ten,sayili,clubs,>=2 blob,8,0.05278290744502997,0.0044709807735815255
+201,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of clubs\2.jpg,clubs,ten,sayili,clubs,>=2 blob,10,0.0062982745278963755,0.0064022105243706886
+202,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of clubs\3.jpg,clubs,ten,sayili,clubs,>=2 blob,10,0.14353021123906254,0.031180954693742692
+203,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of clubs\4.jpg,clubs,ten,sayili,spades,>=2 blob,2,0.05263157894736842,0.035903104873594105
+204,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of clubs\5.jpg,clubs,ten,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+205,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of diamonds\1.jpg,diamonds,ten,sayili,diamonds,>=2 blob,10,0.0195473519249867,0.01337774911723755
+206,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of diamonds\2.jpg,diamonds,ten,sayili,diamonds,>=2 blob,9,0.13490596902357374,0.009990085843962021
+207,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of diamonds\3.jpg,diamonds,ten,sayili,emin degil,aday yok,0,0.0,0.0
+208,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of diamonds\4.jpg,diamonds,ten,sayili,diamonds,>=2 blob,12,0.10252776679326786,0.047315898773595974
+209,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of diamonds\5.jpg,diamonds,ten,sayili,spades,>=2 blob,2,0.039735099337748346,0.003143133462282399
+210,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of hearts\1.jpg,hearts,ten,sayili,hearts,>=2 blob,10,0.0030788606785157662,0.003591254804713638
+211,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of hearts\2.jpg,hearts,ten,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+212,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of hearts\3.jpg,hearts,ten,sayili,emin degil,aday yok,0,0.0,0.0
+213,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of hearts\4.jpg,hearts,ten,sayili,hearts,>=2 blob,8,0.03920066924237841,0.005974417222146717
+214,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of hearts\5.jpg,hearts,ten,sayili,emin degil,grup tutarsiz,9,0.13011739515987952,0.07267231559389997
+215,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of spades\1.jpg,spades,ten,sayili,spades,>=2 blob,6,0.07533004846929246,0.0100757613087804
+216,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of spades\2.jpg,spades,ten,sayili,spades,>=2 blob,2,0.0009900990099009901,0.0034115964562000944
+217,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of spades\3.jpg,spades,ten,sayili,spades,>=2 blob,6,0.008440370247094323,0.0034563941662484853
+218,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of spades\4.jpg,spades,ten,sayili,emin degil,grup tutarsiz,3,0.15300388031317802,0.07828767259721249
+219,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\ten of spades\5.jpg,spades,ten,sayili,clubs,>=2 blob,6,0.09879994855317091,0.04752086226371384
+220,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of clubs\1.jpg,clubs,three,sayili,clubs,>=2 blob,3,0.009085093786172097,0.008340302944667047
+221,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of clubs\2.jpg,clubs,three,sayili,emin degil,grup tutarsiz,4,0.12408342943383532,0.09881357973203662
+222,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of clubs\3.jpg,clubs,three,sayili,emin degil,grup tutarsiz,3,0.14050981281432445,0.09028895473248721
+223,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of clubs\4.jpg,clubs,three,sayili,spades,>=2 blob,3,0.15041775562450632,0.013340784996802748
+224,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of clubs\5.jpg,clubs,three,sayili,clubs,tek blob,1,0.0,0.0
+225,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of diamonds\1.jpg,diamonds,three,sayili,diamonds,>=2 blob,3,0.0004620806909607957,0.002219106442447677
+226,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of diamonds\2.jpg,diamonds,three,sayili,diamonds,>=2 blob,3,0.0015363536799273168,0.006493929503393672
+227,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of diamonds\3.jpg,diamonds,three,sayili,diamonds,>=2 blob,5,0.12362368728413153,0.05923036250222928
+228,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of diamonds\4.jpg,diamonds,three,sayili,emin degil,aday yok,0,0.0,0.0
+229,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of diamonds\5.jpg,diamonds,three,sayili,diamonds,>=2 blob,3,0.11026460029289363,0.0506460189111891
+230,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of hearts\1.jpg,hearts,three,sayili,hearts,>=2 blob,3,0.00285819479461479,0.01105007195688459
+231,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of hearts\2.jpg,hearts,three,sayili,emin degil,aday yok,0,0.0,0.0
+232,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of hearts\3.jpg,hearts,three,sayili,diamonds,>=2 blob,2,0.18505516549648948,0.014043533791296414
+233,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of hearts\4.jpg,hearts,three,sayili,hearts,>=2 blob,5,0.03730567295524922,0.038689466764871
+234,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of hearts\5.jpg,hearts,three,sayili,hearts,>=2 blob,5,0.041584767059057136,0.039444724251344515
+235,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of spades\1.jpg,spades,three,sayili,spades,>=2 blob,5,0.15439882299477098,0.016828732426556383
+236,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of spades\2.jpg,spades,three,sayili,spades,>=2 blob,3,0.005473000498114432,0.005201174121546901
+237,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of spades\3.jpg,spades,three,sayili,emin degil,grup tutarsiz,5,0.14345991561181434,0.06530612244897958
+238,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of spades\4.jpg,spades,three,sayili,spades,>=2 blob,3,0.0029087750482251107,0.0027023304866793346
+239,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\three of spades\5.jpg,spades,three,sayili,spades,>=2 blob,2,0.007957559681697613,0.005465449169107739
+240,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of clubs\1.jpg,clubs,two,sayili,clubs,>=2 blob,2,0.18214892068881883,0.027739614359591824
+241,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of clubs\2.jpg,clubs,two,sayili,clubs,>=2 blob,2,0.005250069079856314,0.002070771843693031
+242,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of clubs\3.jpg,clubs,two,sayili,clubs,>=2 blob,2,0.004568527918781726,0.002446002572683015
+243,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of clubs\4.jpg,clubs,two,sayili,clubs,>=2 blob,4,0.03381231620686059,0.014110391449403974
+244,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of clubs\5.jpg,clubs,two,sayili,clubs,>=2 blob,2,0.0,0.0005824923202147336
+245,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of diamonds\1.jpg,diamonds,two,sayili,diamonds,>=2 blob,2,0.001422475106685633,0.0007104937078677431
+246,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of diamonds\2.jpg,diamonds,two,sayili,emin degil,aday yok,0,0.0,0.0
+247,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of diamonds\3.jpg,diamonds,two,sayili,emin degil,grup tutarsiz,5,0.09029712482461116,0.09414910097125065
+248,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of diamonds\4.jpg,diamonds,two,sayili,diamonds,>=2 blob,2,0.0014560750687591004,0.005855857892730132
+249,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of diamonds\5.jpg,diamonds,two,sayili,diamonds,>=2 blob,2,0.007069913589945012,0.004609983814957919
+250,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of hearts\1.jpg,hearts,two,sayili,hearts,>=2 blob,2,0.051131302333867805,0.004248287417558838
+251,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of hearts\2.jpg,hearts,two,sayili,emin degil,grup tutarsiz,5,0.10596197957659807,0.09679036710910098
+252,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of hearts\3.jpg,hearts,two,sayili,hearts,>=2 blob,2,0.006014434643143544,0.0016096509178753493
+253,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of hearts\4.jpg,hearts,two,sayili,hearts,tek blob,1,0.0,0.0
+254,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of hearts\5.jpg,hearts,two,sayili,emin degil,aday yok,0,0.0,0.0
+255,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of spades\1.jpg,spades,two,sayili,spades,>=2 blob,2,0.0009943652635067948,0.0029397442461650547
+256,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of spades\2.jpg,spades,two,sayili,emin degil,aday yok,0,0.0,0.0
+257,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of spades\3.jpg,spades,two,sayili,clubs,>=2 blob,2,0.00017695983011856308,0.0008405699891271268
+258,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of spades\4.jpg,spades,two,sayili,emin degil,tek blob (sart saglanmadi),1,0.0,0.0
+259,C:\Users\seyit\Desktop\İskambil_karti_simge_tanima\archive\test\two of spades\5.jpg,spades,two,sayili,emin degil,grup tutarsiz,4,0.25094693323298184,0.06216302753208117
