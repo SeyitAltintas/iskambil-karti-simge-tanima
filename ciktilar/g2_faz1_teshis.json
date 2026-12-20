@@ -1,0 +1,1641 @@
+{
+ "d_dagilimi": {
+  "AYAR": {
+   "n": 267,
+   "d_neg": 61,
+   "d_0": 183,
+   "d_poz": 23,
+   "oran_neg": 0.22846441947565543,
+   "oran_0": 0.6853932584269663,
+   "oran_poz": 0.08614232209737828,
+   "ortalama_d": -0.5318352059925093,
+   "dagilim": {
+    "-8": 1,
+    "-7": 1,
+    "-6": 2,
+    "-5": 10,
+    "-4": 10,
+    "-3": 7,
+    "-2": 15,
+    "-1": 15,
+    "0": 183,
+    "1": 11,
+    "2": 9,
+    "4": 3
+   }
+  },
+  "TEST": {
+   "n": 141,
+   "d_neg": 36,
+   "d_0": 88,
+   "d_poz": 17,
+   "oran_neg": 0.2553191489361702,
+   "oran_0": 0.624113475177305,
+   "oran_poz": 0.12056737588652482,
+   "ortalama_d": -0.6312056737588653,
+   "dagilim": {
+    "-8": 3,
+    "-7": 3,
+    "-6": 2,
+    "-5": 1,
+    "-4": 5,
+    "-3": 4,
+    "-2": 6,
+    "-1": 12,
+    "0": 88,
+    "1": 5,
+    "2": 12
+   }
+  },
+  "f_deg": {
+   "n": 79,
+   "d_neg": 45,
+   "d_0": 33,
+   "d_poz": 1,
+   "oran_neg": 0.569620253164557,
+   "oran_0": 0.4177215189873418,
+   "oran_poz": 0.012658227848101266,
+   "ortalama_d": -1.6835443037974684,
+   "dagilim": {
+    "-7": 3,
+    "-6": 2,
+    "-5": 4,
+    "-4": 3,
+    "-3": 7,
+    "-2": 22,
+    "-1": 4,
+    "0": 33,
+    "1": 1
+   }
+  }
+ },
+ "rutbe_bazinda": {
+  "2": {
+   "AYAR": {
+    "eslesen": 25,
+    "n": 34,
+    "oran": 0.7352941176470589,
+    "ortalama_d": 0.38235294117647056
+   },
+   "TEST": {
+    "eslesen": 11,
+    "n": 13,
+    "oran": 0.8461538461538461,
+    "ortalama_d": 0.07692307692307693
+   },
+   "f_deg": {
+    "eslesen": 9,
+    "n": 9,
+    "oran": 1.0,
+    "ortalama_d": 0.0
+   }
+  },
+  "3": {
+   "AYAR": {
+    "eslesen": 17,
+    "n": 23,
+    "oran": 0.7391304347826086,
+    "ortalama_d": 0.08695652173913043
+   },
+   "TEST": {
+    "eslesen": 8,
+    "n": 15,
+    "oran": 0.5333333333333333,
+    "ortalama_d": 0.26666666666666666
+   },
+   "f_deg": {
+    "eslesen": 9,
+    "n": 12,
+    "oran": 0.75,
+    "ortalama_d": -0.25
+   }
+  },
+  "4": {
+   "AYAR": {
+    "eslesen": 26,
+    "n": 32,
+    "oran": 0.8125,
+    "ortalama_d": -0.25
+   },
+   "TEST": {
+    "eslesen": 13,
+    "n": 17,
+    "oran": 0.7647058823529411,
+    "ortalama_d": 0.0
+   },
+   "f_deg": {
+    "eslesen": 2,
+    "n": 10,
+    "oran": 0.2,
+    "ortalama_d": -1.5
+   }
+  },
+  "5": {
+   "AYAR": {
+    "eslesen": 17,
+    "n": 28,
+    "oran": 0.6071428571428571,
+    "ortalama_d": -0.7857142857142857
+   },
+   "TEST": {
+    "eslesen": 11,
+    "n": 17,
+    "oran": 0.6470588235294118,
+    "ortalama_d": -0.11764705882352941
+   },
+   "f_deg": {
+    "eslesen": 2,
+    "n": 9,
+    "oran": 0.2222222222222222,
+    "ortalama_d": -1.7777777777777777
+   }
+  },
+  "6": {
+   "AYAR": {
+    "eslesen": 19,
+    "n": 34,
+    "oran": 0.5588235294117647,
+    "ortalama_d": -0.8529411764705882
+   },
+   "TEST": {
+    "eslesen": 11,
+    "n": 14,
+    "oran": 0.7857142857142857,
+    "ortalama_d": -0.07142857142857142
+   },
+   "f_deg": {
+    "eslesen": 2,
+    "n": 8,
+    "oran": 0.25,
+    "ortalama_d": -2.0
+   }
+  },
+  "7": {
+   "AYAR": {
+    "eslesen": 21,
+    "n": 31,
+    "oran": 0.6774193548387096,
+    "ortalama_d": -1.1290322580645162
+   },
+   "TEST": {
+    "eslesen": 10,
+    "n": 17,
+    "oran": 0.5882352941176471,
+    "ortalama_d": -0.17647058823529413
+   },
+   "f_deg": {
+    "eslesen": 4,
+    "n": 9,
+    "oran": 0.4444444444444444,
+    "ortalama_d": -1.5555555555555556
+   }
+  },
+  "8": {
+   "AYAR": {
+    "eslesen": 22,
+    "n": 30,
+    "oran": 0.7333333333333333,
+    "ortalama_d": -0.7333333333333333
+   },
+   "TEST": {
+    "eslesen": 11,
+    "n": 17,
+    "oran": 0.6470588235294118,
+    "ortalama_d": -0.35294117647058826
+   },
+   "f_deg": {
+    "eslesen": 2,
+    "n": 6,
+    "oran": 0.3333333333333333,
+    "ortalama_d": -2.1666666666666665
+   }
+  },
+  "9": {
+   "AYAR": {
+    "eslesen": 22,
+    "n": 34,
+    "oran": 0.6470588235294118,
+    "ortalama_d": -0.7647058823529411
+   },
+   "TEST": {
+    "eslesen": 9,
+    "n": 17,
+    "oran": 0.5294117647058824,
+    "ortalama_d": -2.5294117647058822
+   },
+   "f_deg": {
+    "eslesen": 2,
+    "n": 7,
+    "oran": 0.2857142857142857,
+    "ortalama_d": -3.2857142857142856
+   }
+  },
+  "10": {
+   "AYAR": {
+    "eslesen": 14,
+    "n": 21,
+    "oran": 0.6666666666666666,
+    "ortalama_d": -0.7142857142857143
+   },
+   "TEST": {
+    "eslesen": 4,
+    "n": 14,
+    "oran": 0.2857142857142857,
+    "ortalama_d": -2.7857142857142856
+   },
+   "f_deg": {
+    "eslesen": 1,
+    "n": 9,
+    "oran": 0.1111111111111111,
+    "ortalama_d": -3.6666666666666665
+   }
+  }
+ },
+ "d_pozitif_24": [
+  {
+   "no": 1,
+   "kume": "TEST",
+   "indeks": "50",
+   "rank": 5,
+   "takim": "hearts",
+   "n_blob": 6,
+   "d": 1,
+   "n_ham": 16,
+   "n_aday": 10,
+   "secilen_alanlar": [
+    940,
+    1242,
+    1245,
+    1246,
+    1248,
+    1249
+   ],
+   "dosya": "1.jpg"
+  },
+  {
+   "no": 2,
+   "kume": "AYAR",
+   "indeks": "446",
+   "rank": 6,
+   "takim": "clubs",
+   "n_blob": 10,
+   "d": 4,
+   "n_ham": 10,
+   "n_aday": 10,
+   "secilen_alanlar": [
+    594,
+    612,
+    622,
+    633,
+    658,
+    658,
+    679,
+    680,
+    812,
+    818
+   ],
+   "dosya": "056.jpg"
+  },
+  {
+   "no": 3,
+   "kume": "AYAR",
+   "indeks": "235",
+   "rank": 6,
+   "takim": "diamonds",
+   "n_blob": 8,
+   "d": 2,
+   "n_ham": 10,
+   "n_aday": 10,
+   "secilen_alanlar": [
+    338,
+    340,
+    343,
+    343,
+    344,
+    344,
+    468,
+    479
+   ],
+   "dosya": "008.jpg"
+  },
+  {
+   "no": 4,
+   "kume": "AYAR",
+   "indeks": "186",
+   "rank": 7,
+   "takim": "diamonds",
+   "n_blob": 8,
+   "d": 1,
+   "n_ham": 15,
+   "n_aday": 14,
+   "secilen_alanlar": [
+    514,
+    518,
+    518,
+    522,
+    530,
+    530,
+    536,
+    623
+   ],
+   "dosya": "050.jpg"
+  },
+  {
+   "no": 5,
+   "kume": "f_deg",
+   "indeks": "38",
+   "rank": 10,
+   "takim": "diamonds",
+   "n_blob": 11,
+   "d": 1,
+   "n_ham": 26,
+   "n_aday": 15,
+   "secilen_alanlar": [
+    477,
+    504,
+    514,
+    542,
+    576,
+    595,
+    688,
+    709,
+    766,
+    822,
+    856
+   ],
+   "dosya": "cards-[D0]-003.jpg"
+  },
+  {
+   "no": 6,
+   "kume": "AYAR",
+   "indeks": "360",
+   "rank": 10,
+   "takim": "clubs",
+   "n_blob": 12,
+   "d": 2,
+   "n_ham": 12,
+   "n_aday": 12,
+   "secilen_alanlar": [
+    753,
+    768,
+    967,
+    972,
+    972,
+    974,
+    975,
+    980,
+    982,
+    982,
+    983,
+    988
+   ],
+   "dosya": "022.jpg"
+  },
+  {
+   "no": 7,
+   "kume": "AYAR",
+   "indeks": "352",
+   "rank": 9,
+   "takim": "spades",
+   "n_blob": 11,
+   "d": 2,
+   "n_ham": 14,
+   "n_aday": 13,
+   "secilen_alanlar": [
+    321,
+    327,
+    418,
+    426,
+    430,
+    434,
+    435,
+    438,
+    440,
+    445,
+    446
+   ],
+   "dosya": "117.jpg"
+  },
+  {
+   "no": 8,
+   "kume": "TEST",
+   "indeks": "233",
+   "rank": 3,
+   "takim": "hearts",
+   "n_blob": 5,
+   "d": 2,
+   "n_ham": 7,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    593,
+    602,
+    639,
+    643,
+    650
+   ],
+   "dosya": "4.jpg"
+  },
+  {
+   "no": 9,
+   "kume": "AYAR",
+   "indeks": "17",
+   "rank": 3,
+   "takim": "hearts",
+   "n_blob": 4,
+   "d": 1,
+   "n_ham": 18,
+   "n_aday": 6,
+   "secilen_alanlar": [
+    135,
+    136,
+    137,
+    138
+   ],
+   "dosya": "048.jpg"
+  },
+  {
+   "no": 10,
+   "kume": "AYAR",
+   "indeks": "303",
+   "rank": 2,
+   "takim": "spades",
+   "n_blob": 3,
+   "d": 1,
+   "n_ham": 5,
+   "n_aday": 4,
+   "secilen_alanlar": [
+    314,
+    365,
+    382
+   ],
+   "dosya": "098.jpg"
+  },
+  {
+   "no": 11,
+   "kume": "TEST",
+   "indeks": "243",
+   "rank": 2,
+   "takim": "clubs",
+   "n_blob": 4,
+   "d": 2,
+   "n_ham": 6,
+   "n_aday": 4,
+   "secilen_alanlar": [
+    660,
+    675,
+    692,
+    723
+   ],
+   "dosya": "4.jpg"
+  },
+  {
+   "no": 12,
+   "kume": "TEST",
+   "indeks": "56",
+   "rank": 5,
+   "takim": "spades",
+   "n_blob": 6,
+   "d": 1,
+   "n_ham": 9,
+   "n_aday": 6,
+   "secilen_alanlar": [
+    540,
+    543,
+    548,
+    548,
+    551,
+    754
+   ],
+   "dosya": "2.jpg"
+  },
+  {
+   "no": 13,
+   "kume": "TEST",
+   "indeks": "183",
+   "rank": 6,
+   "takim": "clubs",
+   "n_blob": 8,
+   "d": 2,
+   "n_ham": 10,
+   "n_aday": 8,
+   "secilen_alanlar": [
+    682,
+    694,
+    694,
+    730,
+    731,
+    747,
+    762,
+    860
+   ],
+   "dosya": "4.jpg"
+  },
+  {
+   "no": 14,
+   "kume": "TEST",
+   "indeks": "235",
+   "rank": 3,
+   "takim": "spades",
+   "n_blob": 5,
+   "d": 2,
+   "n_ham": 12,
+   "n_aday": 7,
+   "secilen_alanlar": [
+    274,
+    275,
+    376,
+    380,
+    388
+   ],
+   "dosya": "1.jpg"
+  },
+  {
+   "no": 15,
+   "kume": "AYAR",
+   "indeks": "56",
+   "rank": 5,
+   "takim": "hearts",
+   "n_blob": 7,
+   "d": 2,
+   "n_ham": 9,
+   "n_aday": 7,
+   "secilen_alanlar": [
+    461,
+    469,
+    630,
+    632,
+    636,
+    636,
+    649
+   ],
+   "dosya": "078.jpg"
+  },
+  {
+   "no": 16,
+   "kume": "TEST",
+   "indeks": "67",
+   "rank": 4,
+   "takim": "diamonds",
+   "n_blob": 5,
+   "d": 1,
+   "n_ham": 7,
+   "n_aday": 6,
+   "secilen_alanlar": [
+    264,
+    362,
+    366,
+    367,
+    368
+   ],
+   "dosya": "3.jpg"
+  },
+  {
+   "no": 17,
+   "kume": "TEST",
+   "indeks": "22",
+   "rank": 8,
+   "takim": "clubs",
+   "n_blob": 9,
+   "d": 1,
+   "n_ham": 36,
+   "n_aday": 20,
+   "secilen_alanlar": [
+    90,
+    107,
+    109,
+    110,
+    110,
+    112,
+    117,
+    130,
+    132
+   ],
+   "dosya": "3.jpg"
+  },
+  {
+   "no": 18,
+   "kume": "TEST",
+   "indeks": "234",
+   "rank": 3,
+   "takim": "hearts",
+   "n_blob": 5,
+   "d": 2,
+   "n_ham": 7,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    610,
+    613,
+    664,
+    666,
+    668
+   ],
+   "dosya": "5.jpg"
+  },
+  {
+   "no": 19,
+   "kume": "AYAR",
+   "indeks": "72",
+   "rank": 10,
+   "takim": "hearts",
+   "n_blob": 14,
+   "d": 4,
+   "n_ham": 16,
+   "n_aday": 14,
+   "secilen_alanlar": [
+    565,
+    572,
+    572,
+    574,
+    575,
+    578,
+    579,
+    579,
+    580,
+    580,
+    623,
+    631,
+    814,
+    841
+   ],
+   "dosya": "002.jpg"
+  },
+  {
+   "no": 20,
+   "kume": "AYAR",
+   "indeks": "139",
+   "rank": 9,
+   "takim": "diamonds",
+   "n_blob": 11,
+   "d": 2,
+   "n_ham": 13,
+   "n_aday": 13,
+   "secilen_alanlar": [
+    434,
+    434,
+    434,
+    436,
+    437,
+    438,
+    438,
+    446,
+    449,
+    564,
+    565
+   ],
+   "dosya": "027.jpg"
+  },
+  {
+   "no": 21,
+   "kume": "AYAR",
+   "indeks": "436",
+   "rank": 6,
+   "takim": "clubs",
+   "n_blob": 7,
+   "d": 1,
+   "n_ham": 10,
+   "n_aday": 8,
+   "secilen_alanlar": [
+    411,
+    412,
+    414,
+    414,
+    417,
+    419,
+    558
+   ],
+   "dosya": "133.jpg"
+  },
+  {
+   "no": 22,
+   "kume": "AYAR",
+   "indeks": "390",
+   "rank": 3,
+   "takim": "clubs",
+   "n_blob": 4,
+   "d": 1,
+   "n_ham": 11,
+   "n_aday": 7,
+   "secilen_alanlar": [
+    40,
+    46,
+    52,
+    58
+   ],
+   "dosya": "101.jpg"
+  },
+  {
+   "no": 23,
+   "kume": "TEST",
+   "indeks": "227",
+   "rank": 3,
+   "takim": "diamonds",
+   "n_blob": 5,
+   "d": 2,
+   "n_ham": 7,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    436,
+    446,
+    448,
+    566,
+    568
+   ],
+   "dosya": "3.jpg"
+  },
+  {
+   "no": 24,
+   "kume": "AYAR",
+   "indeks": "40",
+   "rank": 2,
+   "takim": "hearts",
+   "n_blob": 4,
+   "d": 2,
+   "n_ham": 7,
+   "n_aday": 4,
+   "secilen_alanlar": [
+    458,
+    464,
+    572,
+    594
+   ],
+   "dosya": "014.jpg"
+  }
+ ],
+ "d_negatif_24": [
+  {
+   "no": 1,
+   "kume": "AYAR",
+   "indeks": "333",
+   "rank": 8,
+   "takim": "spades",
+   "n_blob": 3,
+   "d": -5,
+   "n_ham": 18,
+   "n_aday": 8,
+   "secilen_alanlar": [
+    1055,
+    1059,
+    1258
+   ],
+   "dosya": "056.jpg"
+  },
+  {
+   "no": 2,
+   "kume": "AYAR",
+   "indeks": "116",
+   "rank": 4,
+   "takim": "hearts",
+   "n_blob": 2,
+   "d": -2,
+   "n_ham": 7,
+   "n_aday": 2,
+   "secilen_alanlar": [
+    1235,
+    1258
+   ],
+   "dosya": "046.jpg"
+  },
+  {
+   "no": 3,
+   "kume": "f_deg",
+   "indeks": "19",
+   "rank": 7,
+   "takim": "clubs",
+   "n_blob": 5,
+   "d": -2,
+   "n_ham": 10,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    1282,
+    1300,
+    1310,
+    1318,
+    1326
+   ],
+   "dosya": "cards-[C7]-003.jpg"
+  },
+  {
+   "no": 4,
+   "kume": "TEST",
+   "indeks": "124",
+   "rank": 9,
+   "takim": "clubs",
+   "n_blob": 5,
+   "d": -4,
+   "n_ham": 15,
+   "n_aday": 12,
+   "secilen_alanlar": [
+    776,
+    782,
+    1178,
+    1184,
+    1188
+   ],
+   "dosya": "5.jpg"
+  },
+  {
+   "no": 5,
+   "kume": "AYAR",
+   "indeks": "453",
+   "rank": 4,
+   "takim": "clubs",
+   "n_blob": 3,
+   "d": -1,
+   "n_ham": 10,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    936,
+    945,
+    968
+   ],
+   "dosya": "138.jpg"
+  },
+  {
+   "no": 6,
+   "kume": "AYAR",
+   "indeks": "202",
+   "rank": 7,
+   "takim": "diamonds",
+   "n_blob": 3,
+   "d": -4,
+   "n_ham": 14,
+   "n_aday": 4,
+   "secilen_alanlar": [
+    712,
+    726,
+    730
+   ],
+   "dosya": "008.jpg"
+  },
+  {
+   "no": 7,
+   "kume": "TEST",
+   "indeks": "219",
+   "rank": 10,
+   "takim": "spades",
+   "n_blob": 6,
+   "d": -4,
+   "n_ham": 28,
+   "n_aday": 7,
+   "secilen_alanlar": [
+    833,
+    900,
+    929,
+    933,
+    986,
+    1137
+   ],
+   "dosya": "5.jpg"
+  },
+  {
+   "no": 8,
+   "kume": "f_deg",
+   "indeks": "51",
+   "rank": 5,
+   "takim": "diamonds",
+   "n_blob": 3,
+   "d": -2,
+   "n_ham": 6,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    901,
+    938,
+    946
+   ],
+   "dosya": "cards-[D5]-004.jpg"
+  },
+  {
+   "no": 9,
+   "kume": "AYAR",
+   "indeks": "342",
+   "rank": 6,
+   "takim": "spades",
+   "n_blob": 5,
+   "d": -1,
+   "n_ham": 23,
+   "n_aday": 8,
+   "secilen_alanlar": [
+    764,
+    776,
+    782,
+    796,
+    798
+   ],
+   "dosya": "004.jpg"
+  },
+  {
+   "no": 10,
+   "kume": "AYAR",
+   "indeks": "48",
+   "rank": 7,
+   "takim": "hearts",
+   "n_blob": 1,
+   "d": -6,
+   "n_ham": 5,
+   "n_aday": 2,
+   "secilen_alanlar": [
+    6994
+   ],
+   "dosya": "051.jpg"
+  },
+  {
+   "no": 11,
+   "kume": "AYAR",
+   "indeks": "337",
+   "rank": 6,
+   "takim": "spades",
+   "n_blob": 1,
+   "d": -5,
+   "n_ham": 9,
+   "n_aday": 3,
+   "secilen_alanlar": [
+    6405
+   ],
+   "dosya": "074.jpg"
+  },
+  {
+   "no": 12,
+   "kume": "AYAR",
+   "indeks": "236",
+   "rank": 8,
+   "takim": "diamonds",
+   "n_blob": 2,
+   "d": -6,
+   "n_ham": 13,
+   "n_aday": 5,
+   "secilen_alanlar": [
+    798,
+    816
+   ],
+   "dosya": "023.jpg"
+  },
+  {
+   "no": 13,
+   "kume": "AYAR",
+   "indeks": "367",
+   "rank": 4,
+   "takim": "clubs",
+   "n_blob": 1,
+   "d": -3,
+   "n_ham": 6,
+   "n_aday": 6,
+   "secilen_alanlar": [
+    4060
+   ],
+   "dosya": "116.jpg"
+  },
+  {
+   "no": 14,
+   "kume": "AYAR",
+   "indeks": "399",
+   "rank": 4,
+   "takim": "clubs",
+   "n_blob": 2,
+   "d": -2,
+   "n_ham": 4,
+   "n_aday": 2,
+   "secilen_alanlar": [
+    1068,
+    1086
+   ],
+   "dosya": "022.jpg"
+  },
+  {
+   "no": 15,
+   "kume": "AYAR",
+   "indeks": "134",
+   "rank": 9,
+   "takim": "diamonds",
+   "n_blob": 8,
+   "d": -1,
+   "n_ham": 27,
+   "n_aday": 11,
+   "secilen_alanlar": [
+    343,
+    404,
+    456,
+    458,
+    462,
+    462,
+    489,
+    497
+   ],
+   "dosya": "024.jpg"
+  },
+  {
+   "no": 16,
+   "kume": "AYAR",
+   "indeks": "364",
+   "rank": 6,
+   "takim": "clubs",
+   "n_blob": 2,
+   "d": -4,
+   "n_ham": 13,
+   "n_aday": 3,
+   "secilen_alanlar": [
+    192,
+    197
+   ],
+   "dosya": "002.jpg"
+  },
+  {
+   "no": 17,
+   "kume": "AYAR",
+   "indeks": "377",
+   "rank": 10,
+   "takim": "clubs",
+   "n_blob": 8,
+   "d": -2,
+   "n_ham": 15,
+   "n_aday": 8,
+   "secilen_alanlar": [
+    1332,
+    1340,
+    1342,
+    1358,
+    1358,
+    1365,
+    1368,
+    1375
+   ],
+   "dosya": "135.jpg"
+  },
+  {
+   "no": 18,
+   "kume": "AYAR",
+   "indeks": "309",
+   "rank": 9,
+   "takim": "spades",
+   "n_blob": 7,
+   "d": -2,
+   "n_ham": 11,
+   "n_aday": 9,
+   "secilen_alanlar": [
+    1108,
+    1110,
+    1130,
+    1132,
+    1132,
+    1136,
+    1148
+   ],
+   "dosya": "033.jpg"
+  },
+  {
+   "no": 19,
+   "kume": "TEST",
+   "indeks": "161",
+   "rank": 7,
+   "takim": "clubs",
+   "n_blob": 6,
+   "d": -1,
+   "n_ham": 16,
+   "n_aday": 12,
+   "secilen_alanlar": [
+    1370,
+    1374,
+    1378,
+    1390,
+    1394,
+    1402
+   ],
+   "dosya": "2.jpg"
+  },
+  {
+   "no": 20,
+   "kume": "AYAR",
+   "indeks": "26",
+   "rank": 2,
+   "takim": "hearts",
+   "n_blob": 1,
+   "d": -1,
+   "n_ham": 7,
+   "n_aday": 3,
+   "secilen_alanlar": [
+    3829
+   ],
+   "dosya": "134.jpg"
+  },
+  {
+   "no": 21,
+   "kume": "TEST",
+   "indeks": "139",
+   "rank": 9,
+   "takim": "spades",
+   "n_blob": 3,
+   "d": -6,
+   "n_ham": 19,
+   "n_aday": 3,
+   "secilen_alanlar": [
+    184,
+    196,
+    198
+   ],
+   "dosya": "5.jpg"
+  },
+  {
+   "no": 22,
+   "kume": "TEST",
+   "indeks": "126",
+   "rank": 9,
+   "takim": "diamonds",
+   "n_blob": 2,
+   "d": -7,
+   "n_ham": 8,
+   "n_aday": 4,
+   "secilen_alanlar": [
+    156,
+    187
+   ],
+   "dosya": "2.jpg"
+  },
+  {
+   "no": 23,
+   "kume": "AYAR",
+   "indeks": "228",
+   "rank": 10,
+   "takim": "diamonds",
+   "n_blob": 7,
+   "d": -3,
+   "n_ham": 21,
+   "n_aday": 18,
+   "secilen_alanlar": [
+    565,
+    572,
+    577,
+    578,
+    842,
+    890,
+    894
+   ],
+   "dosya": "086.jpg"
+  },
+  {
+   "no": 24,
+   "kume": "f_deg",
+   "indeks": "101",
+   "rank": 9,
+   "takim": "hearts",
+   "n_blob": 6,
+   "d": -3,
+   "n_ham": 15,
+   "n_aday": 9,
+   "secilen_alanlar": [
+    711,
+    784,
+    928,
+    1100,
+    1130,
+    1246
+   ],
+   "dosya": "cards-[H9]-003.jpg"
+  }
+ ],
+ "kose_vs_pip": {
+  "kose_n": 756,
+  "merkez_n": 2047,
+  "kose_alan_oran_medyan": 0.1983289333905278,
+  "merkez_alan_oran_medyan": 0.9787951807228915,
+  "kose_kenar_px_medyan": 9.0,
+  "merkez_kenar_px_medyan": 31.0
+ },
+ "fdeg_spades_19": [
+  {
+   "indeks": "115",
+   "dosya": "cards-[S0]-002.jpg",
+   "rank": "ten",
+   "grup": "sayili",
+   "n_blob": 10,
+   "d": 0,
+   "alan_cv": 0.08775034022073415,
+   "sol_std": 0.07296539456123406,
+   "secilen_alanlar": [
+    1154,
+    1158,
+    1163,
+    1163,
+    1170,
+    1172,
+    1172,
+    1180,
+    1426,
+    1440
+   ]
+  },
+  {
+   "indeks": "116",
+   "dosya": "cards-[S0]-003.jpg",
+   "rank": "ten",
+   "grup": "sayili",
+   "n_blob": 10,
+   "d": 0,
+   "alan_cv": 0.16151790041847597,
+   "sol_std": 0.07057919346522946,
+   "secilen_alanlar": [
+    862,
+    940,
+    941,
+    1045,
+    1069,
+    1137,
+    1170,
+    1186,
+    1358,
+    1470
+   ]
+  },
+  {
+   "indeks": "117",
+   "dosya": "cards-[S0]-004.jpg",
+   "rank": "ten",
+   "grup": "sayili",
+   "n_blob": 7,
+   "d": -3,
+   "alan_cv": 0.13119008994738407,
+   "sol_std": 0.061469484470342194,
+   "secilen_alanlar": [
+    877,
+    1139,
+    1160,
+    1172,
+    1172,
+    1184,
+    1446
+   ]
+  },
+  {
+   "indeks": "124",
+   "dosya": "cards-[S4]-002.jpg",
+   "rank": "four",
+   "grup": "sayili",
+   "n_blob": 4,
+   "d": 0,
+   "alan_cv": 0.08995976695025563,
+   "sol_std": 0.09411327086648921,
+   "secilen_alanlar": [
+    1164,
+    1182,
+    1360,
+    1436
+   ]
+  },
+  {
+   "indeks": "126",
+   "dosya": "cards-[S4]-005.jpg",
+   "rank": "four",
+   "grup": "sayili",
+   "n_blob": 2,
+   "d": -2,
+   "alan_cv": 0.022950819672131147,
+   "sol_std": 0.08871679596740006,
+   "secilen_alanlar": [
+    1416,
+    1482
+   ]
+  },
+  {
+   "indeks": "127",
+   "dosya": "cards-[S5]-002.jpg",
+   "rank": "five",
+   "grup": "sayili",
+   "n_blob": 4,
+   "d": -1,
+   "alan_cv": 0.08959677382157533,
+   "sol_std": 0.08455417131363147,
+   "secilen_alanlar": [
+    1168,
+    1176,
+    1184,
+    1432
+   ]
+  },
+  {
+   "indeks": "128",
+   "dosya": "cards-[S5]-004.jpg",
+   "rank": "five",
+   "grup": "sayili",
+   "n_blob": 4,
+   "d": -1,
+   "alan_cv": 0.08117800014675905,
+   "sol_std": 0.07248862239365894,
+   "secilen_alanlar": [
+    1088,
+    1170,
+    1188,
+    1356
+   ]
+  },
+  {
+   "indeks": "129",
+   "dosya": "cards-[S5]-005.jpg",
+   "rank": "five",
+   "grup": "sayili",
+   "n_blob": 5,
+   "d": 0,
+   "alan_cv": 0.12323959634541845,
+   "sol_std": 0.09199544700358708,
+   "secilen_alanlar": [
+    992,
+    1150,
+    1263,
+    1310,
+    1440
+   ]
+  },
+  {
+   "indeks": "130",
+   "dosya": "cards-[S6]-002.jpg",
+   "rank": "six",
+   "grup": "sayili",
+   "n_blob": 6,
+   "d": 0,
+   "alan_cv": 0.09372759006673219,
+   "sol_std": 0.08577534727910484,
+   "secilen_alanlar": [
+    1170,
+    1176,
+    1180,
+    1184,
+    1404,
+    1448
+   ]
+  },
+  {
+   "indeks": "131",
+   "dosya": "cards-[S6]-003.jpg",
+   "rank": "six",
+   "grup": "sayili",
+   "n_blob": 6,
+   "d": 0,
+   "alan_cv": 0.08998932077999011,
+   "sol_std": 0.0852104357031217,
+   "secilen_alanlar": [
+    1151,
+    1164,
+    1168,
+    1192,
+    1396,
+    1414
+   ]
+  },
+  {
+   "indeks": "133",
+   "dosya": "cards-[S7]-002.jpg",
+   "rank": "seven",
+   "grup": "sayili",
+   "n_blob": 7,
+   "d": 0,
+   "alan_cv": 0.10258290952973045,
+   "sol_std": 0.08181568962246304,
+   "secilen_alanlar": [
+    1144,
+    1160,
+    1168,
+    1170,
+    1210,
+    1398,
+    1492
+   ]
+  },
+  {
+   "indeks": "134",
+   "dosya": "cards-[S7]-003.jpg",
+   "rank": "seven",
+   "grup": "sayili",
+   "n_blob": 7,
+   "d": 0,
+   "alan_cv": 0.09447321193799052,
+   "sol_std": 0.0802513795200858,
+   "secilen_alanlar": [
+    1161,
+    1166,
+    1182,
+    1186,
+    1198,
+    1436,
+    1443
+   ]
+  },
+  {
+   "indeks": "135",
+   "dosya": "cards-[S7]-004.jpg",
+   "rank": "seven",
+   "grup": "sayili",
+   "n_blob": 4,
+   "d": -3,
+   "alan_cv": 0.1160198091049977,
+   "sol_std": 0.07374183859044289,
+   "secilen_alanlar": [
+    1036,
+    1172,
+    1208,
+    1427
+   ]
+  },
+  {
+   "indeks": "136",
+   "dosya": "cards-[S8]-002.jpg",
+   "rank": "eight",
+   "grup": "sayili",
+   "n_blob": 8,
+   "d": 0,
+   "alan_cv": 0.08695682028348653,
+   "sol_std": 0.08013685005031748,
+   "secilen_alanlar": [
+    1166,
+    1168,
+    1178,
+    1186,
+    1190,
+    1190,
+    1416,
+    1440
+   ]
+  },
+  {
+   "indeks": "137",
+   "dosya": "cards-[S8]-003.jpg",
+   "rank": "eight",
+   "grup": "sayili",
+   "n_blob": 8,
+   "d": 0,
+   "alan_cv": 0.08473896364267477,
+   "sol_std": 0.07890832977483364,
+   "secilen_alanlar": [
+    1149,
+    1160,
+    1170,
+    1180,
+    1184,
+    1193,
+    1410,
+    1414
+   ]
+  },
+  {
+   "indeks": "138",
+   "dosya": "cards-[S8]-004.jpg",
+   "rank": "eight",
+   "grup": "sayili",
+   "n_blob": 4,
+   "d": -4,
+   "alan_cv": 0.10910393754858914,
+   "sol_std": 0.08151688115643686,
+   "secilen_alanlar": [
+    1015,
+    1203,
+    1220,
+    1386
+   ]
+  },
+  {
+   "indeks": "139",
+   "dosya": "cards-[S9]-002.jpg",
+   "rank": "nine",
+   "grup": "sayili",
+   "n_blob": 7,
+   "d": -2,
+   "alan_cv": 0.09018850460008837,
+   "sol_std": 0.081785283976993,
+   "secilen_alanlar": [
+    1156,
+    1170,
+    1172,
+    1174,
+    1179,
+    1398,
+    1435
+   ]
+  },
+  {
+   "indeks": "140",
+   "dosya": "cards-[S9]-003.jpg",
+   "rank": "nine",
+   "grup": "sayili",
+   "n_blob": 7,
+   "d": -2,
+   "alan_cv": 0.09120647688791786,
+   "sol_std": 0.08352527857507609,
+   "secilen_alanlar": [
+    1147,
+    1166,
+    1168,
+    1181,
+    1184,
+    1394,
+    1440
+   ]
+  },
+  {
+   "indeks": "141",
+   "dosya": "cards-[S9]-004.jpg",
+   "rank": "nine",
+   "grup": "sayili",
+   "n_blob": 2,
+   "d": -7,
+   "alan_cv": 0.09280339571676635,
+   "sol_std": 0.08725401849219383,
+   "secilen_alanlar": [
+    1176,
+    1416
+   ]
+  }
+ ],
+ "kendi_kartlarim_uc_onisleme": [
+  {
+   "dosya": "hearts_1.jpg",
+   "gercek": "hearts",
+   "dolgulu": {
+    "tahmin": "diamonds",
+    "kaynak": ">=2 blob",
+    "n_blob": 2
+   },
+   "kart_bul_gerdir": {
+    "tahmin": "kart bulunamadi",
+    "kaynak": "kart konturu yok",
+    "n_blob": null
+   },
+   "dogrudan_gerdir": {
+    "tahmin": "emin degil",
+    "kaynak": "tek blob (sart saglanmadi)",
+    "n_blob": 1
+   }
+  },
+  {
+   "dosya": "diamonds_1.jpeg",
+   "gercek": "diamonds",
+   "dolgulu": {
+    "tahmin": "diamonds",
+    "kaynak": ">=2 blob",
+    "n_blob": 7
+   },
+   "kart_bul_gerdir": {
+    "tahmin": "diamonds",
+    "kaynak": ">=2 blob",
+    "n_blob": 7
+   },
+   "dogrudan_gerdir": {
+    "tahmin": "diamonds",
+    "kaynak": ">=2 blob",
+    "n_blob": 7
+   }
+  },
+  {
+   "dosya": "spades_1.jpg",
+   "gercek": "spades",
+   "dolgulu": {
+    "tahmin": "clubs",
+    "kaynak": "tek blob",
+    "n_blob": 1
+   },
+   "kart_bul_gerdir": {
+    "tahmin": "kart bulunamadi",
+    "kaynak": "kart konturu yok",
+    "n_blob": null
+   },
+   "dogrudan_gerdir": {
+    "tahmin": "clubs",
+    "kaynak": "tek blob",
+    "n_blob": 1
+   }
+  },
+  {
+   "dosya": "clubs_1.jpg",
+   "gercek": "clubs",
+   "dolgulu": {
+    "tahmin": "clubs",
+    "kaynak": ">=2 blob",
+    "n_blob": 3
+   },
+   "kart_bul_gerdir": {
+    "tahmin": "clubs",
+    "kaynak": ">=2 blob",
+    "n_blob": 3
+   },
+   "dogrudan_gerdir": {
+    "tahmin": "clubs",
+    "kaynak": ">=2 blob",
+    "n_blob": 3
+   }
+  },
+  {
+   "dosya": "clubs_2.jpg",
+   "gercek": "clubs",
+   "dolgulu": {
+    "tahmin": "clubs",
+    "kaynak": ">=2 blob",
+    "n_blob": 5
+   },
+   "kart_bul_gerdir": {
+    "tahmin": "kart bulunamadi",
+    "kaynak": "kart konturu yok",
+    "n_blob": null
+   },
+   "dogrudan_gerdir": {
+    "tahmin": "clubs",
+    "kaynak": ">=2 blob",
+    "n_blob": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+[
+ {
+  "dosya": "hearts_1.jpg",
+  "gercek": "hearts",
+  "dolgulu": {
+   "tahmin": "diamonds",
+   "kaynak": ">=2 blob",
+   "n_blob": 2
+  },
+  "kart_bul_gerdir": {
+   "tahmin": "kart bulunamadi",
+   "kaynak": "kart konturu yok",
+   "n_blob": null
+  },
+  "dogrudan_gerdir": {
+   "tahmin": "emin degil",
+   "kaynak": "tek blob (sart saglanmadi)",
+   "n_blob": 1
+  }
+ },
+ {
+  "dosya": "diamonds_1.jpeg",
+  "gercek": "diamonds",
+  "dolgulu": {
+   "tahmin": "diamonds",
+   "kaynak": ">=2 blob",
+   "n_blob": 7
+  },
+  "kart_bul_gerdir": {
+   "tahmin": "diamonds",
+   "kaynak": ">=2 blob",
+   "n_blob": 7
+  },
+  "dogrudan_gerdir": {
+   "tahmin": "diamonds",
+   "kaynak": ">=2 blob",
+   "n_blob": 7
+  }
+ },
+ {
+  "dosya": "spades_1.jpg",
+  "gercek": "spades",
+  "dolgulu": {
+   "tahmin": "clubs",
+   "kaynak": "tek blob",
+   "n_blob": 1
+  },
+  "kart_bul_gerdir": {
+   "tahmin": "kart bulunamadi",
+   "kaynak": "kart konturu yok",
+   "n_blob": null
+  },
+  "dogrudan_gerdir": {
+   "tahmin": "clubs",
+   "kaynak": "tek blob",
+   "n_blob": 1
+  }
+ },
+ {
+  "dosya": "clubs_1.jpg",
+  "gercek": "clubs",
+  "dolgulu": {
+   "tahmin": "clubs",
+   "kaynak": ">=2 blob",
+   "n_blob": 3
+  },
+  "kart_bul_gerdir": {
+   "tahmin": "clubs",
+   "kaynak": ">=2 blob",
+   "n_blob": 3
+  },
+  "dogrudan_gerdir": {
+   "tahmin": "clubs",
+   "kaynak": ">=2 blob",
+   "n_blob": 3
+  }
+ },
+ {
+  "dosya": "clubs_2.jpg",
+  "gercek": "clubs",
+  "dolgulu": {
+   "tahmin": "clubs",
+   "kaynak": ">=2 blob",
+   "n_blob": 5
+  },
+  "kart_bul_gerdir": {
+   "tahmin": "kart bulunamadi",
+   "kaynak": "kart konturu yok",
+   "n_blob": null
+  },
+  "dogrudan_gerdir": {
+   "tahmin": "clubs",
+   "kaynak": ">=2 blob",
+   "n_blob": 5
+  }
+ }
+]

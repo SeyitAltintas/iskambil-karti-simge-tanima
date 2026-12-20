@@ -1,0 +1,1066 @@
+{
+ "ESIKLER_RUTBE": {
+  "MORFOLOJI": "a_kapamasiz_3x3_ac",
+  "MERKEZ_PAY_PX": 45,
+  "CANNY_ALT": 60,
+  "CANNY_UST": 150,
+  "RESIM_KENAR_ALT": 0.06,
+  "RESIM_KENAR_UST": 0.21,
+  "KOSE_ALAN_ORAN": 0.55,
+  "KOSE_KENAR_PX": 18,
+  "KOSE_KENAR_ALAN_ORAN": 0.85,
+  "AS_ALAN_MIN": 2000,
+  "SAYILI_PIP_ALAN_MIN": 250,
+  "SAYILI_ALAN_CV_MAX": 0.1
+ },
+ "resim_3x3_gel": {
+  "sayili": [
+   274,
+   58,
+   28
+  ],
+  "as": [
+   22,
+   13,
+   5
+  ],
+  "resim": [
+   4,
+   23,
+   93
+  ]
+ },
+ "mekanizma_001": {
+  "a_kapamasiz_3x3_ac": {
+   "N": 36,
+   "d_0": 33,
+   "d_neg": 3,
+   "d_poz": 0,
+   "yok": 0,
+   "oran": 0.9166666666666666
+  },
+  "c_eski_5x5_kapa": {
+   "N": 36,
+   "d_0": 21,
+   "d_neg": 13,
+   "d_poz": 1,
+   "yok": 1,
+   "oran": 0.5833333333333334
+  }
+ },
+ "GEL": {
+  "ad": "GELİŞTİRME (seed=31, 520 kart; eşikler buradan -> İYİMSER)",
+  "genel": {
+   "N": 520,
+   "karar": 364,
+   "dogru": 294,
+   "kapsama": 0.7,
+   "dogruluk": 0.8076923076923077,
+   "uctan_uca": 0.5653846153846154,
+   "guvenilmez": false
+  },
+  "sayili": {
+   "N": 360,
+   "karar": 253,
+   "dogru": 190,
+   "kapsama": 0.7027777777777777,
+   "dogruluk": 0.7509881422924901,
+   "uctan_uca": 0.5277777777777778,
+   "guvenilmez": false
+  },
+  "as_": {
+   "N": 40,
+   "karar": 16,
+   "dogru": 11,
+   "kapsama": 0.4,
+   "dogruluk": 0.6875,
+   "uctan_uca": 0.275,
+   "guvenilmez": true
+  },
+  "resim": {
+   "N": 120,
+   "karar": 95,
+   "dogru": 93,
+   "kapsama": 0.7916666666666666,
+   "dogruluk": 0.9789473684210527,
+   "uctan_uca": 0.775,
+   "guvenilmez": false
+  },
+  "sinif": {
+   "A": {
+    "N": 40,
+    "karar": 16,
+    "dogru": 11,
+    "kapsama": 0.4,
+    "dogruluk": 0.6875,
+    "uctan_uca": 0.275,
+    "guvenilmez": true
+   },
+   "2": {
+    "N": 40,
+    "karar": 30,
+    "dogru": 26,
+    "kapsama": 0.75,
+    "dogruluk": 0.8666666666666667,
+    "uctan_uca": 0.65,
+    "guvenilmez": false
+   },
+   "3": {
+    "N": 40,
+    "karar": 29,
+    "dogru": 20,
+    "kapsama": 0.725,
+    "dogruluk": 0.6896551724137931,
+    "uctan_uca": 0.5,
+    "guvenilmez": true
+   },
+   "4": {
+    "N": 40,
+    "karar": 29,
+    "dogru": 23,
+    "kapsama": 0.725,
+    "dogruluk": 0.7931034482758621,
+    "uctan_uca": 0.575,
+    "guvenilmez": true
+   },
+   "5": {
+    "N": 40,
+    "karar": 27,
+    "dogru": 20,
+    "kapsama": 0.675,
+    "dogruluk": 0.7407407407407407,
+    "uctan_uca": 0.5,
+    "guvenilmez": true
+   },
+   "6": {
+    "N": 40,
+    "karar": 32,
+    "dogru": 24,
+    "kapsama": 0.8,
+    "dogruluk": 0.75,
+    "uctan_uca": 0.6,
+    "guvenilmez": false
+   },
+   "7": {
+    "N": 40,
+    "karar": 27,
+    "dogru": 20,
+    "kapsama": 0.675,
+    "dogruluk": 0.7407407407407407,
+    "uctan_uca": 0.5,
+    "guvenilmez": true
+   },
+   "8": {
+    "N": 40,
+    "karar": 26,
+    "dogru": 18,
+    "kapsama": 0.65,
+    "dogruluk": 0.6923076923076923,
+    "uctan_uca": 0.45,
+    "guvenilmez": true
+   },
+   "9": {
+    "N": 40,
+    "karar": 23,
+    "dogru": 15,
+    "kapsama": 0.575,
+    "dogruluk": 0.6521739130434783,
+    "uctan_uca": 0.375,
+    "guvenilmez": true
+   },
+   "10": {
+    "N": 40,
+    "karar": 30,
+    "dogru": 24,
+    "kapsama": 0.75,
+    "dogruluk": 0.8,
+    "uctan_uca": 0.6,
+    "guvenilmez": false
+   },
+   "RESIM": {
+    "N": 120,
+    "karar": 95,
+    "dogru": 93,
+    "kapsama": 0.7916666666666666,
+    "dogruluk": 0.9789473684210527,
+    "uctan_uca": 0.775,
+    "guvenilmez": false
+   }
+  },
+  "nedenler": {
+   "tek pip cok kucuk": 10,
+   "resim/sayili belirsiz bolge": 94,
+   "pip alani kucuk (kose grubu)": 18,
+   "aday yok": 3,
+   "grup alan cv yuksek": 24,
+   "n>10": 7
+  },
+  "sayili_pm1": {
+   "adet": 204,
+   "n": 253,
+   "oran": 0.8063241106719368
+  },
+  "karisiklik": {
+   "satirlar": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "RESIM"
+   ],
+   "sutunlar": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "RESIM",
+    "yok"
+   ],
+   "matris": [
+    [
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     24
+    ],
+    [
+     1,
+     26,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     10
+    ],
+    [
+     2,
+     0,
+     20,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     11
+    ],
+    [
+     0,
+     2,
+     1,
+     23,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     11
+    ],
+    [
+     1,
+     2,
+     0,
+     1,
+     20,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     13
+    ],
+    [
+     2,
+     2,
+     0,
+     0,
+     1,
+     24,
+     0,
+     0,
+     0,
+     0,
+     3,
+     8
+    ],
+    [
+     0,
+     2,
+     1,
+     0,
+     0,
+     1,
+     20,
+     0,
+     0,
+     0,
+     3,
+     13
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     18,
+     0,
+     1,
+     2,
+     14
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     15,
+     1,
+     3,
+     17
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     24,
+     2,
+     10
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     93,
+     25
+    ]
+   ]
+  }
+ },
+ "DOGRULAMA_B": {
+  "ad": "DOĞRULAMA-B (400 kart, TEK SEFER)",
+  "genel": {
+   "N": 400,
+   "karar": 262,
+   "dogru": 216,
+   "kapsama": 0.655,
+   "dogruluk": 0.8244274809160306,
+   "uctan_uca": 0.54,
+   "guvenilmez": false
+  },
+  "sayili": {
+   "N": 268,
+   "karar": 174,
+   "dogru": 134,
+   "kapsama": 0.6492537313432836,
+   "dogruluk": 0.7701149425287356,
+   "uctan_uca": 0.5,
+   "guvenilmez": false
+  },
+  "as_": {
+   "N": 33,
+   "karar": 11,
+   "dogru": 10,
+   "kapsama": 0.3333333333333333,
+   "dogruluk": 0.9090909090909091,
+   "uctan_uca": 0.30303030303030304,
+   "guvenilmez": true
+  },
+  "resim": {
+   "N": 99,
+   "karar": 77,
+   "dogru": 72,
+   "kapsama": 0.7777777777777778,
+   "dogruluk": 0.935064935064935,
+   "uctan_uca": 0.7272727272727273,
+   "guvenilmez": false
+  },
+  "sinif": {
+   "A": {
+    "N": 33,
+    "karar": 11,
+    "dogru": 10,
+    "kapsama": 0.3333333333333333,
+    "dogruluk": 0.9090909090909091,
+    "uctan_uca": 0.30303030303030304,
+    "guvenilmez": true
+   },
+   "2": {
+    "N": 32,
+    "karar": 20,
+    "dogru": 17,
+    "kapsama": 0.625,
+    "dogruluk": 0.85,
+    "uctan_uca": 0.53125,
+    "guvenilmez": true
+   },
+   "3": {
+    "N": 28,
+    "karar": 20,
+    "dogru": 14,
+    "kapsama": 0.7142857142857143,
+    "dogruluk": 0.7,
+    "uctan_uca": 0.5,
+    "guvenilmez": true
+   },
+   "4": {
+    "N": 26,
+    "karar": 20,
+    "dogru": 17,
+    "kapsama": 0.7692307692307693,
+    "dogruluk": 0.85,
+    "uctan_uca": 0.6538461538461539,
+    "guvenilmez": true
+   },
+   "5": {
+    "N": 34,
+    "karar": 24,
+    "dogru": 18,
+    "kapsama": 0.7058823529411765,
+    "dogruluk": 0.75,
+    "uctan_uca": 0.5294117647058824,
+    "guvenilmez": true
+   },
+   "6": {
+    "N": 34,
+    "karar": 17,
+    "dogru": 11,
+    "kapsama": 0.5,
+    "dogruluk": 0.6470588235294118,
+    "uctan_uca": 0.3235294117647059,
+    "guvenilmez": true
+   },
+   "7": {
+    "N": 25,
+    "karar": 19,
+    "dogru": 13,
+    "kapsama": 0.76,
+    "dogruluk": 0.6842105263157895,
+    "uctan_uca": 0.52,
+    "guvenilmez": true
+   },
+   "8": {
+    "N": 28,
+    "karar": 14,
+    "dogru": 12,
+    "kapsama": 0.5,
+    "dogruluk": 0.8571428571428571,
+    "uctan_uca": 0.42857142857142855,
+    "guvenilmez": true
+   },
+   "9": {
+    "N": 25,
+    "karar": 15,
+    "dogru": 12,
+    "kapsama": 0.6,
+    "dogruluk": 0.8,
+    "uctan_uca": 0.48,
+    "guvenilmez": true
+   },
+   "10": {
+    "N": 36,
+    "karar": 25,
+    "dogru": 20,
+    "kapsama": 0.6944444444444444,
+    "dogruluk": 0.8,
+    "uctan_uca": 0.5555555555555556,
+    "guvenilmez": true
+   },
+   "RESIM": {
+    "N": 99,
+    "karar": 77,
+    "dogru": 72,
+    "kapsama": 0.7777777777777778,
+    "dogruluk": 0.935064935064935,
+    "uctan_uca": 0.7272727272727273,
+    "guvenilmez": false
+   }
+  },
+  "nedenler": {
+   "grup alan cv yuksek": 14,
+   "resim/sayili belirsiz bolge": 94,
+   "pip alani kucuk (kose grubu)": 9,
+   "tek pip cok kucuk": 12,
+   "aday yok": 2,
+   "n>10": 7
+  },
+  "sayili_pm1": {
+   "adet": 143,
+   "n": 174,
+   "oran": 0.8218390804597702
+  },
+  "karisiklik": {
+   "satirlar": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "RESIM"
+   ],
+   "sutunlar": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "RESIM",
+    "yok"
+   ],
+   "matris": [
+    [
+     10,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     22
+    ],
+    [
+     0,
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     12
+    ],
+    [
+     1,
+     2,
+     14,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     8
+    ],
+    [
+     1,
+     1,
+     0,
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     6
+    ],
+    [
+     0,
+     0,
+     1,
+     2,
+     18,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     10
+    ],
+    [
+     0,
+     3,
+     0,
+     0,
+     1,
+     11,
+     0,
+     0,
+     0,
+     0,
+     2,
+     17
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     13,
+     0,
+     1,
+     0,
+     5,
+     6
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     2,
+     14
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     12,
+     0,
+     1,
+     10
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     20,
+     2,
+     11
+    ],
+    [
+     3,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     72,
+     22
+    ]
+   ]
+  }
+ },
+ "VALID": {
+  "ad": "VALID (260 kart, TEK SEFER)",
+  "genel": {
+   "N": 260,
+   "karar": 179,
+   "dogru": 150,
+   "kapsama": 0.6884615384615385,
+   "dogruluk": 0.8379888268156425,
+   "uctan_uca": 0.5769230769230769,
+   "guvenilmez": false
+  },
+  "sayili": {
+   "N": 180,
+   "karar": 117,
+   "dogru": 93,
+   "kapsama": 0.65,
+   "dogruluk": 0.7948717948717948,
+   "uctan_uca": 0.5166666666666667,
+   "guvenilmez": false
+  },
+  "as_": {
+   "N": 20,
+   "karar": 10,
+   "dogru": 5,
+   "kapsama": 0.5,
+   "dogruluk": 0.5,
+   "uctan_uca": 0.25,
+   "guvenilmez": true
+  },
+  "resim": {
+   "N": 60,
+   "karar": 52,
+   "dogru": 52,
+   "kapsama": 0.8666666666666667,
+   "dogruluk": 1.0,
+   "uctan_uca": 0.8666666666666667,
+   "guvenilmez": false
+  },
+  "sinif": {
+   "A": {
+    "N": 20,
+    "karar": 10,
+    "dogru": 5,
+    "kapsama": 0.5,
+    "dogruluk": 0.5,
+    "uctan_uca": 0.25,
+    "guvenilmez": true
+   },
+   "2": {
+    "N": 20,
+    "karar": 12,
+    "dogru": 9,
+    "kapsama": 0.6,
+    "dogruluk": 0.75,
+    "uctan_uca": 0.45,
+    "guvenilmez": true
+   },
+   "3": {
+    "N": 20,
+    "karar": 10,
+    "dogru": 8,
+    "kapsama": 0.5,
+    "dogruluk": 0.8,
+    "uctan_uca": 0.4,
+    "guvenilmez": true
+   },
+   "4": {
+    "N": 20,
+    "karar": 15,
+    "dogru": 11,
+    "kapsama": 0.75,
+    "dogruluk": 0.7333333333333333,
+    "uctan_uca": 0.55,
+    "guvenilmez": true
+   },
+   "5": {
+    "N": 20,
+    "karar": 14,
+    "dogru": 11,
+    "kapsama": 0.7,
+    "dogruluk": 0.7857142857142857,
+    "uctan_uca": 0.55,
+    "guvenilmez": true
+   },
+   "6": {
+    "N": 20,
+    "karar": 14,
+    "dogru": 11,
+    "kapsama": 0.7,
+    "dogruluk": 0.7857142857142857,
+    "uctan_uca": 0.55,
+    "guvenilmez": true
+   },
+   "7": {
+    "N": 20,
+    "karar": 15,
+    "dogru": 12,
+    "kapsama": 0.75,
+    "dogruluk": 0.8,
+    "uctan_uca": 0.6,
+    "guvenilmez": true
+   },
+   "8": {
+    "N": 20,
+    "karar": 12,
+    "dogru": 11,
+    "kapsama": 0.6,
+    "dogruluk": 0.9166666666666666,
+    "uctan_uca": 0.55,
+    "guvenilmez": true
+   },
+   "9": {
+    "N": 20,
+    "karar": 12,
+    "dogru": 10,
+    "kapsama": 0.6,
+    "dogruluk": 0.8333333333333334,
+    "uctan_uca": 0.5,
+    "guvenilmez": true
+   },
+   "10": {
+    "N": 20,
+    "karar": 13,
+    "dogru": 10,
+    "kapsama": 0.65,
+    "dogruluk": 0.7692307692307693,
+    "uctan_uca": 0.5,
+    "guvenilmez": true
+   },
+   "RESIM": {
+    "N": 60,
+    "karar": 52,
+    "dogru": 52,
+    "kapsama": 0.8666666666666667,
+    "dogruluk": 1.0,
+    "uctan_uca": 0.8666666666666667,
+    "guvenilmez": false
+   }
+  },
+  "nedenler": {
+   "resim/sayili belirsiz bolge": 45,
+   "tek pip cok kucuk": 4,
+   "aday yok": 5,
+   "pip alani kucuk (kose grubu)": 4,
+   "n>10": 3,
+   "grup alan cv yuksek": 20
+  },
+  "sayili_pm1": {
+   "adet": 95,
+   "n": 117,
+   "oran": 0.811965811965812
+  },
+  "karisiklik": {
+   "satirlar": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "RESIM"
+   ],
+   "sutunlar": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "RESIM",
+    "yok"
+   ],
+   "matris": [
+    [
+     5,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     10
+    ],
+    [
+     0,
+     9,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     10
+    ],
+    [
+     2,
+     2,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     6
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     11,
+     0,
+     0,
+     0,
+     0,
+     2,
+     6
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     12,
+     0,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     10,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     10,
+     1,
+     7
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     52,
+     8
+    ]
+   ]
+  }
+ },
+ "kapi_gecti": true
+}

@@ -1,0 +1,281 @@
+{
+ "aciklama": "Faz 1 galerilerinde (g2_f1_d_pozitif_24, g2_f1_d_negatif_24, g2_f1_fdeg_spades_19) gorulen TEST ve f_deg kartlari",
+ "TEST_sayi": 15,
+ "f_deg_sayi": 23,
+ "TEST_indeksler": [
+  22,
+  50,
+  56,
+  67,
+  124,
+  126,
+  139,
+  161,
+  183,
+  219,
+  227,
+  233,
+  234,
+  235,
+  243
+ ],
+ "f_deg_indeksler": [
+  19,
+  38,
+  51,
+  101,
+  115,
+  116,
+  117,
+  124,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141
+ ],
+ "detay": {
+  "TEST": {
+   "50": {
+    "dosya": "1.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 5,
+    "takim": "hearts"
+   },
+   "233": {
+    "dosya": "4.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 3,
+    "takim": "hearts"
+   },
+   "243": {
+    "dosya": "4.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 2,
+    "takim": "clubs"
+   },
+   "56": {
+    "dosya": "2.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 5,
+    "takim": "spades"
+   },
+   "183": {
+    "dosya": "4.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 6,
+    "takim": "clubs"
+   },
+   "235": {
+    "dosya": "1.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 3,
+    "takim": "spades"
+   },
+   "67": {
+    "dosya": "3.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 4,
+    "takim": "diamonds"
+   },
+   "22": {
+    "dosya": "3.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 8,
+    "takim": "clubs"
+   },
+   "234": {
+    "dosya": "5.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 3,
+    "takim": "hearts"
+   },
+   "227": {
+    "dosya": "3.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 3,
+    "takim": "diamonds"
+   },
+   "124": {
+    "dosya": "5.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 9,
+    "takim": "clubs"
+   },
+   "219": {
+    "dosya": "5.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 10,
+    "takim": "spades"
+   },
+   "161": {
+    "dosya": "2.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 7,
+    "takim": "clubs"
+   },
+   "139": {
+    "dosya": "5.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 9,
+    "takim": "spades"
+   },
+   "126": {
+    "dosya": "2.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 9,
+    "takim": "diamonds"
+   }
+  },
+  "f_deg": {
+   "38": {
+    "dosya": "cards-[D0]-003.jpg",
+    "kaynak": "d_pozitif_24",
+    "rank": 10,
+    "takim": "diamonds"
+   },
+   "19": {
+    "dosya": "cards-[C7]-003.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 7,
+    "takim": "clubs"
+   },
+   "51": {
+    "dosya": "cards-[D5]-004.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 5,
+    "takim": "diamonds"
+   },
+   "101": {
+    "dosya": "cards-[H9]-003.jpg",
+    "kaynak": "d_negatif_24",
+    "rank": 9,
+    "takim": "hearts"
+   },
+   "115": {
+    "dosya": "cards-[S0]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "ten",
+    "takim": "spades"
+   },
+   "116": {
+    "dosya": "cards-[S0]-003.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "ten",
+    "takim": "spades"
+   },
+   "117": {
+    "dosya": "cards-[S0]-004.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "ten",
+    "takim": "spades"
+   },
+   "124": {
+    "dosya": "cards-[S4]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "four",
+    "takim": "spades"
+   },
+   "126": {
+    "dosya": "cards-[S4]-005.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "four",
+    "takim": "spades"
+   },
+   "127": {
+    "dosya": "cards-[S5]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "five",
+    "takim": "spades"
+   },
+   "128": {
+    "dosya": "cards-[S5]-004.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "five",
+    "takim": "spades"
+   },
+   "129": {
+    "dosya": "cards-[S5]-005.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "five",
+    "takim": "spades"
+   },
+   "130": {
+    "dosya": "cards-[S6]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "six",
+    "takim": "spades"
+   },
+   "131": {
+    "dosya": "cards-[S6]-003.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "six",
+    "takim": "spades"
+   },
+   "133": {
+    "dosya": "cards-[S7]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "seven",
+    "takim": "spades"
+   },
+   "134": {
+    "dosya": "cards-[S7]-003.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "seven",
+    "takim": "spades"
+   },
+   "135": {
+    "dosya": "cards-[S7]-004.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "seven",
+    "takim": "spades"
+   },
+   "136": {
+    "dosya": "cards-[S8]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "eight",
+    "takim": "spades"
+   },
+   "137": {
+    "dosya": "cards-[S8]-003.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "eight",
+    "takim": "spades"
+   },
+   "138": {
+    "dosya": "cards-[S8]-004.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "eight",
+    "takim": "spades"
+   },
+   "139": {
+    "dosya": "cards-[S9]-002.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "nine",
+    "takim": "spades"
+   },
+   "140": {
+    "dosya": "cards-[S9]-003.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "nine",
+    "takim": "spades"
+   },
+   "141": {
+    "dosya": "cards-[S9]-004.jpg",
+    "kaynak": "fdeg_spades_19",
+    "rank": "nine",
+    "takim": "spades"
+   }
+  }
+ }
+}
