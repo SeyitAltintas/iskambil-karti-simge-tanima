@@ -61,17 +61,27 @@ Ders kısıtı gereği yalnızca klasik görüntü işleme yöntemleri kullandı
 
 ---
 
-## (iii) 3 Dakikalık Sunum Akışı (6 Madde)
+## (iii) 3 Dakikalık Sunum Akışı (6 Madde — Takım + Rütbe)
 
-1. **Problem ve Kısıt (0:00 – 0:25):** İskambil kartından simgeyi (hearts, diamonds, spades, clubs) derin öğrenme olmadan, yalnızca klasik OpenCV yöntemleriyle tanımak. İki veri seti: Kaggle (7509 train / 260 valid / 260 test) ve bağımsız telefon fotoğrafları (`playing-cards-master`, 208 fotoğraf = 52 kart).
-2. **Neden Sabit ROI'den Vazgeçtik? (0:25 – 0:50):** `a2_roi_20kart.png` görselini göster. Eğik, elde tutulan ve arka planlı kartlarda sabit köşe penceresi yaklaşık yarı yarıya ıskaladığı için tüm karttan **aday blob + grup seçimi** yaklaşımına geçtik.
-3. **Çekirdek Algoritma — `cekirdek.py` (0:50 – 1:40):** 4 adımı akış şeması üzerinden anlat: (1) HSV kırmızı + uyarlamalı koyu maske + morfoloji + `RETR_CCOMP`, (2) alan/kenar/en-boy/solidity filtresi + `n² × alan` ile en güçlü pip grubu, (3) dönmeye dayanıklı grup medyan özellikleri (`hu3`, radyal tepe, dikdörtgensellik, `convexityDefects`, çevre/hull oranı, köşe sayısı), (4) güven kontrolü → renk → 3 oylu şekil kararı.
-4. **Eşik Seçimi ve Sızıntı Önlemleri (1:40 – 2:05):** Özellik ve eşikler `AYAR` (480), güven çalışma noktası `DOĞRULAMA-B` (400, 0 çakışma) üzerinden seçildi (`d2_kapsama_dogruluk_egrisi.png`), `ESIKLER` donduruldu. Telefon fotoğraflarında kart kesme (`V - 2*S` + Otsu + `approxPolyDP` + `warpPerspective`) sadece `-001` (52 kart) üzerinde geliştirildi (`f4_deg_24kart.png`).
-5. **Sonuçlar ve Hata Analizi (2:05 – 2:40):** Karışıklık matrislerini göster (`ozet_test.png`, `ozet_f_deg.png`). Üç sayıyı birlikte söyle:
-   - Kaggle TEST: kapsama **%73,46**, karar verilenlerde **%85,86** (sayılı **%90,07**), uçtan uca **%63,08**.
-   - Bağımsız DEĞERLENDİRME: kart bulma **156/156**, kapsama **%65,38**, karar verilenlerde **%94,12** (sayılı **%100,00**), uçtan uca **%61,54**.
-   - `e_test_15_yanlis.png` üzerinden 27 yanlışı özetle: 14 yanlış blob grubu (çoğu resim kartı), 9 çift içi şekil, 4 standart dışı renk.
-6. **Sınırlar ve Canlı Tek Kart Demo (2:40 – 3:00):** Resim kartları (%68–%71), düşük kapsama (özellikle bağımsız `spades` %39) ve açık zeminde kart bulma sınırını dürüstçe söyle; terminalden `python cekirdek.py "<resim>" [--kes]` ile tek bir kartı canlı çalıştırıp bitir.
+1. **Problem ve Kısıt (0:00 – 0:25):** İskambil kartından takım (4 sınıf) ve rütbe (11 sınıf: `A, 2..10, RESIM`) tahminini derin öğrenme olmadan klasik OpenCV yöntemleriyle yapmak. İki veri seti: Kaggle (7509 train / 260 valid / 260 test) ve bağımsız telefon fotoğrafları (`playing-cards-master`, 208 fotoğraf = 52 kart).
+2. **Neden Sabit ROI'den Vazgeçtik ve Çekirdek Takım Yöntemi (0:25 – 1:05):** `a2_roi_20kart.png` ile sabit köşe penceresinin eğik/arka planlı kartlarda ıskaladığını göster. `cekirdek.py` akışını anlat: HSV kırmızı + uyarlamalı koyu maske → `n² × alan` ile pip grubu → dönmeye dayanıklı medyan özellikler (`hu3`, radyal tepe, dikdörtgensellik, `convexityDefects`, çevre/hull, köşe) → güven + 3 oylu karar.
+3. **Mekanizma Deneyi ve Rütbe Modülü — `rutbe.py` (1:05 – 1:45):** `g2_f1_fdeg_spades_19.png` üzerinden `5×5` kapamanın köşe pip'ini ana pip'e yapıştırdığını göster; `rutbe.py`'de kapamasız `3×3` açma, grup medyanına göre köşe ayıklama ve merkez Canny kenar yoğunluğu (`RESIM` / belirsiz / sayılı-As) adımlarını anlat.
+4. **Dürüst Değerlendirme Sonuçları (1:45 – 2:15):** `ozet_test.png` ve `g2_f2_test_karisiklik.png` ile üç sayıyı birlikte ver (görülmemiş kartlar):
+   - **Takım:** TEST %85,86 (uçtan uca %63,08; sayılı %90,07); bağımsız %94,12 (uçtan uca %61,54; sayılı %100,00).
+   - **Rütbe:** TEST %79,12 (uçtan uca %58,78; RESİM %98,18); bağımsız %73,58 (uçtan uca %58,65; RESİM %100,00).
+   - **Tam kart:** karar verilenlerde **~%65–%70** (%69,59 TEST, %63,41 bağımsız), uçtan uca **~%40** (%42,04 TEST, %39,10 bağımsız).
+5. **Rastgele Demo, 6 Yanlış ve "Emin Değil" Örnekleri (2:15 – 2:45):** `g2_f2_demo_20kart.png` (20 rastgele kart, cherry-pick yok: doğru tam kartlar + `"emin değil"` + yanlışlar) ve `g2_f2_yanlis_6kart.png` (dokulu/süslü kartların RESİM kolunu tetiklemesi) üzerinden sistemin ne zaman bilip ne zaman çekildiğini göster.
+6. **Sınırlar ve Canlı Tek Kart Demo (2:45 – 3:00):** Standart destede rütbenin Kaggle'ı geçmediğini, As kartının (`n<30`) güvenilmez olduğunu ve resim kartlarında tam kart düşüklüğünün takım tarafından geldiğini söyle; terminalden `python cekirdek.py "<resim>" [--kes]` ile canlı tek kart çalıştırıp bitir.
+
+---
+
+## (iii-ek) 1 Dakikalık "Mekanizma Deneyi" Anlatımı
+
+> **0:00–0:20 (Gözlem):** Bağımsız telefon fotoğraflarında (`playing-cards-master`) iki şaşırtıcı bulgu gördük: `spades` kapsaması %39'a düşmüş, sayılı kartlarda ise `n_blob - gerçek_rütbe = -2` tam 22 kez tekrarlanmıştı. `g2_f1_fdeg_spades_19.png` ve `d < 0` görsellerini incelediğimizde ikisinin de tek bir ortak mekanizmadan çıktığını gördük: takım maskesindeki **`5×5` morfolojik kapama**, üst-sol ve alt-sağ köşe simgelerini hemen yanındaki iki büyük pip'e yapıştırıyordu.
+>
+> **0:20–0:40 (Keşif — `-001`):** Bu yapışma `clubs`'ta 2 pip'in `solidity`'sini 0,70'in altına düşürüp filtrede kaybetmesine (`d = -2`), `spades`'te ise `sol_std`'yi 0,06'nın üstüne çıkarıp 19 kartın `"grup tutarsiz"` olarak reddedilmesine yol açıyordu. Takım pipeline'ını bozmadan `rutbe.py`'de **kapamasız `3×3` açma** kullandık; geliştirme kümesi `-001` (36 sayılı kart) üzerinde `n_blob == rütbe` oranı **%58,33'ten (21/36) %91,67'ye (33/36)** sıçradı.
+>
+> **0:40–1:00 (Bağımsız Doğrulama — `f_deg`):** Bu mekanizma gerçekten genelliyor mu diye hiç dokunulmamış **108 bağımsız sayılı kartta** (`f_deg`) tek sefer doğruladık: eski `5×5` kapama **45/108 (%41,67)** verirken, kapamasız `3×3` açma **73/108 (%67,59)** verdi (**+25,92 puan** artış). Yani görsel teşhisle bulduğumuz morfoloji mekanizması bağımsız testte de doğrulandı.
 
 ---
 

@@ -50,7 +50,7 @@ Proje sade bir **iki dosya** yapısındadır:
 | (2) Kart bul + kareye gerdir (`karti_kes_224`) | 2/5 | 2/2 | 2/5 |
 
 (2) yönteminde 3 fotoğrafta kart bulunamadı: beyazlık skoru + Otsu bu fotoğraflarda (açık renkli arka plan) tüm resmi tek kontur yaptı (en büyük kontur alan oranı 0,994–0,998; kabul aralığı 0,05–0,75).
-Görsel: [`ciktilar/g_kendi_kartlarim_iki_onisleme.png`](ciktilar/g_kendi_kartlarim_iki_onisleme.png), ham sonuç: [`ciktilar/sonuc_kendi_kartlarim_iki_onisleme.json`](ciktilar/sonuc_kendi_kartlarim_iki_onisleme.json).
+Görsel: [`ciktilar/grafikler/takim/g_kendi_kartlarim_iki_onisleme.png`](ciktilar/grafikler/takim/g_kendi_kartlarim_iki_onisleme.png), ham sonuç: [`ciktilar/veriler/sonuc_kendi_kartlarim_iki_onisleme.json`](ciktilar/veriler/sonuc_kendi_kartlarim_iki_onisleme.json).
 
 ---
 
@@ -101,3 +101,29 @@ Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı b
   - **Kaggle TEST (`N=245`):** Rütbe kapsama %74,29, karar verilenlerde **%79,12** (sayılı %71,19, RESİM %98,18), uçtan uca %58,78. Tam kart (takım+rütbe): ikisi kararlıda **%69,59** (103/148), kısmi %20,41, uçtan uca **%42,04**.
   - **Bağımsız `f_deg` (`N=133`):** Rütbe kapsama %79,70, karar verilenlerde **%73,58** (sayılı %66,67, RESİM %100,00), uçtan uca %58,65. Tam kart: ikisi kararlıda **%63,41** (52/82), kısmi %27,82, uçtan uca **%39,10**. Kart düzeyi (52 kart): rütbe %88,89 (32/36, uçtan uca %61,54), tam kart uçtan uca %38,46.
 - **Tek kart demo:** `python cekirdek.py "<resim>" [--kes]` artık `"Karo 7"`, `"Sinek As"`, `"Maça (resim kartı)"`, `"Karo emin değil"` şeklinde Türkçe tam kart çıktısı verir.
+
+---
+
+## Dosya Haritası
+
+```
+.
+├── cekirdek.py                 # Donmuş takım tanıma + kart kesme + tek kart CLI
+├── rutbe.py                    # Donmuş rütbe tanıma (A, 2..10, RESIM)
+├── deneyler.py / .ipynb        # VALID, TEST, bağımsız f_deg ve kendi_kartlarim değerlendirmesi
+├── README.md / requirements.txt
+├── belgeler/
+│   ├── rapor.md                # Tam proje raporu (Sonuç özeti, Wilson CI, hata analizi, sınırlar)
+│   └── hoca_hazirligi.md       # OpenCV sözlüğü, soru-cevaplar, mekanizma deneyi ve 3 dk sunum
+├── arastirma/                  # Tek seferlik araştırma/deney betikleri (sonuçları ciktilar/veriler/'de)
+│   ├── ayar_b_sonuclari.py     # AYAR (480) ve DOĞRULAMA-B (400) özellik/eğri JSON'unu üretti
+│   ├── analiz.py               # Wilson güven aralıkları, kart düzeyi analiz ve neden tabloları
+│   ├── kendi_kartlarim_karsilastirma.py  # 2 önişleme karşılaştırması (3'lü hâli Faz 1 betiğinde)
+│   └── g2_faz1_teshis.py, g2_faz2_gelistirme.py, g2_faz2_kapi.py, g2_faz2_final.py  # Rütbe aşaması
+└── ciktilar/
+    ├── grafikler/takim/        # Takım grafikleri (a* ROI, b* aday, c* özellik, d* eğri, e*/ozet_* matris, f* bağımsız, g_* kendi)
+    ├── grafikler/rutbe/        # Rütbe grafikleri (g2_f1_* teşhis, g2_f2_* kapı, final matris, 20 kart demo, 6 yanlış)
+    └── veriler/                # Tüm ham JSON ve CSV sonuç dosyaları (yerel *.pkl önbellekleri .gitignore'da)
+```
+
+- **`v1` çıktıları (`*_v1.*`):** Kapıda kalan ilk rütbe sürümünün sonuçları, `v1 → v2` revizyon farkını şeffaf biçimde belgelemek için saklanmıştır.

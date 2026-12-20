@@ -1,4 +1,27 @@
-# İskambil Kartı Simge Tanıma — Proje Raporu
+# İskambil Kartı Simge ve Rütbe Tanıma — Proje Raporu
+
+## Sonuç Özeti
+
+Bu projede derin öğrenme veya hazır sınıflandırıcı kullanmadan, yalnızca klasik görüntü işleme yöntemleriyle (`cekirdek.py` + `rutbe.py`) iskambil kartından **takım** (4 sınıf) ve **rütbe** (11 sınıf: `A`, `2..10`, `RESIM`) tahmin edilmiştir. Sistem emin olmadığı kartlarda `"emin degil"` / `"rutbe emin degil"` diyerek karar vermekten kaçınır; bu nedenle sonuçlar her zaman kapsama, karar verilenlerde doğruluk ve uçtan uca doğruluk olarak birlikte verilmiştir. **Tam kart (takım ve rütbe birlikte)** düzeyinde sistem **karar verdiği kartların yaklaşık %65–%70'inde doğru** (Kaggle TEST görülmemiş `%69,59`, bağımsız `%63,41`), **tüm kartlar paydada alındığında (uçtan uca) ise yaklaşık %40'ında doğru** (Kaggle TEST `%42,04`, bağımsız `%39,10`) sonuç verir. Takım tek başına karar verilenlerde `%85,86–%94,12` (uçtan uca `%61,54–%63,08`), rütbe tek başına karar verilenlerde `%73,58–%79,12` (uçtan uca `%58,65–%58,78`) bandındadır.
+
+### Ana Tablo (Görülmemiş Kartlar, %95 Wilson Güven Aralıklı)
+
+| Görev / Küme | Grup | Kapsama [%95 Wilson] | Karar Verilenlerde Doğruluk [%95 Wilson] | Uçtan Uca Doğruluk [%95 Wilson] | Kaynak |
+|---|---|---:|---:|---:|---|
+| **Takım** — Kaggle TEST (N=260) | GENEL | %73,46 [67,8–78,5] (191/260) | %85,86 [80,2–90,1] (164/191) | %63,08 [57,1–68,7] (164/260) | `sonuc_test.json` |
+| **Takım** — Kaggle TEST (N=180) | Sayılı (2–10) | %78,33 [71,8–83,7] (141/180) | %90,07 [84,0–94,0] (127/141) | %70,56 [63,5–76,7] (127/180) | `sonuc_test.json` |
+| **Takım** — Bağımsız `f_deg` (N=156) | GENEL | %65,38 [57,6–72,4] (102/156) | %94,12 [87,8–97,3] (96/102) | %61,54 [53,7–68,8] (96/156) | `sonuc_f_deg.json` |
+| **Takım** — Bağımsız `f_deg` (N=108) | Sayılı (2–10) | %73,15 [64,1–80,6] (79/108) | %100,00 [95,4–100,0] (79/79) | %73,15 [64,1–80,6] (79/108) | `sonuc_f_deg.json` |
+| **Rütbe** — TEST görülmemiş (N=245) | GENEL | %74,29 [68,5–79,4] (182/245) | %79,12 [72,6–84,4] (144/182) | %58,78 [52,5–64,8] (144/245) | `g2_f2_final_sonuc.json` |
+| **Rütbe** — TEST görülmemiş (N=165) | Sayılı (2–10) | %71,52 [64,2–77,9] (118/165) | %71,19 [62,4–78,6] (84/118) | %50,91 [43,3–58,4] (84/165) | `g2_f2_final_sonuc.json` |
+| **Rütbe** — `f_deg` görülmemiş (N=133) | GENEL | %79,70 [72,1–85,7] (106/133) | %73,58 [64,5–81,0] (78/106) | %58,65 [50,1–66,7] (78/133) | `g2_f2_final_sonuc.json` |
+| **Rütbe** — `f_deg` görülmemiş (N=85) | Sayılı (2–10) | %81,18 [71,6–88,1] (69/85) | %66,67 [54,9–76,6] (46/69) | %54,12 [43,6–64,3] (46/85) | `g2_f2_final_sonuc.json` |
+| **Tam Kart** — TEST görülmemiş (N=245) | GENEL | %60,41 [54,2–66,3] (148/245) | %69,59 [61,8–76,4] (103/148) | **%42,04 [36,0–48,3] (103/245)** | `g2_f2_final_sonuc.json` |
+| **Tam Kart** — `f_deg` görülmemiş (N=133) | GENEL | %61,65 [53,2–69,5] (82/133) | %63,41 [52,6–73,0] (52/82) | **%39,10 [31,2–47,6] (52/133)** | `g2_f2_final_sonuc.json` |
+
+*(Not: Rütbe ve Tam Kart satırlarında Faz 1 galerilerinde görülen 15 TEST ve 23 `f_deg` kartı hariç tutulmuştur. Kısmi doğru oranı TEST görülmemişte %20,41 [50/245], `f_deg` görülmemişte %27,82 [37/133]'tür.)*
+
+---
 
 > Kaynak göstergesi: her sayının yanında veya tablonun "Kaynak" sütununda ilgili dosya (`ciktilar/…`) yazılıdır.
 > Tüm sayılar bu dosyalardan okunmuştur. ⚠ = ilgili payda n<30, istatistiksel olarak **güvenilmez**.
@@ -310,6 +333,13 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 ### 14.4 Hata Analizi ve Sınırlar (`g2_f2_final_sonuc.json`)
 - **RESİM kolunun aşırı tetiklenmesi (TEST):** **22 sayılı kart** yanlışlıkla `RESIM` tahmin edildi (medyan merkez kenar yoğunluğu **0,322**); bunlar yıpranmış parşömen/dokulu ve süslü çizimli kartlar (`g2_f2_yanlis_6kart.png`). Buna karşılık tek standart desteli `f_deg`'de sayılı→RESİM hatası **0** çıktı.
 - **A/2/3 düşük kapsaması:** TEST'te `A` (11/20 yok: belirsiz bölge 6, tek pip `<2000` 4, köşe grubu 1), `2` (5/20 yok: aday yok 3, belirsiz 2), `3` (7/20 yok: aday yok 4). `f_deg`'de `A` (0/5 doğru, 7/12 yok): bu destede `CA/DA/HA` pip alanı `<2000 px²`, `SA` ise süslü merkez çizimi nedeniyle `RESIM` (2) çıkıyor.
-- **En sık karışmalar:** TEST: `8→RESIM` (4), `4/10/3/2→RESIM` (3'er), `10→9` (3). `f_deg`: `5→3` (4), `4→2` (3), `6→3` (2), `9→4` (2) — `-004` fotoğraflarındaki ışık parlaması nedeniyle bir sütundaki piplerin maskeye girememesi.
-- **Uçtan uca tavan:** İki bağımsız kararın (takım VE rütbe) ikisinin birden karar verip doğru çıkması gerektiğinden uçtan uca tam kart doğruluğu **%39–%42** (sayılıda **%47–%49**), tek başına rütbe uçtan uca **~%58–%59** bandında kalır. J/Q/K ayrımı yapılmaz.
+- **En sık karışmalar:** TEST: `8→RESIM` (4), `4/10/3/2→RESIM` (3'er), `10→9` (3). `f_deg`: `5→3` (4), `4→2` (3), `6→3` (2), `9→4` (2).
+- **Rütbe ve Tam Kart Sınırları (açık liste):**
+  - **(a) Standart destede rütbe doğruluğu Kaggle'dan yüksek çıkmadı:** Bağımsız görülmemiş sayılı rütbe doğruluğu **%66,67 [54,9–76,6] (46/69)** iken Kaggle TEST görülmemiş sayılı **%71,19 [62,4–78,6] (84/118)** çıktı; %95 Wilson güven aralıkları örtüşüyor.
+  - **(b) Eksik sayım hatalarının kesin nedeni doğrulanmadı:** `f_deg`'deki `5→3` (4), `4→2` (3), `6→3` (2), `9→4` (2) hatalarının tamamı görsel olarak tek tek doğrulanmadı; bu nedenle nedenleri **belirsizdir**.
+  - **(c) As (`A`) kartı güvenilmez:** TEST 6/9 (%66,67), bağımsız 0/5 (%0,00); hem örnek sayısı az (`n<30`) hem de mutlak alan eşiği (`2000 px²`) desteden desteye kırılıyor.
+  - **(d) v2 eşik seçimi notu:** `v2` eşikleri `DOĞRULAMA-B` yanlışlarına bakılarak seçildi ve `valid` kümesi `v1` sonuçlarını önceden görmüştü.
+  - **(e) Resim kartlarında tam kart düşüklüğü takım tarafından geliyor:** Bağımsızda resim rütbesi **32/32 (%100,00)** iken tam kart **10/15 (%66,67)**; TEST'te resim rütbesi **54/55 (%98,18)** iken tam kart **22/31 (%70,97)**. Yani resim kartlarında hata kaynağı rütbe değil, takım modülünün figür desenini pip sanmasıdır.
+  - **(f) `n<30` hücreler:** As satırları ve bağımsız resim tam kartı dahil `n<30` olan tüm hücreler istatistiksel olarak **güvenilmezdir**.
+- **Uçtan uca tavan:** İki bağımsız kararın (takım VE rütbe) ikisinin birden karar verip doğru çıkması gerektiğinden uçtan uca tam kart doğruluğu **~%40** (`%42,04` TEST, `%39,10` bağımsız), tek başına rütbe uçtan uca **~%59** bandında kalır. J/Q/K ayrımı yapılmaz.
 - **Görseller:** `g2_f2_test_karisiklik.png`, `g2_f2_fdeg_karisiklik.png`, `g2_f2_test_rutbe_bar.png`, `g2_f2_fdeg_rutbe_bar.png`, `g2_f2_demo_20kart.png` (20 rastgele kart, cherry-pick yok), `g2_f2_yanlis_6kart.png`.
