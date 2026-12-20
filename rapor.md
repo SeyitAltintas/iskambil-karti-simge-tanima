@@ -1,0 +1,269 @@
+# İskambil Kartı Simge Tanıma — Proje Raporu
+
+> Kaynak göstergesi: her sayının yanında veya tablonun "Kaynak" sütununda ilgili dosya (`ciktilar/…`) yazılıdır.
+> Tüm sayılar bu dosyalardan okunmuştur. ⚠ = ilgili payda n<30, istatistiksel olarak **güvenilmez**.
+> Güven aralığı: %95 Wilson (hesaplayan kod: `analiz.py`, `ayar_b_sonuclari.py`).
+
+## 1. Amaç
+
+Bir iskambil kartı görüntüsünden **simgeyi** (hearts, diamonds, spades, clubs) yalnızca **klasik görüntü işleme** yöntemleriyle (HSV, eşikleme, morfoloji, kontur, momentler, `approxPolyDP`, `convexHull`, `convexityDefects`) tanımak. Derin öğrenme, sklearn, YOLO ve hazır sınıflandırıcı kullanılmamıştır; karar kuralları ve eşikler elle yazılmıştır. Sistem yalnızca **takımı** tahmin eder; kartın rütbesini (7, K gibi) tahmin etmez.
+
+Ölçüler (üç sayı birlikte verilir):
+- **Kapsama** = karar verilen kart / tüm kart. Sistem emin olmadığında `"emin degil"` der.
+- **Karar verilenlerde doğruluk** = doğru karar / karar verilen kart.
+- **Uçtan uca doğruluk** = doğru karar / tüm kart (karar vermeyenler yanlış sayılır). **Farklı kapsamdaki sistemleri veya veri setlerini karşılaştırmak için adil olan ölçü budur.**
+
+## 2. Veri setleri ve bölümleme
+
+| Küme | Kart/resim | Kullanım | Kaynak |
+|---|---:|---|---|
+| Kaggle `train` (joker hariç) | 7509 | AYAR ve DOĞRULAMA-B bunun alt kümeleri | `deneyler.py` çıktısı |
+| **AYAR** | 480 (takım başına 120, seed=11) | Özellik ve eşik seçimi | `sonuc_ayar_dogrulama_b.json` |
+| **DOĞRULAMA-B** | 400 (takım başına 100, seed=21, AYAR ile çakışmaz) | Güven ölçeğinin (çalışma noktasının) seçimi + dürüst iç doğrulama | `sonuc_ayar_dogrulama_b.json` |
+| Kaggle `valid` | 260 | Yalnızca ikinci kontrol (tam tarafsız değil, bkz. §3) | `sonuc_valid.json` |
+| Kaggle `test` | 260 | Eşikler dondurulduktan sonra nihai test | `sonuc_test.json` |
+| Bağımsız GELİŞTİRME (`-001`) | 52 telefon fotoğrafı | Yalnızca kart bulma/kesme yönteminin geliştirilmesi | `sonuc_f_gel.json` |
+| Bağımsız DEĞERLENDİRME (`-002…-005`) | 156 telefon fotoğrafı (= 52 kart × 2–4 fotoğraf; dağılım {2 foto: 2 kart, 3 foto: 48 kart, 4 foto: 2 kart}) | Bağımsız test | `sonuc_f_deg.json`, `analiz_sonuclari.json` |
+| Kendi kartlarım | 5 fotoğraf | Gözlem (n<30) | `sonuc_kendi_kartlarim_iki_onisleme.json` |
+
+- Kaggle seti: *Cards Image Dataset Classification* (`gpiosenka`, lisans CC0). Resimler 224×224'tür. Joker atlanmıştır; etiket klasör adının son kelimesidir.
+- Bağımsız set: `dip-course/playing-cards` (fork; kaynağı `lordloh/playing-cards`, lisans tanımlı değil). Etiket dosya adından: `cards-[<takım><rütbe>]-nnn.jpg`, `C/D/H/S` = clubs/diamonds/hearts/spades, `0` = 10, `W1/W2` joker (atlandı). 208 kart fotoğrafı = 52 kart kodu; `nnn` dağılımı: 001:52, 002:52, 003:50, 004:47, 005:7. Her kodda tam 4 fotoğraf yoktur (CK, CQ: 3; SJ, SQ: 5 fotoğraf).
+- Kaggle klasöründeki `.h5` model dosyaları **hiç yüklenmemiştir**; kodda keras/tensorflow içe aktarılmaz.
+
+## 3. Sızıntı önlemleri ve açıklıklar
+
+Önlemler:
+1. Eşiklerin tamamı AYAR kümesinden (ve güven ölçeği DOĞRULAMA-B eğrisinden) seçildi; AYAR ile DOĞRULAMA-B arasında ortak resim yoktur (`ayar_b_sonuclari.py` içindeki `assert`).
+2. `ESIKLER` ve `KART_BULMA` sözlükleri dondurulmuştur; her değerlendirme başında `esik_kontrol()` / `kart_bulma_kontrol()` ile doğrulanır (`cekirdek.py`).
+3. Kaggle TEST ve bağımsız DEĞERLENDİRME, eşikler dondurulduktan sonra çalıştırıldı; sonuçlara bakılarak eşik, kural veya özellik **değiştirilmedi**. Sonradan yalnızca tekrar üretilebilirlik için aynı dondurulmuş kodla bir kez daha çalıştırıldı (sonuçlar birebir aynı, bkz. §10).
+4. Kart bulma yöntemi yalnızca `-001` fotoğraflarına bakılarak kuruldu; DEĞERLENDİRME'de önce yalnızca kart bulma çalıştırıldı.
+
+Açıklıklar (sonuçların iyimser olabileceği yerler):
+- **valid tam tarafsız değil:** ilk karar-kuralı denemesinde valid sonuçları görüldü; ardından aday bulma düzeltmeleri ve bir kod hatası (numpy `bool + bool` toplamının VEYA gibi davranması) düzeltildi. Bu yüzden valid yalnızca ikinci kontroldür.
+- **DOĞRULAMA-B bir miktar iyimser:** güven ölçeği (çalışma noktası) bu kümenin eğrisinden seçildi.
+- **Aday bulma filtreleri** (alan üst sınırı, solidity alt sınırı vb.) geliştirme sırasında train görsellerine (20 kartlık (b) örneği ve 24 kartlık adaysız inceleme) bakılarak ayarlandı.
+- **Özellik seçimi iyimserliği:** her çift için 14 aday özellikten, AYAR'daki yaklaşık 180 kartta en iyi dengeli doğruluğu veren özellikler seçildi (`sonuc_ayar_dogrulama_b.json`).
+- **Hata etiketleri elle:** TEST hatalarının "yanlış blob grubu" etiketi görsele bakılarak elle verildi (`hata_etiket_test.json`); bu yalnızca raporlama içindir.
+- **Bağımsız setteki fotoğraflar bağımsız değildir:** aynı kartın 2–4 fotoğrafı vardır; 156 fotoğrafın etkin örnek sayısı 52 karta yakındır (bkz. §7). Fotoğraf düzeyindeki güven aralıkları bu yüzden olduğundan dar çıkar.
+- Kaggle train/test arasında yinelenen/çok benzer görüntü olup olmadığı **kontrol edilmedi**.
+
+## 4. Yöntem
+
+```
+Kart görüntüsü
+ ├─ (telefon fotoğrafı ise) uzun kenar ≤1000 px → beyazlık skoru V−2S → Otsu → kapama(15×15)/açma(7×7)
+ │      → en büyük kontur (alan %5–%75) → 4 köşe (approxPolyDP kademeli → convexHull → minAreaRect)
+ │      → warpPerspective ile 224×224 (gerekirse 2. geçiş)
+ ▼
+224×224 kart
+ ▼
+HSV maskeleri: kırmızı (H≤10 veya ≥170, S≥110, V≥60)  ∪  koyu (V ≤ clip(0.6·medyan(V), 80, 140))
+ ▼  kapama(5×5) → açma(3×3) → findContours(RETR_CCOMP)  (kenara değen büyük zeminin delikleri de aday)
+Aday filtreleri: alan 40–12000, kenara değmeme, en/boy ≤2,2, solidity ≥0,70
+ ▼
+Grup seçimi: alanı ±%35 benzeyen en güçlü tekrar eden grup (skor = n² × ortalama alan)
+ ▼
+Kart başına grup MEDYANI özellikler: solidity, approxPolyDP köşe sayısı, convexityDefects sayısı/derinliği,
+ Hu momentleri, radyal mesafe profili tepe sayısı, çevre/hull çevresi, alan/minAreaRect, blob içi kırmızı oranı
+ ▼
+Güven: ≥2 blob ve alan CV ≤0,225 ve solidity std ≤0,06  (tek blob: 2500≤alan≤12000, solidity≥0,80, resmin en büyük adayı)
+ ▼ geçmezse "emin degil"
+Renk: blob içi kırmızı oranı ≥0,5 → kırmızı grup, değilse siyah grup
+ ├─ kırmızı: hu3>3,33, tepe sayısı>3, dikdörtgensellik>0,759 oylarından ≥1 → diamonds, aksi halde hearts
+ └─ siyah:   çentik sayısı>3,5, çevre/hull çevresi>1,131, köşe sayısı>11 oylarından ≥2 → clubs, aksi halde spades
+```
+
+Eşiklerin tamamı `cekirdek.py` içindeki `ESIKLER` ve `KART_BULMA` sözlüklerindedir. AYAR'da özelliklerin tek eşikle dengeli doğruluğu (`sonuc_ayar_dogrulama_b.json`, `ayirma_tablosu_AYAR`):
+- spades–clubs (181 kart): `kusur_say` 86,274, `kose` 85,064, `cevre_oran` 84,061, `solidity` 82,166
+- hearts–diamonds (183 kart): `hu3` 96,326, `tepe_say` 88,912, `dikdortgen` 82,924, `hu1` 81,114
+
+Kapsama–doğruluk eğrisinden (DOĞRULAMA-B, `sonuc_ayar_dogrulama_b.json`) güven ölçeği 1,5 seçildi (taban 0,15/0,04 × 1,5 = 0,225/0,06); ölçüt: "karar verilenlerde doğruluk ≥ %85 koşuluyla uçtan uca en yüksek".
+
+## 5. Vazgeçilen yöntem: sabit köşe ROI
+
+İlk yaklaşım sol üst köşedeki rütbe altındaki küçük simgeyi sabit bir pencereyle kesmekti. 20 rastgele kartta **görsel inceleme** ile bu pencerenin kartların yaklaşık yarısında simgeyi yakalamadığı görüldü (kartlar eğik, elde tutuluyor, arka plan var, köşe konumu değişiyor). Bu bir **sayısal ölçüm değil, görsel sayımdır**; kanıt: `ciktilar/a2_roi_20kart.png`. Bu nedenle tüm karttan aday simge bulup grup seçen yönteme geçildi.
+
+## 6. Sonuçlar (Kaggle)
+
+### 6.1 AYAR (eşiklerin seçildiği küme — iyimser)
+| Grup | Kapsama (karar/kart) [%95 Wilson] | Karar verilenlerde doğruluk [%95 Wilson] | Uçtan uca doğruluk [%95 Wilson] | Not | Kaynak |
+|---|---|---|---|---|---|
+| GENEL | %76,04 [72,0–79,6] (365/480) | %87,12 [83,3–90,2] (318/365) | %66,25 [61,9–70,3] (318/480) |  | `sonuc_ayar_dogrulama_b.json` |
+| Sayılı (2–10) | %84,49 [80,1–88,1] (267/316) | %89,51 [85,3–92,6] (239/267) | %75,63 [70,6–80,0] (239/316) |  | `sonuc_ayar_dogrulama_b.json` |
+| As | %62,50 [49,4–74,0] (35/56) | %82,86 [67,3–91,9] (29/35) | %51,79 [39,0–64,3] (29/56) |  | `sonuc_ayar_dogrulama_b.json` |
+| Resim (J, Q, K) | %58,33 [48,9–67,2] (63/108) | %79,37 [67,8–87,5] (50/63) | %46,30 [37,2–55,7] (50/108) |  | `sonuc_ayar_dogrulama_b.json` |
+
+AYAR'da adaysız kart: 26/480.
+
+### 6.2 DOĞRULAMA-B (400 kart; çalışma noktası bu kümeden seçildi)
+| Grup | Kapsama (karar/kart) [%95 Wilson] | Karar verilenlerde doğruluk [%95 Wilson] | Uçtan uca doğruluk [%95 Wilson] | Not | Kaynak |
+|---|---|---|---|---|---|
+| GENEL | %74,00 [69,5–78,1] (296/400) | %85,47 [81,0–89,0] (253/296) | %63,25 [58,4–67,8] (253/400) |  | `sonuc_ayar_dogrulama_b.json` |
+| Sayılı (2–10) | %82,09 [77,1–86,2] (220/268) | %90,45 [85,8–93,7] (199/220) | %74,25 [68,7–79,1] (199/268) |  | `sonuc_ayar_dogrulama_b.json` |
+| As | %54,55 [38,0–70,2] (18/33) | %77,78 [54,8–91,0] (14/18) | %42,42 [27,2–59,2] (14/33) | GÜVENİLMEZ (n<30) | `sonuc_ayar_dogrulama_b.json` |
+| Resim (J, Q, K) | %58,59 [48,7–67,8] (58/99) | %68,97 [56,2–79,4] (40/58) | %40,40 [31,3–50,3] (40/99) |  | `sonuc_ayar_dogrulama_b.json` |
+
+DOĞRULAMA-B'de adaysız kart: 19/400 (%4,75).
+
+### 6.3 Kaggle VALID (ikinci kontrol)
+| Grup | Kapsama (karar/kart) [%95 Wilson] | Karar verilenlerde doğruluk [%95 Wilson] | Uçtan uca doğruluk [%95 Wilson] | Not | Kaynak |
+|---|---|---|---|---|---|
+| GENEL | %81,54 [76,4–85,8] (212/260) | %83,96 [78,4–88,3] (178/212) | %68,46 [62,6–73,8] (178/260) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Sayılı (2–10) | %90,56 [85,4–94,0] (163/180) | %90,80 [85,4–94,3] (148/163) | %82,22 [76,0–87,1] (148/180) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| As | %70,00 [48,1–85,5] (14/20) ⚠ | %57,14 [32,6–78,6] (8/14) ⚠ | %40,00 [21,9–61,3] (8/20) ⚠ | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Resim (J, Q, K) | %58,33 [45,7–69,9] (35/60) | %62,86 [46,3–76,8] (22/35) | %36,67 [25,6–49,3] (22/60) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Kaynak: ≥2 blob kararı | %76,54 [71,0–81,3] (199/260) | %85,43 [79,9–89,7] (170/199) | %65,38 [59,4–70,9] (170/260) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Kaynak: tek blob kararı | %5,00 [2,9–8,4] (13/260) | %61,54 [35,5–82,3] (8/13) ⚠ | %3,08 [1,6–6,0] (8/260) | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Takım: hearts | %78,46 [67,0–86,7] (51/65) | %76,47 [63,2–86,0] (39/51) | %60,00 [47,9–71,0] (39/65) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Takım: diamonds | %81,54 [70,4–89,1] (53/65) | %81,13 [68,6–89,4] (43/53) | %66,15 [54,0–76,5] (43/65) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Takım: spades | %86,15 [75,7–92,5] (56/65) | %98,21 [90,6–99,7] (55/56) | %84,62 [73,9–91,4] (55/65) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+| Takım: clubs | %80,00 [68,7–87,9] (52/65) | %78,85 [66,0–87,8] (41/52) | %63,08 [50,9–73,8] (41/65) |  | `analiz_guven_araliklari.csv`, `sonuc_valid.json` |
+
+### 6.4 Kaggle TEST (nihai; eşikler dondurulduktan sonra)
+| Grup | Kapsama (karar/kart) [%95 Wilson] | Karar verilenlerde doğruluk [%95 Wilson] | Uçtan uca doğruluk [%95 Wilson] | Not | Kaynak |
+|---|---|---|---|---|---|
+| GENEL | %73,46 [67,8–78,5] (191/260) | %85,86 [80,2–90,1] (164/191) | %63,08 [57,1–68,7] (164/260) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Sayılı (2–10) | %78,33 [71,8–83,7] (141/180) | %90,07 [84,0–94,0] (127/141) | %70,56 [63,5–76,7] (127/180) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| As | %75,00 [53,1–88,8] (15/20) ⚠ | %80,00 [54,8–93,0] (12/15) ⚠ | %60,00 [38,7–78,1] (12/20) ⚠ | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Resim (J, Q, K) | %58,33 [45,7–69,9] (35/60) | %71,43 [54,9–83,7] (25/35) | %41,67 [30,1–54,3] (25/60) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Kaynak: ≥2 blob kararı | %68,08 [62,2–73,4] (177/260) | %85,31 [79,3–89,8] (151/177) | %58,08 [52,0–63,9] (151/260) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Kaynak: tek blob kararı | %5,38 [3,2–8,8] (14/260) | %92,86 [68,5–98,7] (13/14) ⚠ | %5,00 [2,9–8,4] (13/260) | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Takım: hearts | %66,15 [54,0–76,5] (43/65) | %79,07 [64,8–88,6] (34/43) | %52,31 [40,4–64,0] (34/65) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Takım: diamonds | %76,92 [65,4–85,5] (50/65) | %90,00 [78,6–95,7] (45/50) | %69,23 [57,2–79,1] (45/65) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Takım: spades | %75,38 [63,7–84,2] (49/65) | %89,80 [78,2–95,6] (44/49) | %67,69 [55,6–77,8] (44/65) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+| Takım: clubs | %75,38 [63,7–84,2] (49/65) | %83,67 [71,0–91,5] (41/49) | %63,08 [50,9–73,8] (41/65) |  | `analiz_guven_araliklari.csv`, `sonuc_test.json` |
+
+Karar verilmeyen kartların nedeni (TEST): aday yok 22, grup tutarsız 23, tek blob şartı sağlanmadı 24 (`sonuc_test.json`). Adaysız kart: 22/260.
+
+## 7. Bağımsız test (`playing-cards-master`, telefon fotoğrafları)
+
+Kart bulma: **156/156** DEĞERLENDİRME fotoğrafında kart bulundu, 0 başarısız (4 köşe: `approxPolyDP` 156, `convexHull` 0, `minAreaRect` 0; 2. geçiş 42 fotoğrafta tetiklendi). Kaynak: `f4_deg_24kart.png` ve konsol çıktısı (dosyaya yazılmadı). GELİŞTİRME (`-001`) 52 fotoğraf: karar 32/52, doğru 32/32 (bilgi amaçlı, `sonuc_f_gel.json`).
+
+### 7.1 Fotoğraf düzeyi (156 fotoğraf)
+| Grup | Kapsama (karar/kart) [%95 Wilson] | Karar verilenlerde doğruluk [%95 Wilson] | Uçtan uca doğruluk [%95 Wilson] | Not | Kaynak |
+|---|---|---|---|---|---|
+| GENEL | %65,38 [57,6–72,4] (102/156) | %94,12 [87,8–97,3] (96/102) | %61,54 [53,7–68,8] (96/156) |  | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Sayılı (2–10) | %73,15 [64,1–80,6] (79/108) | %100,00 [95,4–100,0] (79/79) | %73,15 [64,1–80,6] (79/108) |  | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| As | %58,33 [32,0–80,7] (7/12) ⚠ | %85,71 [48,7–97,4] (6/7) ⚠ | %50,00 [25,4–74,6] (6/12) ⚠ | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Resim (J, Q, K) | %44,44 [29,5–60,4] (16/36) | %68,75 [44,4–85,8] (11/16) ⚠ | %30,56 [18,0–46,9] (11/36) | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Kaynak: ≥2 blob kararı | %62,82 [55,0–70,0] (98/156) | %95,92 [90,0–98,4] (94/98) | %60,26 [52,4–67,6] (94/156) |  | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Kaynak: tek blob kararı | %2,56 [1,0–6,4] (4/156) | %50,00 [15,0–85,0] (2/4) ⚠ | %1,28 [0,4–4,6] (2/156) | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Takım: hearts | %61,54 [45,9–75,1] (24/39) | %91,67 [74,2–97,7] (22/24) ⚠ | %56,41 [41,0–70,7] (22/39) | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Takım: diamonds | %82,05 [67,3–91,0] (32/39) | %100,00 [89,3–100,0] (32/32) | %82,05 [67,3–91,0] (32/39) |  | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Takım: spades | %39,02 [25,7–54,3] (16/41) | %87,50 [64,0–96,5] (14/16) ⚠ | %34,15 [21,6–49,5] (14/41) | GÜVENİLMEZ (n<30) | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+| Takım: clubs | %81,08 [65,8–90,5] (30/37) | %93,33 [78,7–98,2] (28/30) | %75,68 [59,9–86,6] (28/37) |  | `analiz_guven_araliklari.csv`, `sonuc_f_deg.json` |
+
+### 7.2 Kart düzeyi (52 kart; aynı kartın fotoğrafları arasında çoğunluk oyu)
+Çoğunluk oyu yalnızca raporlama amaçlı bir toplulaştırmadır (sistemin parçası değildir); beraberlik olursa karar yok sayılır (bu veride beraberlik: 0).
+
+| Ölçü | Değer | Kaynak |
+|---|---|---|
+| Kart sayısı | 52 (etkin örnek sayısı bu sayıya yakındır) | `analiz_kart_duzeyi_f_deg.csv` |
+| Kapsama | %80,77 [68,1–89,2] (42/52) | `analiz_sonuclari.json` |
+| Karar verilen kartlarda doğruluk | %90,48 [77,9–96,2] (38/42) | `analiz_sonuclari.json` |
+| Uçtan uca | %73,08 [59,7–83,2] (38/52) | `analiz_sonuclari.json` |
+| ≥2 fotoğrafında karar çıkan kartlarda tutarlılık (kararlar aynı) | 33/35 | `analiz_sonuclari.json` |
+| Kart düzeyinde yanlış kartlar | CK (clubs→spades), CQ (clubs→spades), HJ (hearts→diamonds), HQ (hearts→diamonds) | `analiz_kart_duzeyi_f_deg.csv` |
+
+Not: kart düzeyindeki kapsama, fotoğraf düzeyindekinden yüksektir çünkü bir kart için üç fotoğraftan birinde karar çıkması yeterlidir; bu nedenle kart düzeyi sayıları Kaggle TEST ile doğrudan karşılaştırılmamalıdır.
+
+### 7.3 Kaggle TEST ile karşılaştırma (uçtan uca karşılaştırma adildir)
+
+| Ölçü | Kaggle TEST (260 kart) | Bağımsız (156 fotoğraf) |
+|---|---|---|
+| Kapsama | %73,46 [67,8–78,5] | %65,38 [57,6–72,4] |
+| Karar verilenlerde doğruluk | %85,86 [80,2–90,1] | %94,12 [87,8–97,3] |
+| **Uçtan uca** | **%63,08 [57,1–68,7]** | **%61,54 [53,7–68,8]** |
+| Sayılı kartlar, karar verilenlerde doğruluk | %90,07 [84,0–94,0] | %100,00 [95,4–100,0] |
+
+Yorum:
+- **Uçtan uca** değerler (%63,08 ve %61,54) birbirine yakındır ve güven aralıkları örtüşmektedir. Bağımsız sette sistem, Kaggle'a göre **uçtan uca belirgin biçimde daha iyi veya daha kötü değildir**; fark bu veriyle ayırt edilemez.
+- Bağımsız sette karar verilenlerde doğruluk daha yüksektir (%94,12 ve %85,86), ancak aynı anda kapsama düşmüştür (%65,38 ve %73,46). Bu yükselişin bir kısmı **seçicilik etkisi** olabilir (daha az ve daha kolay kartta karar verildiği için); bu veriyle seçicilik etkisi ile gerçek iyileşme ayrılamaz.
+- Bağımsız set tek bir standart desteden temiz fotoğraflardan oluşur; Kaggle ise çok sayıda farklı destedir. Bu fark, iki sonucun neden yakın olduğunu veya neden farklı çıkabileceğini açıklamaya yetmez; nedeni **belirsizdir**.
+- Aynı karttan 2–4 fotoğraf olduğu için fotoğraf düzeyi aralıklar dardır; etkin örnek sayısı 52'ye yakındır.
+
+## 8. Hata analizi
+
+### 8.1 Kaggle TEST: 27 yanlış karar
+Üç kategori (kaynak: `hata_ayristirma_test.json`; (c) görsele bakılarak elle etiketlendi):
+- **(a) Renk hatası** (kırmızı↔siyah, grup doğru): 4
+- **(b) Renk doğru, çift içinde yanlış** (hearts↔diamonds, spades↔clubs): 9
+- **(c) Yanlış blob grubu seçilmiş**: 14 (bunların 7'si renk hatasına, 7'si çift içi hataya yol açmış)
+- "Süslü/zor sayılı kart" olarak işaretlenen yanlışlar: 10. Yanlışların rank grubu: sayılı 14, as 3, resim 10.
+
+### 8.2 hearts neden TEST'te en zayıf takım? (`analiz_sonuclari.json`, `sonuc_test.json`)
+- hearts: karar verilenlerde doğruluk %79,07 [64,8–88,6], uçtan uca %52,31 — dört takımın en düşüğü.
+- Yanlış karar sayısı: hearts 9, clubs 8, diamonds 5, spades 5. Karar verilmeyen: hearts 22 (en çok; aday yok 9, grup tutarsız 5, tek blob 8).
+- hearts satırı (gerçek→tahmin): emin degil: 22, hearts: 34, spades: 5, diamonds: 3, clubs: 1.
+- 9 yanlışın **6'sı renk hatasıdır** (kırmızı→siyah: spades 5, clubs 1), **3'ü** hearts→diamonds. Rank grubu: as 1, sayılı 4, resim 4.
+- Elle etikete göre 9 yanlışın 5'inde yanlış blob grubu seçilmiştir, 4'ünde grup doğrudur (siyah zeminli altın/beyaz kalpli iki deste ve yıpranmış dokulu iki kart).
+- Rank kompozisyonu dört takımda aynıdır (5 as / 45 sayılı / 15 resim), yani fark kompozisyondan gelmez. hearts'ın neden diğerlerinden daha çok etkilendiği bu tablolardan **çıkarılamaz (belirsiz)**.
+
+| Kart | Rütbe (grup) | Tahmin | n blob | Etiket | Neden (elle) |
+|---|---|---|---:|---|---|
+| #13 | ace (as) | spades | 2 | grup doğru | siyah kartta altın köşe kalbi kırmızı eşiğine girmedi |
+| #50 | five (sayili) | spades | 6 | grup doğru | siyah kartta beyaz kalpler; simge doğru ama kırmızı değil |
+| #72 | four (sayili) | diamonds | 3 | grup doğru | yıpranmış dokulu zeminde kalp kenarları bozulmuş |
+| #93 | jack (resim) | spades | 2 | yanlış blob grubu (c) | siyah-beyaz çizimde simge yerine desen parçası seçilmiş |
+| #112 | king (resim) | clubs | 4 | yanlış blob grubu (c) | resim kartında simge yerine yüz/elbise parçaları seçilmiş |
+| #133 | nine (sayili) | spades | 2 | yanlış blob grubu (c) | pembe at çizimli kartta simge yerine desen benekleri seçilmiş |
+| #153 | queen (resim) | diamonds | 4 | yanlış blob grubu (c) | köşe kalpleriyle birlikte kenardaki kırmızı süsler seçilmiş |
+| #154 | queen (resim) | spades | 2 | yanlış blob grubu (c) | resim kartında kalp yerine elbisedeki koyu parçalar seçilmiş |
+| #232 | three (sayili) | diamonds | 2 | grup doğru | yıpranmış dokulu zeminde kalp şekli bozulmuş |
+
+### 8.3 Bağımsız DEĞERLENDİRME: 6 yanlış karar (`hata_ayristirma_f_deg.json`)
+(a) renk hatası 0, (b) çift içi 1, (c) yanlış blob grubu 5. Yanlışların rank grubu: sayılı 0, as 1, resim 5. Kart düzeyinde yanlış kartlar: CK, CQ, HJ, HQ (hepsi resim kartı).
+
+### 8.4 Karar verilmeyen kartlar: takım × neden
+Bağımsız DEĞERLENDİRME (`analiz_neden_f_deg.csv`):
+
+| Takım | Kart | Karar verilmeyen | Kapsama | aday yok | grup tutarsız | tek blob (şart sağlanmadı) |
+|---|---:|---:|---:|---:|---:|---:|
+| hearts | 39 | 15 | %61,54 | 2 | 9 | 4 |
+| diamonds | 39 | 7 | %82,05 | 0 | 1 | 6 |
+| spades | 41 | 25 | %39,02 | 0 | 19 | 6 |
+| clubs | 37 | 7 | %81,08 | 4 | 1 | 2 |
+
+Kaggle TEST (`analiz_neden_test.csv`):
+
+| Takım | Kart | Karar verilmeyen | Kapsama | aday yok | grup tutarsız | tek blob (şart sağlanmadı) |
+|---|---:|---:|---:|---:|---:|---:|
+| hearts | 65 | 22 | %66,15 | 9 | 5 | 8 |
+| diamonds | 65 | 15 | %76,92 | 7 | 6 | 2 |
+| spades | 65 | 16 | %75,38 | 3 | 6 | 7 |
+| clubs | 65 | 16 | %75,38 | 3 | 6 | 7 |
+
+**spades'in bağımsız testteki düşük kapsaması (%39,02, 16/41):** 25 kartın 19'unda neden "grup tutarsız"dır (diğer takımlarda 9, 1, 1). Ölçülen değerler: karar verilmeyen spades kartlarında medyan grup içi solidity std = 8,1785 (eşik 0,06) ve blob sayısı 4–10 arasındadır; karar verilen spades kartlarında medyan = 0,4124 ve blob sayısı 1–3'tür. Karar verilmeyen 25 kartın 20'si sayılı karttır. Bu, güven kuralının çok pipli spades fotoğraflarında sistematik olarak tetiklendiğini gösterir; fakat **neden** çok pipli spades fotoğraflarında diğer takımlardan daha tutarsız grup çıktığı bu tablolardan çıkarılamaz — **belirsiz**. (Kaggle valid/TEST'te spades kapsaması %86,15 ve %75,38 olup düşük değildir; sorun bağımsız sete özgüdür.)
+
+## 9. Kendi kartlarım (n=5, gözlem amaçlı, ⚠ güvenilmez)
+İki önişleme **ayrı** verilmiştir; hiçbiri sonuca bakılarak seçilmemiştir (`kendi_kartlarim_karsilastirma.py`, `sonuc_kendi_kartlarim_iki_onisleme.json`).
+
+| Dosya | Gerçek | (1) Dolgulu küçültme | (2) Kart bul + kareye gerdir |
+|---|---|---|---|
+| hearts_1.jpg | hearts | diamonds (>=2 blob, n=2) | kart bulunamadi (kart konturu yok) |
+| diamonds_1.jpeg | diamonds | diamonds (>=2 blob, n=7) | diamonds (>=2 blob, n=7) |
+| spades_1.jpg | spades | clubs (tek blob, n=1) | kart bulunamadi (kart konturu yok) |
+| clubs_1.jpg | clubs | clubs (>=2 blob, n=3) | clubs (>=2 blob, n=3) |
+| clubs_2.jpg | clubs | clubs (>=2 blob, n=5) | kart bulunamadi (kart konturu yok) |
+
+- (1) dolgulu: karar 5/5, doğru 3/5. (2) kart bul + gerdir: karar 2/5, karar verilenlerde 2/2, uçtan uca 2/5.
+- (2)'de 3 fotoğrafta kart bulunamadı: bu fotoğraflarda en büyük kontur resmin %99,4–99,8'ini kaplıyor (kabul aralığı %5–75), yani açık zeminde beyaz kart Otsu ile ayrılamadı (ölçüm: bu oturumdaki kontrol çıktısı; dosyaya yazılmadı).
+
+## 10. Tekrar üretilebilirlik (temiz çalıştırma)
+Önbellek dosyaları (`*.pkl`) başka klasöre taşındı, `deneyler.ipynb` hücreleri baştan sona çalıştırıldı (bu ortamda Jupyter kurulu olmadığı için defterdeki 6 kod hücresi tek bir Python oturumunda sırayla çalıştırıldı; önbellek bulunmadığı için `TEST_CALISTIR=1` ve `F_DEG_CALISTIR=1` verildi). **Toplam süre 23,0 s** (hücre süreleri: 0,7 / 0,0 / 0,0 / 5,1 / 16,6 / 0,4 s). Sonuçlar dondurulmuş sayılarla **birebir aynı**: VALID 178/212, TEST 164/191, bağımsız 96/102, kendi kartlarım 3/5; yeniden üretilen önbellek kayıtları eskileriyle aynıdır (dizi karşılaştırması). Orijinal önbellekler geri konuldu (SHA256 aynı).
+
+## 11. Ek gözlem (pipeline'a eklenmedi): pip sayısı ile rütbe
+Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` ile gerçek rütbenin eşleşmesi (`analiz_sonuclari.json`): Kaggle TEST 88/141 = %62,41 [54,2–70,0]; bağımsız 33/79 = %41,77 [31,5–52,8]. Yani pip sayısı rütbeyi güvenilir biçimde vermez; sistem rütbe tanımaz.
+
+## 12. Sınırlar ve bilinen hatalar
+- Yalnızca takım tahmin edilir; rütbe tahmin edilmez (§11).
+- **Kapsama düşüktür:** Kaggle TEST'te kartların %26,54'ında, bağımsız sette %34,62'inde karar verilmez. Uçtan uca doğruluk %63,08 ve %61,54 düzeyindedir.
+- **Resim kartları (J, Q, K)** en zayıf gruptur: TEST %71,43 (karar verilenlerde), uçtan uca %41,67; figür desenleri pip grubu gibi seçilebilir.
+- **As kartları:** tek blob kuralı güvenilmez (TEST'te 13/14, bağımsızda 2/4; her ikisi n<30). Mutlak alan sınırları desteye bağlıdır.
+- **Standart dışı desteler:** siyah zeminde beyaz/mavi/altın pip'ler ve yıpranmış dokulu kartlar renk/şekil hatası üretir (TEST'te 4 saf renk hatası).
+- **Telefon fotoğrafı kart bulma** açık zeminli fotoğraflarda başarısız olabilir (§9: 5 fotoğrafın 3'ü).
+- **Bağımsız set** tek bir deste ve 52 karttır; sonuçları genelleştirmek için yetersizdir.
+- Güven aralıkları fotoğraf düzeyinde aynı kartın tekrarlarını bağımsız sayar ve bu nedenle dardır.
+
+## 13. Kaynak dosyalar
+`ciktilar/`: `sonuc_valid.json`, `sonuc_test.json`, `sonuc_f_deg.json`, `sonuc_f_gel.json`, `sonuc_ayar_dogrulama_b.json`, `analiz_sonuclari.json`, `analiz_guven_araliklari.csv`, `analiz_neden_*.csv`, `analiz_kart_duzeyi_f_deg.csv`, `hata_ayristirma_test.json`, `hata_ayristirma_f_deg.json`, `hata_etiket_test.json`, `kartlar_*.csv`, `sonuc_kendi_kartlarim_iki_onisleme.json`. Kod: `cekirdek.py`, `deneyler.py`/`deneyler.ipynb`, `analiz.py`, `ayar_b_sonuclari.py`, `kendi_kartlarim_karsilastirma.py`.

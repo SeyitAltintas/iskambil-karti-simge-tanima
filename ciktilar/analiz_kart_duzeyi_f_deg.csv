@@ -1,0 +1,53 @@
+﻿kart_kodu,gercek,kart_karari,foto_sayisi,karar_verilen_foto
+C0,clubs,clubs,3,3
+C2,clubs,clubs,3,3
+C3,clubs,clubs,3,3
+C4,clubs,clubs,3,3
+C5,clubs,clubs,3,3
+C6,clubs,clubs,3,3
+C7,clubs,clubs,3,3
+C8,clubs,clubs,3,3
+C9,clubs,clubs,3,2
+CA,clubs,clubs,3,2
+CJ,clubs,karar yok,3,0
+CK,clubs,spades,2,1
+CQ,clubs,spades,2,1
+D0,diamonds,diamonds,3,3
+D2,diamonds,diamonds,3,2
+D3,diamonds,diamonds,3,3
+D4,diamonds,diamonds,3,3
+D5,diamonds,diamonds,3,3
+D6,diamonds,diamonds,3,3
+D7,diamonds,diamonds,3,3
+D8,diamonds,diamonds,3,3
+D9,diamonds,diamonds,3,3
+DA,diamonds,karar yok,3,0
+DJ,diamonds,diamonds,3,2
+DK,diamonds,diamonds,3,2
+DQ,diamonds,diamonds,3,2
+H0,hearts,hearts,3,3
+H2,hearts,hearts,3,2
+H3,hearts,hearts,3,3
+H4,hearts,hearts,3,3
+H5,hearts,hearts,3,3
+H6,hearts,hearts,3,1
+H7,hearts,hearts,3,3
+H8,hearts,karar yok,3,0
+H9,hearts,hearts,3,2
+HA,hearts,hearts,3,2
+HJ,hearts,diamonds,3,1
+HK,hearts,karar yok,3,0
+HQ,hearts,diamonds,3,1
+S0,spades,karar yok,3,0
+S2,spades,spades,3,2
+S3,spades,spades,3,3
+S4,spades,spades,3,1
+S5,spades,karar yok,3,0
+S6,spades,spades,3,1
+S7,spades,karar yok,3,0
+S8,spades,karar yok,3,0
+S9,spades,karar yok,3,0
+SA,spades,spades,3,3
+SJ,spades,spades,4,4
+SK,spades,karar yok,3,0
+SQ,spades,spades,4,2

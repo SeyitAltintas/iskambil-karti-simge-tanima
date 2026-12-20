@@ -13,7 +13,7 @@ Proje sade bir **iki dosya** yapısındadır:
 
 ## Yöntem Özeti
 
-1. **Vazgeçilen yöntem (sabit köşe ROI):** İlk incelemede kartların eğik, elde tutulan veya arka planlı olabildiği görüldü (`ciktilar/a2_roi_20kart.png`). Sabit köşe ROI'si 20 rastgele kartın ~9'unda simgeyi ıskaladığı için bırakıldı.
+1. **Vazgeçilen yöntem (sabit köşe ROI):** İlk incelemede kartların eğik, elde tutulan veya arka planlı olabildiği görüldü (`ciktilar/a2_roi_20kart.png`). Sabit köşe ROI'si, 20 rastgele kartın görsel incelemesinde yaklaşık yarısında simgeyi ıskaladığı için bırakıldı (sayısal ölçüm yoktur).
 2. **Aday blob + grup seçimi:** Tüm kartta kırmızı (`H ≤ 10` veya `H ≥ 170`, `S ≥ 110`, `V ≥ 60`) ve koyu (`V ≤ clip(0.6 * medyan(V), 80, 140)`) maskeleri birleştirilir. Kenara değen büyük zemin konturlarının iç delikleri de aday olarak alınır (`RETR_CCOMP`). Alan (`40–12000 px²`), en/boy oranı (`≤ 2.2`) ve `solidity ≥ 0.70` filtresinden sonra benzer alanlı (`±%35`) en güçlü tekrar eden grup (`n² × ortalama alan`) seçilir.
 3. **Dönmeye dayanıklı özellikler ve karar (`ESIKLER` dondurulmuş):**
    - **Güven kontrolü:** Grup `≥ 2` blob içerip alan CV ≤ 0.225 ve solidity std ≤ 0.06 ise karar verilir; tek bloblu gruplarda sıkı şartlar (`2500 ≤ alan ≤ 12000`, `solidity ≥ 0.80`, resmin en büyük adayı) aranır. Aksi hâlde `"emin degil"` döner.
@@ -42,9 +42,15 @@ Proje sade bir **iki dosya** yapısındadır:
 | `tek blob` kararı doğruluk *(n<30)* | %92,86 (13/14) | %50,00 (2/4) |
 
 ### Kendi Kartlarım (`n=5`, gözlem amaçlı — istatistiksel olarak güvenilmez)
-- **3/3 sayılı kart doğru** (`diamonds_1.jpeg` 7♦, `clubs_1.jpg` 3♣, `clubs_2.jpg` 5♣).
-- **2/2 resim kartı yanlış** (`hearts_1.jpg` Q♥ → `diamonds`, düşük çözünürlüklü küçük köşe kalbi; `spades_1.jpg` K♠ → `clubs`, tek blob kuralıyla figür gövdesi seçilmiş).
-- Görsel: [`ciktilar/g_kendi_kartlarim.png`](ciktilar/g_kendi_kartlarim.png).
+İki önişleme ayrı ayrı gösterilir; hangisinin seçileceğine sonuca bakarak karar verilmemiştir (`kendi_kartlarim_karsilastirma.py`).
+
+| Önişleme | Karar | Karar verilenlerde doğru | Uçtan uca |
+|---|---:|---:|---:|
+| (1) Dolgulu küçültme (oran korunur) | 5/5 | 3/5 | 3/5 |
+| (2) Kart bul + kareye gerdir (`karti_kes_224`) | 2/5 | 2/2 | 2/5 |
+
+(2) yönteminde 3 fotoğrafta kart bulunamadı: beyazlık skoru + Otsu bu fotoğraflarda (açık renkli arka plan) tüm resmi tek kontur yaptı (en büyük kontur alan oranı 0,994–0,998; kabul aralığı 0,05–0,75).
+Görsel: [`ciktilar/g_kendi_kartlarim_iki_onisleme.png`](ciktilar/g_kendi_kartlarim_iki_onisleme.png), ham sonuç: [`ciktilar/sonuc_kendi_kartlarim_iki_onisleme.json`](ciktilar/sonuc_kendi_kartlarim_iki_onisleme.json).
 
 ---
 
@@ -72,7 +78,14 @@ python cekirdek.py "C:\Users\seyit\Desktop\kendi_kartlarim\clubs\clubs_1.jpg"
 python cekirdek.py "playing-cards-master\img\cards-[H7]-002.jpg" --kes
 ```
 
-Veri setleri (büyük oldukları için repoya dahil edilmemiştir):
-- Kaggle *Cards Image Dataset Classification* → `archive/` (`train/`, `valid/`, `test/`)
-- `dip-course/playing-cards` → `playing-cards-master/img/`
-- *(İlk kez çalıştırmak için `TEST_CALISTIR=1` ve `F_DEG_CALISTIR=1` ortam değişkenleri kullanılır.)*
+*(Önbelleksiz ilk çalıştırma için `TEST_CALISTIR=1` ve `F_DEG_CALISTIR=1` ortam değişkenleri gerekir.)*
+
+---
+
+## Veri Setleri ve Atıflar
+
+Veri dosyaları **repoya dahil değildir** (`.gitignore`: `archive/`, `playing-cards-master/`, `*.pkl`); kendiniz indirip proje köküne koyun.
+
+- **Kaggle — Cards Image Dataset Classification** (hesap/yazar: `gpiosenka`): https://www.kaggle.com/datasets/gpiosenka/cards-image-datasetclassification — lisans: **CC0: Public Domain** (Kaggle veri seti sayfasında doğrulandı). → `archive/` (`train/`, `valid/`, `test/`)
+- **dip-course/playing-cards**: https://github.com/dip-course/playing-cards — bu depo **lordloh/playing-cards** deposunun fork'udur (https://github.com/lordloh/playing-cards). Her iki depoda da GitHub'da tanımlı bir lisans yoktur; yazar README'de veri setini kullananların depoyu anmasını ister, bu yüzden burada atıf yapılmıştır. → `playing-cards-master/img/`
+- **Görsellerle ilgili not:** `ciktilar/` içindeki grafiklerde bu veri setlerinden küçük kesitler vardır. Kaggle görselleri CC0 olduğu için sorun yoktur. `playing-cards-master` fotoğraflarının lisansı belirtilmemiştir; bu nedenle onlardan alınan küçük önizlemeler (`f1_*`, `f2_*`, `f4_*`, `f_deg_yanlis_*`) yalnızca akademik değerlendirme amacıyla, atıfla ve veri dosyalarının kendisi paylaşılmadan eklenmiştir. Yazar talep ederse bu görseller kaldırılacaktır.
