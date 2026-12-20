@@ -1,0 +1,261 @@
+﻿indeks,dosya,gercek_takim,gercek_rutbe,grup,tahmin_takim,takim_kaynak,tahmin_rutbe,rutbe_neden,n_rutbe,kenar_yog,med_alan,alan_cv
+0,1.jpg,clubs,A,as,clubs,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.18222321229672533,0.0,0.0
+1,2.jpg,clubs,A,as,clubs,tek blob,A,tek buyuk pip,1,0.001893517487190911,5467.0,0.0
+2,3.jpg,clubs,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,1,0.0816440187124081,0.0,0.0
+3,4.jpg,clubs,A,as,spades,>=2 blob,rutbe emin degil,tek pip cok kucuk,1,0.0,1074.5,0.0
+4,5.jpg,clubs,A,as,clubs,tek blob,rutbe emin degil,resim/sayili belirsiz bolge,4,0.2019380708398307,0.0,0.0
+5,1.jpg,diamonds,A,as,diamonds,tek blob,A,tek buyuk pip,1,0.0,4304.5,0.0
+6,2.jpg,diamonds,A,as,spades,>=2 blob,A,tek buyuk pip,1,0.001893517487190911,5401.0,0.0
+7,3.jpg,diamonds,A,as,emin degil,tek blob (sart saglanmadi),A,tek buyuk pip,1,0.006627311205168189,4515.0,0.0
+8,4.jpg,diamonds,A,as,diamonds,>=2 blob,rutbe emin degil,pip alani kucuk (kose grubu),4,0.016651815549120073,141.0,0.012664717198911117
+9,5.jpg,diamonds,A,as,diamonds,tek blob,A,tek buyuk pip,1,0.0,3284.5,0.0
+10,1.jpg,hearts,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.0,1132.0,0.0
+11,2.jpg,hearts,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.0,966.5,0.0
+12,3.jpg,hearts,A,as,hearts,tek blob,A,tek buyuk pip,1,0.00044553352639786146,4596.5,0.0
+13,4.jpg,hearts,A,as,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,4,0.13850523501893516,0.0,0.0
+14,5.jpg,hearts,A,as,hearts,>=2 blob,2,pip sayimi,2,0.02077300066830029,983.25,0.0027968471904398677
+15,1.jpg,spades,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.00011138338159946537,1108.0,0.0
+16,2.jpg,spades,A,as,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.19196925818667854,0.0,0.0
+17,3.jpg,spades,A,as,spades,tek blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.13404989975495657,0.0,0.0
+18,4.jpg,spades,A,as,spades,tek blob,RESIM,merkez kenar yogunlugu,3,0.21647360213856093,0.0,0.0
+19,5.jpg,spades,A,as,spades,tek blob,RESIM,merkez kenar yogunlugu,4,0.2506126085987971,0.0,0.0
+20,1.jpg,clubs,8,sayili,clubs,>=2 blob,8,pip sayimi,8,0.0,1274.75,0.0053752361097625335
+21,2.jpg,clubs,8,sayili,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,6,0.36561595010024506,0.0,0.0
+22,3.jpg,clubs,8,sayili,spades,>=2 blob,RESIM,merkez kenar yogunlugu,12,0.2585765203831588,0.0,0.0
+23,4.jpg,clubs,8,sayili,clubs,>=2 blob,8,pip sayimi,8,0.04945422143016262,438.5,0.01417307194202116
+24,5.jpg,clubs,8,sayili,clubs,>=2 blob,8,pip sayimi,8,0.034584539986633994,947.0,0.006676833099952579
+25,1.jpg,diamonds,8,sayili,diamonds,>=2 blob,8,pip sayimi,8,0.0,930.75,0.013795480359601748
+26,2.jpg,diamonds,8,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.04511026954778347,0.0,0.0
+27,3.jpg,diamonds,8,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,8,0.3055803074181332,0.0,0.0
+28,4.jpg,diamonds,8,sayili,diamonds,>=2 blob,8,pip sayimi,8,0.001225217197594119,611.0,0.013857498158253755
+29,5.jpg,diamonds,8,sayili,diamonds,>=2 blob,8,pip sayimi,8,0.030908888393851638,1012.5,0.037362730965571155
+30,1.jpg,hearts,8,sayili,hearts,>=2 blob,8,pip sayimi,8,0.0005569169079973268,1109.75,0.055139473033597265
+31,2.jpg,hearts,8,sayili,hearts,>=2 blob,8,pip sayimi,8,0.0026732011583871684,693.0,0.008665829557782037
+32,3.jpg,hearts,8,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.04037647582980619,0.0,0.0
+33,4.jpg,hearts,8,sayili,hearts,>=2 blob,8,pip sayimi,8,0.0011695255067943862,835.75,0.003246452417982155
+34,5.jpg,hearts,8,sayili,hearts,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,8,0.13193361550456673,0.0,0.0
+35,1.jpg,spades,8,sayili,spades,>=2 blob,8,pip sayimi,8,0.002951659612385832,816.75,0.052676035117287745
+36,2.jpg,spades,8,sayili,emin degil,aday yok,6,pip sayimi,6,0.005959010915571397,1796.75,0.0021414333328290875
+37,3.jpg,spades,8,sayili,spades,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.3259634662508354,0.0,0.0
+38,4.jpg,spades,8,sayili,spades,>=2 blob,8,pip sayimi,8,0.010637112942748942,1261.5,0.0022744952508171996
+39,5.jpg,spades,8,sayili,spades,>=2 blob,8,pip sayimi,8,0.04861884606816663,334.75,0.07976820211471831
+40,1.jpg,clubs,5,sayili,clubs,>=2 blob,3,pip sayimi,3,0.02517264424147917,1153.0,0.04926722172296313
+41,2.jpg,clubs,5,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,1,0.0620405435509022,0.0,0.0
+42,3.jpg,clubs,5,sayili,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.31760971263087545,0.0,0.0
+43,4.jpg,clubs,5,sayili,clubs,>=2 blob,5,pip sayimi,5,0.0,752.5,0.0054378753803599605
+44,5.jpg,clubs,5,sayili,clubs,>=2 blob,5,pip sayimi,5,0.04544441969258187,906.5,0.026434446400214553
+45,1.jpg,diamonds,5,sayili,diamonds,>=2 blob,5,pip sayimi,5,0.0006126085987970595,753.5,0.09342660818775912
+46,2.jpg,diamonds,5,sayili,diamonds,>=2 blob,5,pip sayimi,5,0.0,1021.5,0.005276177974230194
+47,3.jpg,diamonds,5,sayili,diamonds,>=2 blob,5,pip sayimi,5,0.0,804.5,0.0027315619567916567
+48,4.jpg,diamonds,5,sayili,diamonds,>=2 blob,5,pip sayimi,5,0.0,1851.0,0.0016757093980345774
+49,5.jpg,diamonds,5,sayili,clubs,tek blob,RESIM,merkez kenar yogunlugu,6,0.29115615950100243,0.0,0.0
+50,1.jpg,hearts,5,sayili,spades,>=2 blob,rutbe emin degil,grup alan cv yuksek,2,0.03926264201381154,1098.0,0.13706739526411657
+51,2.jpg,hearts,5,sayili,emin degil,grup tutarsiz,5,pip sayimi,5,0.0,1200.0,0.02243371855807126
+52,3.jpg,hearts,5,sayili,hearts,>=2 blob,5,pip sayimi,5,0.002060592559590109,609.0,0.004631493360817019
+53,4.jpg,hearts,5,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.02311205168188906,0.0,0.0
+54,5.jpg,hearts,5,sayili,hearts,>=2 blob,7,pip sayimi,7,0.042771218534194695,625.0,0.03869761644836078
+55,1.jpg,spades,5,sayili,spades,>=2 blob,5,pip sayimi,5,0.00033415014479839606,739.0,0.009158681305656512
+56,2.jpg,spades,5,sayili,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,7,0.06883492982846959,0.0,0.0
+57,3.jpg,spades,5,sayili,spades,>=2 blob,rutbe emin degil,grup alan cv yuksek,6,0.033749164624638006,514.5,0.12512044089371605
+58,4.jpg,spades,5,sayili,spades,>=2 blob,5,pip sayimi,5,0.0,1253.5,0.0029573564692597157
+59,5.jpg,spades,5,sayili,spades,>=2 blob,5,pip sayimi,5,0.04427489418578748,1027.0,0.009534262682024725
+60,1.jpg,clubs,4,sayili,clubs,>=2 blob,4,pip sayimi,4,0.007239919803965249,2318.75,0.0256578684102076
+61,2.jpg,clubs,4,sayili,clubs,>=2 blob,4,pip sayimi,4,0.0,800.0,0.00579963633239256
+62,3.jpg,clubs,4,sayili,clubs,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,6,0.06126085987970595,0.0,0.0
+63,4.jpg,clubs,4,sayili,clubs,>=2 blob,3,pip sayimi,3,0.0,1399.0,0.03497465600715341
+64,5.jpg,clubs,4,sayili,clubs,>=2 blob,4,pip sayimi,4,0.005067943862775674,1036.5,0.00202950945123184
+65,1.jpg,diamonds,4,sayili,diamonds,>=2 blob,4,pip sayimi,4,0.0,825.5,0.0042948945406718645
+66,2.jpg,diamonds,4,sayili,spades,>=2 blob,4,pip sayimi,4,0.0,1180.25,0.006158403063601492
+67,3.jpg,diamonds,4,sayili,diamonds,>=2 blob,4,pip sayimi,4,0.0,366.5,0.006227227326824538
+68,4.jpg,diamonds,4,sayili,diamonds,>=2 blob,4,pip sayimi,4,0.0,1061.0,0.005492116477317638
+69,5.jpg,diamonds,4,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.3551459122298953,0.0,0.0
+70,1.jpg,hearts,4,sayili,hearts,>=2 blob,4,pip sayimi,4,0.0,699.0,0.00347952141803964
+71,2.jpg,hearts,4,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.014869681443528626,0.0,0.0
+72,3.jpg,hearts,4,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.37402539541100466,0.0,0.0
+73,4.jpg,hearts,4,sayili,hearts,>=2 blob,4,pip sayimi,4,0.0,1023.5,0.002224770104797143
+74,5.jpg,hearts,4,sayili,hearts,>=2 blob,4,pip sayimi,4,0.006126085987970595,894.5,0.010206517816528322
+75,1.jpg,spades,4,sayili,spades,>=2 blob,4,pip sayimi,4,0.00044553352639786146,1101.75,0.07308270287065446
+76,2.jpg,spades,4,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.04633548674537759,0.0,0.0
+77,3.jpg,spades,4,sayili,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.38271329917576297,0.0,0.0
+78,4.jpg,spades,4,sayili,spades,>=2 blob,4,pip sayimi,4,0.0,1168.5,0.0038609151132169466
+79,5.jpg,spades,4,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,2,0.16250835375361997,0.0,0.0
+80,1.jpg,clubs,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.24153486299844062,0.0,0.0
+81,2.jpg,clubs,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,12,0.29082200935620406,0.0,0.0
+82,3.jpg,clubs,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,13,0.25155936734239254,0.0,0.0
+83,4.jpg,clubs,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,3,0.28146580530184895,0.0,0.0
+84,5.jpg,clubs,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,3,0.2413120962352417,0.0,0.0
+85,1.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.2635887725551348,0.0,0.0
+86,2.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.24855201603920696,0.0,0.0
+87,3.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,6,0.23284695923368234,0.0,0.0
+88,4.jpg,diamonds,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,12,0.2247716640677211,0.0,0.0
+89,5.jpg,diamonds,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,7,0.308754733793718,0.0,0.0
+90,1.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.25395411004678103,0.0,0.0
+91,2.jpg,hearts,RESIM,resim,hearts,tek blob,A,tek buyuk pip,1,0.00016707507239919803,8812.0,0.0
+92,3.jpg,hearts,RESIM,resim,hearts,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.28603252394742706,0.0,0.0
+93,4.jpg,hearts,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,0,0.3280240588104255,0.0,0.0
+94,5.jpg,hearts,RESIM,resim,hearts,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.3467364669191357,0.0,0.0
+95,1.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,11,0.27500556916908,0.0,0.0
+96,2.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,13,0.27004900868790377,0.0,0.0
+97,3.jpg,spades,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,2,0.30101358877255513,0.0,0.0
+98,4.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,0,0.31454666963689015,0.0,0.0
+99,5.jpg,spades,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,4,0.3682891512586322,0.0,0.0
+100,1.jpg,clubs,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.2609155713967476,0.0,0.0
+101,2.jpg,clubs,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.2319002004900869,0.0,0.0
+102,3.jpg,clubs,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,3,0.25896636221875696,0.0,0.0
+103,4.jpg,clubs,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.2603586544887503,0.0,0.0
+104,5.jpg,clubs,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,2,0.3064156827801292,0.0,0.0
+105,1.jpg,diamonds,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,4,0.24248162174203608,0.0,0.0
+106,2.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.30190465582535086,0.0,0.0
+107,3.jpg,diamonds,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,3,0.33971931387836934,0.0,0.0
+108,4.jpg,diamonds,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,11,0.24821786589440856,0.0,0.0
+109,5.jpg,diamonds,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,5,0.25456671864557806,0.0,0.0
+110,1.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,2,0.1370015593673424,0.0,0.0
+111,2.jpg,hearts,RESIM,resim,hearts,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.2762307863666741,0.0,0.0
+112,3.jpg,hearts,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,10,0.2466028068612163,0.0,0.0
+113,4.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,6,0.2965025618177768,0.0,0.0
+114,5.jpg,hearts,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,5,0.24910893294720426,0.0,0.0
+115,1.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,8,0.3210069057696592,0.0,0.0
+116,2.jpg,spades,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,8,0.22867008242370238,0.0,0.0
+117,3.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.2875361995990198,0.0,0.0
+118,4.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.2727222098462909,0.0,0.0
+119,5.jpg,spades,RESIM,resim,spades,tek blob,rutbe emin degil,resim/sayili belirsiz bolge,1,0.12241033637781243,0.0,0.0
+120,1.jpg,clubs,9,sayili,clubs,>=2 blob,9,pip sayimi,9,0.0,719.5,0.0033367536360023845
+121,2.jpg,clubs,9,sayili,emin degil,grup tutarsiz,rutbe emin degil,resim/sayili belirsiz bolge,3,0.09979950991312096,0.0,0.0
+122,3.jpg,clubs,9,sayili,clubs,>=2 blob,5,pip sayimi,5,0.0021719759411895747,1616.0,0.003776809366681356
+123,4.jpg,clubs,9,sayili,clubs,>=2 blob,rutbe emin degil,n>10,11,0.033749164624638006,608.0,0.14154149512278766
+124,5.jpg,clubs,9,sayili,clubs,>=2 blob,3,pip sayimi,3,0.005959010915571397,2472.5,0.0007565016956680027
+125,1.jpg,diamonds,9,sayili,diamonds,>=2 blob,9,pip sayimi,9,0.0,945.5,0.00414993122358441
+126,2.jpg,diamonds,9,sayili,diamonds,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.19837380262864782,0.0,0.0
+127,3.jpg,diamonds,9,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.04444196925818668,0.0,0.0
+128,4.jpg,diamonds,9,sayili,diamonds,>=2 blob,9,pip sayimi,9,0.016930274003118733,707.0,0.0349700699756838
+129,5.jpg,diamonds,9,sayili,diamonds,>=2 blob,10,pip sayimi,10,0.020717308977500556,277.25,0.0459040860075587
+130,1.jpg,hearts,9,sayili,hearts,>=2 blob,9,pip sayimi,9,0.0,1216.0,0.02019958437610577
+131,2.jpg,hearts,9,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.04494319447538427,0.0,0.0
+132,3.jpg,hearts,9,sayili,hearts,>=2 blob,9,pip sayimi,9,0.0016707507239919804,671.0,0.004552978824524108
+133,4.jpg,hearts,9,sayili,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.08838271329917577,0.0,0.0
+134,5.jpg,hearts,9,sayili,hearts,>=2 blob,9,pip sayimi,9,0.0,768.5,0.014097232819408192
+135,1.jpg,spades,9,sayili,spades,>=2 blob,9,pip sayimi,9,0.0,1521.0,0.004103826914578675
+136,2.jpg,spades,9,sayili,spades,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.3163288037424816,0.0,0.0
+137,3.jpg,spades,9,sayili,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,9,0.12742258854978838,0.0,0.0
+138,4.jpg,spades,9,sayili,spades,>=2 blob,9,pip sayimi,9,0.0,1249.5,0.004602931270690592
+139,5.jpg,spades,9,sayili,spades,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.2160837603029628,0.0,0.0
+140,1.jpg,clubs,RESIM,resim,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,8,0.18066384495433283,0.0,0.0
+141,2.jpg,clubs,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.25768545333036313,0.0,0.0
+142,3.jpg,clubs,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.2872577411450212,0.0,0.0
+143,4.jpg,clubs,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,6,0.2575183782579639,0.0,0.0
+144,5.jpg,clubs,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,0,0.2996769881933615,0.0,0.0
+145,1.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.22332368010692805,0.0,0.0
+146,2.jpg,diamonds,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.310202717754511,0.0,0.0
+147,3.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,6,0.27238805970149255,0.0,0.0
+148,4.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.22349075517932723,0.0,0.0
+149,5.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.2566830028959679,0.0,0.0
+150,1.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,3,0.25957897081755404,0.0,0.0
+151,2.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,5,0.263533080864335,0.0,0.0
+152,3.jpg,hearts,RESIM,resim,hearts,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.29082200935620406,0.0,0.0
+153,4.jpg,hearts,RESIM,resim,diamonds,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,4,0.17147471597237693,0.0,0.0
+154,5.jpg,hearts,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.23819336155045667,0.0,0.0
+155,1.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.2647026063711294,0.0,0.0
+156,2.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,8,0.28525284027623077,0.0,0.0
+157,3.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,8,0.2621407885943417,0.0,0.0
+158,4.jpg,spades,RESIM,resim,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.14374025395411005,0.0,0.0
+159,5.jpg,spades,RESIM,resim,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,6,0.2697148585431054,0.0,0.0
+160,1.jpg,clubs,7,sayili,clubs,>=2 blob,7,pip sayimi,7,0.0,1231.0,0.004122550744112191
+161,2.jpg,clubs,7,sayili,clubs,>=2 blob,6,pip sayimi,6,0.02617509467587436,1297.25,0.008750242749099886
+162,3.jpg,clubs,7,sayili,spades,>=2 blob,7,pip sayimi,7,0.04421920249498775,424.0,0.013465406258129599
+163,4.jpg,clubs,7,sayili,clubs,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,7,0.12887057251058143,0.0,0.0
+164,5.jpg,clubs,7,sayili,clubs,>=2 blob,7,pip sayimi,7,0.03213410559144576,914.5,0.006604792499258314
+165,1.jpg,diamonds,7,sayili,diamonds,>=2 blob,7,pip sayimi,7,0.0,873.0,0.0038844959811714023
+166,2.jpg,diamonds,7,sayili,diamonds,>=2 blob,7,pip sayimi,7,0.0,261.0,0.00762448268838053
+167,3.jpg,diamonds,7,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.038371574961015814,0.0,0.0
+168,4.jpg,diamonds,7,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,6,0.33565382044998887,0.0,0.0
+169,5.jpg,diamonds,7,sayili,diamonds,>=2 blob,7,pip sayimi,7,0.013811539318333704,1048.0,0.03439773859198419
+170,1.jpg,hearts,7,sayili,hearts,>=2 blob,7,pip sayimi,7,0.0,1454.0,0.003161276554795643
+171,2.jpg,hearts,7,sayili,hearts,>=2 blob,7,pip sayimi,7,0.0016707507239919804,930.0,0.004350244516341769
+172,3.jpg,hearts,7,sayili,hearts,>=2 blob,9,pip sayimi,9,0.029850746268656716,586.0,0.03550023519703658
+173,4.jpg,hearts,7,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.03553129873022945,0.0,0.0
+174,5.jpg,hearts,7,sayili,hearts,>=2 blob,9,pip sayimi,9,0.058476275339719316,635.0,0.02709089736143571
+175,1.jpg,spades,7,sayili,spades,>=2 blob,7,pip sayimi,7,0.00011138338159946537,729.0,0.00442633892749339
+176,2.jpg,spades,7,sayili,spades,>=2 blob,7,pip sayimi,7,0.0,1382.0,0.006129595162310889
+177,3.jpg,spades,7,sayili,spades,>=2 blob,7,pip sayimi,7,0.0,1214.5,0.004396421288537801
+178,4.jpg,spades,7,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,aday yok,0,0.050400980173758075,0.0,0.0
+179,5.jpg,spades,7,sayili,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.09061038093116507,0.0,0.0
+180,1.jpg,clubs,6,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,7,0.20511249721541547,0.0,0.0
+181,2.jpg,clubs,6,sayili,clubs,tek blob,A,tek buyuk pip,1,0.009467587435954555,4756.0,0.0
+182,3.jpg,clubs,6,sayili,clubs,>=2 blob,6,pip sayimi,6,0.005067943862775674,775.75,0.01060919167309612
+183,4.jpg,clubs,6,sayili,clubs,>=2 blob,rutbe emin degil,grup alan cv yuksek,7,0.05524615727333482,634.5,0.12082079333461089
+184,5.jpg,clubs,6,sayili,emin degil,aday yok,rutbe emin degil,resim/sayili belirsiz bolge,1,0.11884606816662954,0.0,0.0
+185,1.jpg,diamonds,6,sayili,diamonds,>=2 blob,6,pip sayimi,6,0.0,262.0,0.010139426863867188
+186,2.jpg,diamonds,6,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.030519046558253507,0.0,0.0
+187,3.jpg,diamonds,6,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.3702940521274226,0.0,0.0
+188,4.jpg,diamonds,6,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,8,0.029850746268656716,442.75,0.12199690614144472
+189,5.jpg,diamonds,6,sayili,diamonds,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,6,0.15421029182445978,0.0,0.0
+190,1.jpg,hearts,6,sayili,hearts,>=2 blob,rutbe emin degil,grup alan cv yuksek,6,0.019603475161505905,602.5,0.1090319846140234
+191,2.jpg,hearts,6,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.028347070617063933,0.0,0.0
+192,3.jpg,hearts,6,sayili,hearts,>=2 blob,6,pip sayimi,6,0.0008910670527957229,834.25,0.0021187501350282065
+193,4.jpg,hearts,6,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,8,0.030463354867453777,625.0,0.15899698305205898
+194,5.jpg,hearts,6,sayili,hearts,>=2 blob,6,pip sayimi,6,0.038538650033415014,1070.25,0.006351939599617297
+195,1.jpg,spades,6,sayili,spades,>=2 blob,6,pip sayimi,6,0.011806638449543327,858.5,0.003586046540412435
+196,2.jpg,spades,6,sayili,spades,>=2 blob,6,pip sayimi,6,0.0,653.0,0.004886846333478719
+197,3.jpg,spades,6,sayili,spades,>=2 blob,6,pip sayimi,6,0.004009801737580753,980.75,0.003511360326898257
+198,4.jpg,spades,6,sayili,spades,>=2 blob,6,pip sayimi,6,0.0,1379.5,0.006949681314556393
+199,5.jpg,spades,6,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,8,0.03419469815103587,499.5,0.2773550889580523
+200,1.jpg,clubs,10,sayili,clubs,>=2 blob,9,pip sayimi,9,0.003787034974381822,1255.0,0.055983836983846715
+201,2.jpg,clubs,10,sayili,clubs,>=2 blob,10,pip sayimi,10,0.0,1200.5,0.00319602766114692
+202,3.jpg,clubs,10,sayili,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.3486856760971263,0.0,0.0
+203,4.jpg,clubs,10,sayili,spades,>=2 blob,rutbe emin degil,n>10,29,0.04182445979059924,67.0,0.12212921047290354
+204,5.jpg,clubs,10,sayili,emin degil,tek blob (sart saglanmadi),10,pip sayimi,10,0.0,1425.0,0.004121985263413005
+205,1.jpg,diamonds,10,sayili,diamonds,>=2 blob,10,pip sayimi,10,0.0,821.5,0.0195473519249867
+206,2.jpg,diamonds,10,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,8,0.013477389173535309,735.5,0.1190933549317163
+207,3.jpg,diamonds,10,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.052294497660948985,0.0,0.0
+208,4.jpg,diamonds,10,sayili,diamonds,>=2 blob,rutbe emin degil,n>10,12,0.030630429939852974,439.5,0.1048412233045607
+209,5.jpg,diamonds,10,sayili,spades,>=2 blob,rutbe emin degil,aday yok,0,0.058142125194920916,0.0,0.0
+210,1.jpg,hearts,10,sayili,hearts,>=2 blob,10,pip sayimi,10,0.0,787.0,0.0020865621238292044
+211,2.jpg,hearts,10,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.03569837380262865,1956.0,0.0
+212,3.jpg,hearts,10,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.0540209400757407,0.0,0.0
+213,4.jpg,hearts,10,sayili,hearts,>=2 blob,9,pip sayimi,9,0.0032301180663844953,1305.5,0.03802057982575951
+214,5.jpg,hearts,10,sayili,emin degil,grup tutarsiz,10,pip sayimi,10,0.0,1338.5,0.0008044763679615335
+215,1.jpg,spades,10,sayili,spades,>=2 blob,9,pip sayimi,9,0.0035642682111828917,1005.5,0.0685367009962441
+216,2.jpg,spades,10,sayili,spades,>=2 blob,8,pip sayimi,8,0.0027288928491869015,1469.0,0.00336315014613956
+217,3.jpg,spades,10,sayili,spades,>=2 blob,10,pip sayimi,10,0.008186678547560704,1123.5,0.025117687542259116
+218,4.jpg,spades,10,sayili,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,2,0.23746936957006015,0.0,0.0
+219,5.jpg,spades,10,sayili,clubs,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.2942748941857875,0.0,0.0
+220,1.jpg,clubs,3,sayili,clubs,>=2 blob,3,pip sayimi,3,0.0,755.0,0.0090413914884185
+221,2.jpg,clubs,3,sayili,emin degil,grup tutarsiz,rutbe emin degil,aday yok,0,0.040599242593005125,0.0,0.0
+222,3.jpg,clubs,3,sayili,emin degil,grup tutarsiz,rutbe emin degil,pip alani kucuk (kose grubu),9,0.010302962797950546,150.5,0.029814357796713806
+223,4.jpg,clubs,3,sayili,spades,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.28124303853865,0.0,0.0
+224,5.jpg,clubs,3,sayili,clubs,tek blob,A,tek buyuk pip,1,0.014646914680329694,4648.0,0.0
+225,1.jpg,diamonds,3,sayili,diamonds,>=2 blob,3,pip sayimi,3,0.0008353753619959902,883.5,0.0004620806909607957
+226,2.jpg,diamonds,3,sayili,diamonds,>=2 blob,3,pip sayimi,3,0.00022276676319893073,613.0,0.0015363536799273168
+227,3.jpg,diamonds,3,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,5,0.029850746268656716,437.5,0.13105846321485712
+228,4.jpg,diamonds,3,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.015482290042325686,0.0,0.0
+229,5.jpg,diamonds,3,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.3767542882601916,0.0,0.0
+230,1.jpg,hearts,3,sayili,hearts,>=2 blob,3,pip sayimi,3,0.0,593.0,0.0013768913675003811
+231,2.jpg,hearts,3,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.015259523279126753,0.0,0.0
+232,3.jpg,hearts,3,sayili,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.368122076186233,0.0,0.0
+233,4.jpg,hearts,3,sayili,hearts,>=2 blob,5,pip sayimi,5,0.029739362887057252,597.5,0.0384147921226382
+234,5.jpg,hearts,3,sayili,hearts,>=2 blob,5,pip sayimi,5,0.0482290042325685,611.5,0.041257289826165874
+235,1.jpg,spades,3,sayili,spades,>=2 blob,3,pip sayimi,3,0.014813989752728893,328.0,0.01424518970122228
+236,2.jpg,spades,3,sayili,spades,>=2 blob,3,pip sayimi,3,0.00033415014479839606,913.0,0.0017886014916270012
+237,3.jpg,spades,3,sayili,emin degil,grup tutarsiz,rutbe emin degil,aday yok,0,0.017988416128313655,0.0,0.0
+238,4.jpg,spades,3,sayili,spades,>=2 blob,3,pip sayimi,3,0.0,1063.5,0.002992511570422179
+239,5.jpg,spades,3,sayili,spades,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,3,0.10213856092670974,0.0,0.0
+240,1.jpg,clubs,2,sayili,clubs,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,1,0.07618623301403431,0.0,0.0
+241,2.jpg,clubs,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.004009801737580753,781.0,0.0
+242,3.jpg,clubs,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.0,960.5,0.004685059864653826
+243,4.jpg,clubs,2,sayili,clubs,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,4,0.06755402094007575,0.0,0.0
+244,5.jpg,clubs,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.00601470260637113,1077.0,0.00046425255338904364
+245,1.jpg,diamonds,2,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.0,351.5,0.001422475106685633
+246,2.jpg,diamonds,2,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.008242370238360436,0.0,0.0
+247,3.jpg,diamonds,2,sayili,emin degil,grup tutarsiz,2,pip sayimi,2,0.0,734.0,0.0013623978201634877
+248,4.jpg,diamonds,2,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.0,1545.25,0.0014560750687591004
+249,5.jpg,diamonds,2,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.04210291824459791,636.5,0.007069913589945012
+250,1.jpg,hearts,2,sayili,hearts,>=2 blob,2,pip sayimi,2,0.0516261973713522,1399.75,0.052330773352384355
+251,2.jpg,hearts,2,sayili,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,4,0.24415237246602806,0.0,0.0
+252,3.jpg,hearts,2,sayili,hearts,>=2 blob,2,pip sayimi,2,0.011750946758743596,2251.5,0.011325782811459028
+253,4.jpg,hearts,2,sayili,hearts,tek blob,A,tek buyuk pip,1,0.007406994876364446,6442.0,0.0
+254,5.jpg,hearts,2,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.007796836711962575,0.0,0.0
+255,1.jpg,spades,2,sayili,spades,>=2 blob,2,pip sayimi,2,0.0,731.25,0.0003418803418803419
+256,2.jpg,spades,2,sayili,emin degil,aday yok,rutbe emin degil,aday yok,0,0.05028959679215861,0.0,0.0
+257,3.jpg,spades,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.0026732011583871684,1402.5,0.00142602495543672
+258,4.jpg,spades,2,sayili,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,1,0.3756404544441969,0.0,0.0
+259,5.jpg,spades,2,sayili,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,7,0.3155491200712854,0.0,0.0

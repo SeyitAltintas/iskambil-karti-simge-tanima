@@ -267,3 +267,49 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 
 ## 13. Kaynak dosyalar
 `ciktilar/`: `sonuc_valid.json`, `sonuc_test.json`, `sonuc_f_deg.json`, `sonuc_f_gel.json`, `sonuc_ayar_dogrulama_b.json`, `analiz_sonuclari.json`, `analiz_guven_araliklari.csv`, `analiz_neden_*.csv`, `analiz_kart_duzeyi_f_deg.csv`, `hata_ayristirma_test.json`, `hata_ayristirma_f_deg.json`, `hata_etiket_test.json`, `kartlar_*.csv`, `sonuc_kendi_kartlarim_iki_onisleme.json`. Kod: `cekirdek.py`, `deneyler.py`/`deneyler.ipynb`, `analiz.py`, `ayar_b_sonuclari.py`, `kendi_kartlarim_karsilastirma.py`.
+
+---
+
+## 14. Ek Aşama (g2): Rütbe Tanıma ve Tam Kart Sonuçları (`rutbe.py`)
+
+> Tüm sayılar `ciktilar/g2_faz1_teshis.json`, `ciktilar/g2_f2_kapi_sonuc_v1.json`, `ciktilar/g2_f2_kapi_sonuc.json` ve `ciktilar/g2_f2_final_sonuc.json` dosyalarından alınmıştır. ⚠ = `n<30` (**güvenilmez**). Takım pipeline'ı (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) bu aşamada **hiç değiştirilmemiştir**.
+
+### 14.1 Faz 1 Teşhis Özeti ve Yöntem (`rutbe.py`, SHA256: `05A80AB7...`)
+- **Neden doğrudan `n_blob` yetmedi?** Faz 1 teşhisinde (`g2_faz1_teshis.json`) `d > 0` vakalarının **20/24 (%83,3)**'ünün köşe indeksi (simge/rakam) kaynaklı, `d < 0` vakalarının ise iki ana pip birleşmesi (**0/24**) değil, süslü tasarımlar (**10/24**), filtre/maske kaybı (**9/24**) ve `playing-cards-master`'da `5×5` kapamanın köşe simgesini köşedeki 2 ana pip'e yapıştırması (`d = -2`: **22/45 kart** ve `spades` 19/19 `grup tutarsiz`) olduğu görüldü.
+- **Yöntem (`ESIKLER_RUTBE`, dondurulmuş; tag `v2-rutbe-dondurulmus`):**
+  1. **Hafif morfoloji (yalnızca `rutbe.py`):** 3 morfoloji seçeneği GELİŞTİRME (`seed=31`, 360 sayılı kart) üzerinde karşılaştırıldı: `(a)` kapamasız `3×3` açma **%59,17** (213/360), `(b)` `3×3` açma+kapama %58,89, `(c)` eski `5×5` kapama %56,39. **(a)** seçildi. Mekanizma kontrolünde (`playing-cards-master -001`, 36 sayılı) `(a)` **33/36 (%91,67)** vs `(c)` **21/36 (%58,33)** verdi; aynı kazanç `f_deg` (108 sayılı) üzerinde de tekrarlandı: `(a)` **73/108 (%67,59)** vs `(c)` **45/108 (%41,67)**.
+  2. **Köşe ayıklama:** Birincil kural grup medyanına göre göreli alan (`< 0,55`), ikincil ipucu 224×224 resim kenarına mesafe (`< 18 px` ve `alan < 0,85 × max`).
+  3. **RESİM kolu (`J/Q/K`):** Merkez bölgede (`45..179`) pip'ler maskelendikten sonra Canny kenar yoğunluğu `>= 0,21` → `RESIM`, `[0,06, 0,21)` → `rutbe emin degil`, `< 0,06` → sayılı/As sayımı.
+  4. **As ve Sayılı:** `n == 1` ve `alan >= 2000` → `A`; `2 ≤ n ≤ 10`, `medyan_alan >= 250` ve `alan_cv <= 0,10` → rütbe; aksi hâlde `rutbe emin degil` (takım kararından bağımsız).
+
+### 14.2 Revizyon ve Kapı Sonuçları (v1 → v2, dürüst sızıntı notu)
+- **v1** (`RESIM_KENAR 0.08/0.16`, `AS_ALAN_MIN 600`, `CV 0.20`) kapıda kaldı (`g2_f2_kapi_sonuc_v1.json`): DOĞRULAMA-B sayılı doğruluk **%68,42** (143/209, kapsama %77,99), `valid` **%68,03** (100/147, kapsama %81,67).
+- **Tek revizyon (v2):** Yalnızca DOĞRULAMA-B yanlışlarına (32 süslü sayılı kartın RESİM çıkması ve kırık 2/3 kartlarının A çıkması) bakılarak eşikler güncellendi (`0.06/0.21`, `2000`, `0.10`) ve donduruldu. **Dürüst not:** `valid` kümesi v1 sonuçlarını önceden görmüştü; v2 seçimi DOĞRULAMA-B'den yapılsa da `valid` tam tarafsız değildir.
+- **v2 Kapı sonucu (`sayılı doğruluk >= %75` VE `kapsama >= %50`, `g2_f2_kapi_sonuc.json`):**
+  - DOĞRULAMA-B: sayılı doğruluk **%77,01 (134/174)**, kapsama **%64,93 (174/268)**, uçtan uca %50,00 → **GEÇTİ** (RESİM %93,51, genel %82,44).
+  - `valid`: sayılı doğruluk **%79,49 (93/117)**, kapsama **%65,00 (117/180)**, uçtan uca %51,67 → **GEÇTİ** (RESİM %100,00, genel %83,80).
+
+### 14.3 Final Değerlendirme: Kaggle TEST ve Bağımsız `f_deg` (`g2_f2_final_sonuc.json`)
+*(Faz 1 galerilerinde görülen 15 TEST ve 23 `f_deg` kartı `g2_faz1_gorulen.json` ile ayrılmıştır; **ana sonuç görülmemiş kartlardır**.)*
+
+| Küme / Satır | Grup | Rütbe Kapsama [%95 Wilson] | Rütbe Karar Verilenlerde Doğruluk | Rütbe Uçtan Uca | Tam Kart `(i)` Doğruluk (kapsama) | Tam Kart `(ii)` Kısmi | Tam Kart `(iii)` Uçtan Uca |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **TEST — görülmemiş (N=245)** *(ana)* | **GENEL** | %74,29 [68,5–79,4] (182/245) | **%79,12 [72,6–84,4] (144/182)** | %58,78 [52,5–64,8] | %69,59 [61,8–76,4] (103/148; kap %60,41) | %20,41 (50/245) | **%42,04 [36,0–48,3] (103/245)** |
+| TEST — görülmemiş (N=165) | Sayılı (2–10) | %71,52 [64,2–77,9] (118/165) | %71,19 [62,4–78,6] (84/118) *(±1: %75,42)* | %50,91 [43,3–58,4] | %70,64 [61,5–78,4] (77/109; kap %66,06) | %10,91 (18/165) | %46,67 [39,2–54,3] (77/165) |
+| TEST — görülmemiş (N=20) | As ⚠ | %45,00 (9/20) ⚠ | %66,67 (6/9) ⚠ | %30,00 (6/20) ⚠ | %50,00 (4/8) ⚠ | %30,00 (6/20) ⚠ | %20,00 (4/20) ⚠ |
+| TEST — görülmemiş (N=60) | Resim | %91,67 [81,9–96,4] (55/60) | %98,18 [90,4–99,7] (54/55) | %90,00 [79,9–95,3] | %70,97 [53,4–83,9] (22/31; kap %51,67) | %43,33 (26/60) | %36,67 [25,6–49,3] (22/60) |
+| TEST — tümü (N=260) | GENEL | %73,46 [67,8–78,5] (191/260) | %76,44 [69,9–81,9] (146/191) | %56,15 [50,1–62,1] | %66,88 [59,2–73,8] (105/157; kap %60,38) | %21,15 (55/260) | %40,38 [34,6–46,4] (105/260) |
+| TEST — tümü (N=180) | Sayılı (2–10) | %70,56 [63,5–76,7] (127/180) | %67,72 [59,2–75,2] (86/127) *(±1: %72,44)* | %47,78 [40,6–55,0] | %66,95 [58,0–74,8] (79/118; kap %65,56) | %12,78 (23/180) | %43,89 [36,8–51,2] (79/180) |
+| **`f_deg` — görülmemiş (N=133)** *(ana)* | **GENEL** | %79,70 [72,1–85,7] (106/133) | **%73,58 [64,5–81,0] (78/106)** | %58,65 [50,1–66,7] | %63,41 [52,6–73,0] (52/82; kap %61,65) | %27,82 (37/133) | **%39,10 [31,2–47,6] (52/133)** |
+| `f_deg` — görülmemiş (N=85) | Sayılı (2–10) | %81,18 [71,6–88,1] (69/85) | %66,67 [54,9–76,6] (46/69) *(±1: %72,46)* | %54,12 [43,6–64,3] | %66,67 [54,4–77,1] (42/63; kap %74,12) | %18,82 (16/85) | %49,41 [39,0–59,8] (42/85) |
+| `f_deg` — görülmemiş (N=12) | As ⚠ | %41,67 (5/12) ⚠ | %0,00 (0/5) ⚠ | %0,00 (0/12) ⚠ | %0,00 (0/4) ⚠ | %25,00 (3/12) ⚠ | %0,00 (0/12) ⚠ |
+| `f_deg` — görülmemiş (N=36) | Resim | %88,89 [74,7–95,6] (32/36) | %100,00 [89,3–100,0] (32/32) | %88,89 [74,7–95,6] | %66,67 (10/15) ⚠ (kap %41,67) | %50,00 (18/36) | %27,78 [15,8–44,0] (10/36) |
+| `f_deg` — tümü (N=156) | GENEL | %78,85 [71,8–84,5] (123/156) | %73,17 [64,7–80,2] (90/123) | %57,69 [49,8–65,2] | %63,10 [52,4–72,6] (53/84; kap %53,85) | %32,05 (50/156) | %33,97 [27,0–41,7] (53/156) |
+| `f_deg` — kart düzeyi (52 kart) | GENEL | %69,23 [55,7–80,1] (36/52) | %88,89 [74,7–95,6] (32/36) | %61,54 [48,0–73,5] | %71,43 (20/28) ⚠ (kap %53,85) | %42,31 (22/52) | %38,46 [26,5–52,0] (20/52) |
+
+### 14.4 Hata Analizi ve Sınırlar (`g2_f2_final_sonuc.json`)
+- **RESİM kolunun aşırı tetiklenmesi (TEST):** **22 sayılı kart** yanlışlıkla `RESIM` tahmin edildi (medyan merkez kenar yoğunluğu **0,322**); bunlar yıpranmış parşömen/dokulu ve süslü çizimli kartlar (`g2_f2_yanlis_6kart.png`). Buna karşılık tek standart desteli `f_deg`'de sayılı→RESİM hatası **0** çıktı.
+- **A/2/3 düşük kapsaması:** TEST'te `A` (11/20 yok: belirsiz bölge 6, tek pip `<2000` 4, köşe grubu 1), `2` (5/20 yok: aday yok 3, belirsiz 2), `3` (7/20 yok: aday yok 4). `f_deg`'de `A` (0/5 doğru, 7/12 yok): bu destede `CA/DA/HA` pip alanı `<2000 px²`, `SA` ise süslü merkez çizimi nedeniyle `RESIM` (2) çıkıyor.
+- **En sık karışmalar:** TEST: `8→RESIM` (4), `4/10/3/2→RESIM` (3'er), `10→9` (3). `f_deg`: `5→3` (4), `4→2` (3), `6→3` (2), `9→4` (2) — `-004` fotoğraflarındaki ışık parlaması nedeniyle bir sütundaki piplerin maskeye girememesi.
+- **Uçtan uca tavan:** İki bağımsız kararın (takım VE rütbe) ikisinin birden karar verip doğru çıkması gerektiğinden uçtan uca tam kart doğruluğu **%39–%42** (sayılıda **%47–%49**), tek başına rütbe uçtan uca **~%58–%59** bandında kalır. J/Q/K ayrımı yapılmaz.
+- **Görseller:** `g2_f2_test_karisiklik.png`, `g2_f2_fdeg_karisiklik.png`, `g2_f2_test_rutbe_bar.png`, `g2_f2_fdeg_rutbe_bar.png`, `g2_f2_demo_20kart.png` (20 rastgele kart, cherry-pick yok), `g2_f2_yanlis_6kart.png`.

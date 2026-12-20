@@ -72,3 +72,23 @@ Ders kısıtı gereği yalnızca klasik görüntü işleme yöntemleri kullandı
    - Bağımsız DEĞERLENDİRME: kart bulma **156/156**, kapsama **%65,38**, karar verilenlerde **%94,12** (sayılı **%100,00**), uçtan uca **%61,54**.
    - `e_test_15_yanlis.png` üzerinden 27 yanlışı özetle: 14 yanlış blob grubu (çoğu resim kartı), 9 çift içi şekil, 4 standart dışı renk.
 6. **Sınırlar ve Canlı Tek Kart Demo (2:40 – 3:00):** Resim kartları (%68–%71), düşük kapsama (özellikle bağımsız `spades` %39) ve açık zeminde kart bulma sınırını dürüstçe söyle; terminalden `python cekirdek.py "<resim>" [--kes]` ile tek bir kartı canlı çalıştırıp bitir.
+
+---
+
+## (iv) Rütbe Tanıma (`rutbe.py`) — Ek Hoca Soruları ve Cevapları
+
+### 9. "Neden J, Q, K (Vale, Kız, Papaz) ayrımı yapmadın?"
+Çünkü pip sayma ve merkez kenar yoğunluğu (Canny) yöntemleriyle resim kartı ile sayılı kartı **%98–%100** (TEST 54/55, bağımsız 32/32) doğrulukla ayırabiliyoruz; ancak Vale, Kız ve Papaz arasındaki fark yalnızca köşedeki küçük `J / Q / K` harfinde (veya figür çiziminde). Bu harfleri klasik yöntemle okumak için şablon eşleme (`cv2.matchTemplate`) veya OCR gerekir; Kaggle'daki çok sayıda farklı yazı tipi ve eğik kartta tek şablon genellemediği için J/Q/K'yı tek `RESIM` sınıfında topladık.
+
+### 10. "Rütbede uçtan uca başarı neden ~%58, tam kartta neden ~%40?"
+İki nedeni var: (1) Güven filtresi (`rutbe emin degil`) emin olmadığı kartlarda karar vermiyor — rütbede kapsama %74–%80, karar verilenlerde doğruluk %74–%79 (sayılıda ±1 doğruluk %72–%75), ama uçtan uca hesapta karar verilmeyenler yanlış sayıldığı için ~%58'e düşüyor. (2) Tam kartta hem takım hem rütbe **aynı anda** karar verip doğru çıkmak zorunda (iki bağımsız kapsama çarpılıyor: ~%73 × ~%74 ≈ %54–%60 ortak kapsama), bu yüzden tam kart uçtan uca **%39–%42** (karar verilen tam kartlarda **%63–%70**), ayrıca **%20–%28** kartta kısmi doğru (biri doğru, diğeri emin değil) çıkıyor.
+
+### 11. "Rütbe modülü ne zaman `'rutbe emin degil'` diyor?"
+Altı açık kuraldan biri tetiklendiğinde:
+1. Merkez Canny kenar yoğunluğu belirsiz bölgedeyse (`[0,06, 0,21)` — süslü sayılı kartlar ve sade resim kartları),
+2. Hiç pip adayı bulunamadıysa (`aday yok`),
+3. `n == 1` ama tek pip küçükse (`< 2000 px²` — kırık 2/3 kartlarının As sanılmasını önler),
+4. `2 ≤ n ≤ 10` ama medyan pip alanı `< 250 px²` ise (yalnızca köşe simgeleri seçilmişse),
+5. Grup içi alan değişimi `alan_cv > 0,10` ise (tutarsız grup),
+6. Sayım `n > 10` çıktıysa.
+Bu karar takım modülünün `"emin degil"` kararından tamamen bağımsızdır.

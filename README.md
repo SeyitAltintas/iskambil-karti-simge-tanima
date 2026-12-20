@@ -89,3 +89,15 @@ Veri dosyaları **repoya dahil değildir** (`.gitignore`: `archive/`, `playing-c
 - **Kaggle — Cards Image Dataset Classification** (hesap/yazar: `gpiosenka`): https://www.kaggle.com/datasets/gpiosenka/cards-image-datasetclassification — lisans: **CC0: Public Domain** (Kaggle veri seti sayfasında doğrulandı). → `archive/` (`train/`, `valid/`, `test/`)
 - **dip-course/playing-cards**: https://github.com/dip-course/playing-cards — bu depo **lordloh/playing-cards** deposunun fork'udur (https://github.com/lordloh/playing-cards). Her iki depoda da GitHub'da tanımlı bir lisans yoktur; yazar README'de veri setini kullananların depoyu anmasını ister, bu yüzden burada atıf yapılmıştır. → `playing-cards-master/img/`
 - **Görsellerle ilgili not:** `ciktilar/` içindeki grafiklerde bu veri setlerinden küçük kesitler vardır. Kaggle görselleri CC0 olduğu için sorun yoktur. `playing-cards-master` fotoğraflarının lisansı belirtilmemiştir; bu nedenle onlardan alınan küçük önizlemeler (`f1_*`, `f2_*`, `f4_*`, `f_deg_yanlis_*`) yalnızca akademik değerlendirme amacıyla, atıfla ve veri dosyalarının kendisi paylaşılmadan eklenmiştir. Yazar talep ederse bu görseller kaldırılacaktır.
+
+---
+
+## Rütbe Tanıma (`rutbe.py` — A, 2..10, RESIM)
+
+Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı bir **`rutbe.py`** modülü eklendi (`ESIKLER_RUTBE` v2 dondurulmuş, yerel tag `v2-rutbe-dondurulmus`).
+- **Yöntem:** Kapamasız `3×3` morfolojik açma (köşe pip'inin ana pip'e yapışmasını önler), grup medyanına göre köşe ayıklama, merkez Canny kenar yoğunluğu ile `RESIM` (`>= 0,21`) / `rutbe emin degil` (`[0,06, 0,21)`) / sayılı-As (`< 0,06`) ayrımı. J/Q/K ayrımı yoktur.
+- **Revizyon notu:** v1 DOĞRULAMA-B (%68,42) ve `valid` (%68,03) kapısında kaldı; yalnızca DOĞRULAMA-B yanlışlarına bakılarak v2 donduruldu (`valid` v1 sonuçlarını önceden görmüştü). v2 kapıyı geçti: DOĞRULAMA-B sayılı %77,01 (kap %64,93), `valid` sayılı %79,49 (kap %65,00).
+- **Final (Faz 1'de görülmemiş kartlar, `ciktilar/g2_f2_final_sonuc.json`):**
+  - **Kaggle TEST (`N=245`):** Rütbe kapsama %74,29, karar verilenlerde **%79,12** (sayılı %71,19, RESİM %98,18), uçtan uca %58,78. Tam kart (takım+rütbe): ikisi kararlıda **%69,59** (103/148), kısmi %20,41, uçtan uca **%42,04**.
+  - **Bağımsız `f_deg` (`N=133`):** Rütbe kapsama %79,70, karar verilenlerde **%73,58** (sayılı %66,67, RESİM %100,00), uçtan uca %58,65. Tam kart: ikisi kararlıda **%63,41** (52/82), kısmi %27,82, uçtan uca **%39,10**. Kart düzeyi (52 kart): rütbe %88,89 (32/36, uçtan uca %61,54), tam kart uçtan uca %38,46.
+- **Tek kart demo:** `python cekirdek.py "<resim>" [--kes]` artık `"Karo 7"`, `"Sinek As"`, `"Maça (resim kartı)"`, `"Karo emin değil"` şeklinde Türkçe tam kart çıktısı verir.

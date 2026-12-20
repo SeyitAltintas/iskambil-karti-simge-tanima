@@ -325,24 +325,35 @@ def karti_kes_224(img):
 
 
 # =====================================================================
-# 7) TEK KART HIZLI DENEME (komut satırından)
+# 7) TEK KART HIZLI DENEME (komut satırından: takım + rütbe)
 # =====================================================================
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Kullanım: python cekirdek.py <resim_yolu> [--kes]")
         sys.exit(0)
     import matplotlib.pyplot as plt
+    import rutbe as rb
+    TAKIM_TR = {"hearts": "Kupa", "diamonds": "Karo", "spades": "Maça", "clubs": "Sinek"}
+
     img = oku(sys.argv[1])
     im224 = karti_kes_224(img)[0] if "--kes" in sys.argv else kucult_dolgulu_224(img)
     if im224 is None:
         print("Kart bulunamadı.")
         sys.exit(1)
-    tahmin, neden = kart_tahmin(im224)
-    print(f"Tahmin: {tahmin}  ({neden})")
-    _, kt = adaylari_bul(im224)
-    sec = grup_sec(aday_filtrele(kt))
+
+    t_tah, t_ned = kart_tahmin(im224)
+    r_tah, r_ned, r_det = rb.rutbe_tahmin(im224)
+    t_tr = TAKIM_TR.get(t_tah, "Takım emin değil")
+    r_tr = {"A": "As", "RESIM": "(resim kartı)", "rutbe emin degil": "emin değil"}.get(r_tah, r_tah)
+    tam_yazi = "Emin değil" if (t_tah == "emin degil" and r_tah == "rutbe emin degil") else f"{t_tr} {r_tr}"
+
+    print(f"Tahmin: {tam_yazi}")
+    print(f"  Takım : {t_tah} ({t_ned})")
+    print(f"  Rütbe : {r_tah} ({r_ned}, n={r_det['n']}, kenar={r_det['kenar_yog']:.3f})")
+    _, kt = rb.rutbe_adaylari_bul(im224)
+    sec = rb.kose_ayikla(grup_sec(kt))
     cz = im224.copy()
     cv2.drawContours(cz, sec, -1, (0, 255, 0), 2)
     plt.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
-    plt.title(f"Tahmin: {tahmin} ({neden}, n={len(sec)})")
+    plt.title(f"{tam_yazi}\n[takım:{t_ned} | rütbe:{r_ned}, n={r_det['n']}]", fontsize=9)
     plt.axis("off"); plt.show()

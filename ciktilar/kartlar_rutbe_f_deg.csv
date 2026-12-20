@@ -1,0 +1,157 @@
+﻿indeks,dosya,gercek_takim,gercek_rutbe,grup,tahmin_takim,takim_kaynak,tahmin_rutbe,rutbe_neden,n_rutbe,kenar_yog,med_alan,alan_cv
+0,cards-[C0]-002.jpg,clubs,10,sayili,clubs,>=2 blob,10,pip sayimi,10,0.0,1290.0,0.015335337265903408
+1,cards-[C0]-003.jpg,clubs,10,sayili,clubs,>=2 blob,rutbe emin degil,grup alan cv yuksek,8,0.0,1242.75,0.1514085825263281
+2,cards-[C0]-004.jpg,clubs,10,sayili,clubs,>=2 blob,6,pip sayimi,6,0.04912007128536423,1300.5,0.07063239063971163
+3,cards-[C2]-002.jpg,clubs,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.0,1252.75,0.009379365396128518
+4,cards-[C2]-003.jpg,clubs,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.0,1257.75,0.00019876764062810574
+5,cards-[C2]-004.jpg,clubs,2,sayili,clubs,>=2 blob,2,pip sayimi,2,0.0002784584539986634,1188.75,0.05026288117770768
+6,cards-[C3]-002.jpg,clubs,3,sayili,clubs,>=2 blob,3,pip sayimi,3,0.0,1283.5,0.014470504770444892
+7,cards-[C3]-003.jpg,clubs,3,sayili,clubs,>=2 blob,3,pip sayimi,3,0.0,1254.5,0.031123741423784008
+8,cards-[C3]-004.jpg,clubs,3,sayili,clubs,>=2 blob,3,pip sayimi,3,0.0,1269.5,0.04251383186319923
+9,cards-[C4]-002.jpg,clubs,4,sayili,clubs,>=2 blob,4,pip sayimi,4,0.00044553352639786146,1275.75,0.004877137125692862
+10,cards-[C4]-003.jpg,clubs,4,sayili,clubs,>=2 blob,4,pip sayimi,4,0.0007796836711962575,1243.5,0.03622388059931479
+11,cards-[C4]-004.jpg,clubs,4,sayili,clubs,>=2 blob,3,pip sayimi,3,0.006404544441969258,1274.5,0.037611773532409735
+12,cards-[C5]-002.jpg,clubs,5,sayili,clubs,>=2 blob,5,pip sayimi,5,0.0,1266.5,0.015072308948295267
+13,cards-[C5]-003.jpg,clubs,5,sayili,clubs,>=2 blob,3,pip sayimi,3,5.569169079973268e-05,1320.5,0.05905561681384875
+14,cards-[C5]-004.jpg,clubs,5,sayili,clubs,>=2 blob,3,pip sayimi,3,0.015649365114724884,1277.5,0.02698915045399835
+15,cards-[C6]-002.jpg,clubs,6,sayili,clubs,>=2 blob,6,pip sayimi,6,0.0,1258.5,0.02132301351176632
+16,cards-[C6]-003.jpg,clubs,6,sayili,clubs,>=2 blob,rutbe emin degil,grup alan cv yuksek,4,0.0,1256.5,0.10916476244699347
+17,cards-[C6]-004.jpg,clubs,6,sayili,clubs,>=2 blob,3,pip sayimi,3,0.030184896413455113,1292.5,0.0179906553350471
+18,cards-[C7]-002.jpg,clubs,7,sayili,clubs,>=2 blob,7,pip sayimi,7,0.00033415014479839606,1216.0,0.017356580465612826
+19,cards-[C7]-003.jpg,clubs,7,sayili,clubs,>=2 blob,7,pip sayimi,7,0.0,1218.5,0.012411944242672132
+20,cards-[C7]-004.jpg,clubs,7,sayili,clubs,>=2 blob,rutbe emin degil,grup alan cv yuksek,5,0.028792604143461794,1240.5,0.1504425674642682
+21,cards-[C8]-002.jpg,clubs,8,sayili,clubs,>=2 blob,8,pip sayimi,8,0.0,1251.75,0.01087280990215821
+22,cards-[C8]-003.jpg,clubs,8,sayili,clubs,>=2 blob,6,pip sayimi,6,0.0,1278.0,0.08140970695762535
+23,cards-[C8]-004.jpg,clubs,8,sayili,clubs,>=2 blob,rutbe emin degil,grup alan cv yuksek,5,0.030908888393851638,1265.5,0.12928299934959495
+24,cards-[C9]-002.jpg,clubs,9,sayili,emin degil,aday yok,9,pip sayimi,9,0.0010581421251949208,1297.5,0.007114605185799425
+25,cards-[C9]-003.jpg,clubs,9,sayili,clubs,>=2 blob,9,pip sayimi,9,0.0010024504343951882,1290.0,0.01980334138895243
+26,cards-[C9]-004.jpg,clubs,9,sayili,clubs,>=2 blob,rutbe emin degil,grup alan cv yuksek,7,0.022499443083092003,1280.0,0.1619257846723528
+27,cards-[CA]-002.jpg,clubs,A,as,clubs,>=2 blob,rutbe emin degil,pip alani kucuk (kose grubu),3,0.014257072844731567,229.5,0.059971400227514654
+28,cards-[CA]-003.jpg,clubs,A,as,clubs,>=2 blob,rutbe emin degil,pip alani kucuk (kose grubu),3,0.014925373134328358,241.5,0.043228048555458747
+29,cards-[CA]-004.jpg,clubs,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.0023390510135887724,1013.0,0.0
+30,cards-[CJ]-002.jpg,clubs,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,2,0.2767877032746714,0.0,0.0
+31,cards-[CJ]-003.jpg,clubs,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,3,0.26253063042993985,0.0,0.0
+32,cards-[CJ]-004.jpg,clubs,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.2746714190242816,0.0,0.0
+33,cards-[CK]-002.jpg,clubs,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.2667075072399198,0.0,0.0
+34,cards-[CK]-003.jpg,clubs,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,3,0.22215415460013366,0.0,0.0
+35,cards-[CQ]-002.jpg,clubs,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,2,0.2588549788371575,0.0,0.0
+36,cards-[CQ]-003.jpg,clubs,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,2,0.259801737580753,0.0,0.0
+37,cards-[D0]-002.jpg,diamonds,10,sayili,diamonds,>=2 blob,10,pip sayimi,10,0.0,927.75,0.019007219558460582
+38,cards-[D0]-003.jpg,diamonds,10,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,10,0.0061817776787703275,641.75,0.18632730480965146
+39,cards-[D0]-004.jpg,diamonds,10,sayili,diamonds,>=2 blob,5,pip sayimi,5,0.030463354867453777,913.5,0.013144883541692074
+40,cards-[D2]-002.jpg,diamonds,2,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.0,927.25,0.014828794823402535
+41,cards-[D2]-003.jpg,diamonds,2,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.0,921.0,0.048859934853420196
+42,cards-[D2]-004.jpg,diamonds,2,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.007017153040766317,300.5,0.0
+43,cards-[D3]-002.jpg,diamonds,3,sayili,diamonds,>=2 blob,3,pip sayimi,3,0.0,909.5,0.02381815825973848
+44,cards-[D3]-003.jpg,diamonds,3,sayili,diamonds,>=2 blob,3,pip sayimi,3,0.0,880.0,0.04333012326388479
+45,cards-[D3]-004.jpg,diamonds,3,sayili,diamonds,>=2 blob,rutbe emin degil,pip alani kucuk (kose grubu),2,0.011918021831142794,150.0,0.09666666666666666
+46,cards-[D4]-002.jpg,diamonds,4,sayili,diamonds,>=2 blob,4,pip sayimi,4,0.0,943.5,0.012938409041215432
+47,cards-[D4]-003.jpg,diamonds,4,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.0,996.5,0.06171600602107376
+48,cards-[D4]-004.jpg,diamonds,4,sayili,diamonds,>=2 blob,2,pip sayimi,2,0.006683002895967922,878.5,0.01309049516220831
+49,cards-[D5]-002.jpg,diamonds,5,sayili,diamonds,>=2 blob,5,pip sayimi,5,0.0,941.5,0.014226359773145422
+50,cards-[D5]-003.jpg,diamonds,5,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,2,0.0011138338159946536,1065.75,0.16162326999765422
+51,cards-[D5]-004.jpg,diamonds,5,sayili,diamonds,>=2 blob,3,pip sayimi,3,0.0061817776787703275,937.5,0.02087200384464045
+52,cards-[D6]-002.jpg,diamonds,6,sayili,diamonds,>=2 blob,6,pip sayimi,6,0.0,933.75,0.01151768178655655
+53,cards-[D6]-003.jpg,diamonds,6,sayili,diamonds,>=2 blob,6,pip sayimi,6,0.0,930.75,0.014306119406829321
+54,cards-[D6]-004.jpg,diamonds,6,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,3,0.017153040766317667,686.5,0.1723277804000466
+55,cards-[D7]-002.jpg,diamonds,7,sayili,diamonds,>=2 blob,7,pip sayimi,7,0.0,938.0,0.010630931948973183
+56,cards-[D7]-003.jpg,diamonds,7,sayili,diamonds,>=2 blob,6,pip sayimi,6,0.0,955.5,0.049896544473395296
+57,cards-[D7]-004.jpg,diamonds,7,sayili,diamonds,>=2 blob,4,pip sayimi,4,0.015259523279126753,924.25,0.07582209729117145
+58,cards-[D8]-002.jpg,diamonds,8,sayili,diamonds,>=2 blob,8,pip sayimi,8,0.00038984183559812876,935.75,0.00646454558821228
+59,cards-[D8]-003.jpg,diamonds,8,sayili,diamonds,>=2 blob,7,pip sayimi,7,0.0005012252171975941,919.5,0.0612573750589905
+60,cards-[D8]-004.jpg,diamonds,8,sayili,diamonds,>=2 blob,3,pip sayimi,3,0.0371463577634217,800.5,0.06582590289152764
+61,cards-[D9]-002.jpg,diamonds,9,sayili,diamonds,>=2 blob,9,pip sayimi,9,0.0,940.0,0.013754760492986556
+62,cards-[D9]-003.jpg,diamonds,9,sayili,diamonds,>=2 blob,9,pip sayimi,9,0.0,945.0,0.011905135657817898
+63,cards-[D9]-004.jpg,diamonds,9,sayili,diamonds,>=2 blob,rutbe emin degil,grup alan cv yuksek,7,0.025061260859879708,697.0,0.22792317632159675
+64,cards-[DA]-002.jpg,diamonds,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,pip alani kucuk (kose grubu),2,0.00996881265315215,219.0,0.0091324200913242
+65,cards-[DA]-003.jpg,diamonds,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.0,934.0,0.0
+66,cards-[DA]-004.jpg,diamonds,A,as,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.0011695255067943862,788.5,0.0
+67,cards-[DJ]-002.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,rutbe emin degil,resim/sayili belirsiz bolge,2,0.08420583648919581,0.0,0.0
+68,cards-[DJ]-003.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,1,0.21513700155936735,0.0,0.0
+69,cards-[DJ]-004.jpg,diamonds,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,1,0.2982290042325685,0.0,0.0
+70,cards-[DK]-002.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.24008687903764758,0.0,0.0
+71,cards-[DK]-003.jpg,diamonds,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,3,0.2555134773891735,0.0,0.0
+72,cards-[DK]-004.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.26642904878592116,0.0,0.0
+73,cards-[DQ]-002.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,9,0.2123524170193807,0.0,0.0
+74,cards-[DQ]-003.jpg,diamonds,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,8,0.21441300957897083,0.0,0.0
+75,cards-[DQ]-004.jpg,diamonds,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,4,0.2843617732234351,0.0,0.0
+76,cards-[H0]-002.jpg,hearts,10,sayili,hearts,>=2 blob,10,pip sayimi,10,0.0,1258.25,0.01995422467450927
+77,cards-[H0]-003.jpg,hearts,10,sayili,hearts,>=2 blob,8,pip sayimi,8,0.0,1278.25,0.07326268291239345
+78,cards-[H0]-004.jpg,hearts,10,sayili,hearts,>=2 blob,4,pip sayimi,4,0.03775896636221876,1201.25,0.051663698520331335
+79,cards-[H2]-002.jpg,hearts,2,sayili,hearts,>=2 blob,2,pip sayimi,2,0.0,1276.25,0.007247796278158668
+80,cards-[H2]-003.jpg,hearts,2,sayili,hearts,>=2 blob,2,pip sayimi,2,0.0009467587435954555,1197.25,0.09125078304447692
+81,cards-[H2]-004.jpg,hearts,2,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.003787034974381822,1251.5,0.0
+82,cards-[H3]-002.jpg,hearts,3,sayili,hearts,>=2 blob,3,pip sayimi,3,0.0,1298.5,0.012358909024372427
+83,cards-[H3]-003.jpg,hearts,3,sayili,hearts,>=2 blob,rutbe emin degil,grup alan cv yuksek,2,0.0,1389.5,0.10363440086362001
+84,cards-[H3]-004.jpg,hearts,3,sayili,hearts,>=2 blob,2,pip sayimi,2,0.006961461349966585,1174.0,0.07325383304940375
+85,cards-[H4]-002.jpg,hearts,4,sayili,hearts,>=2 blob,4,pip sayimi,4,0.00016707507239919803,1309.5,0.009993292540970594
+86,cards-[H4]-003.jpg,hearts,4,sayili,hearts,>=2 blob,4,pip sayimi,4,0.0,1238.75,0.08779848948654174
+87,cards-[H4]-004.jpg,hearts,4,sayili,hearts,>=2 blob,4,pip sayimi,4,0.0,1280.0,0.09135910283291224
+88,cards-[H5]-002.jpg,hearts,5,sayili,hearts,>=2 blob,5,pip sayimi,5,0.0,1304.5,0.0036653097378446992
+89,cards-[H5]-003.jpg,hearts,5,sayili,hearts,>=2 blob,2,pip sayimi,2,0.007239919803965249,1215.25,0.02160049372557087
+90,cards-[H5]-004.jpg,hearts,5,sayili,hearts,>=2 blob,5,pip sayimi,5,0.0,1279.5,0.02244036765522984
+91,cards-[H6]-002.jpg,hearts,6,sayili,hearts,>=2 blob,6,pip sayimi,6,0.0,1353.25,0.007074684757511506
+92,cards-[H6]-003.jpg,hearts,6,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,4,0.0,1406.75,0.11328841889727245
+93,cards-[H6]-004.jpg,hearts,6,sayili,emin degil,grup tutarsiz,3,pip sayimi,3,0.014368456226331032,1344.0,0.006077513708142008
+94,cards-[H7]-002.jpg,hearts,7,sayili,hearts,>=2 blob,7,pip sayimi,7,0.0,1302.5,0.008723576356651512
+95,cards-[H7]-003.jpg,hearts,7,sayili,hearts,>=2 blob,5,pip sayimi,5,0.0,1348.0,0.09493945278479902
+96,cards-[H7]-004.jpg,hearts,7,sayili,hearts,>=2 blob,3,pip sayimi,3,0.024838494096680774,1287.0,0.02219373486572558
+97,cards-[H8]-002.jpg,hearts,8,sayili,emin degil,grup tutarsiz,8,pip sayimi,8,0.0,1280.0,0.014948700089432611
+98,cards-[H8]-003.jpg,hearts,8,sayili,emin degil,grup tutarsiz,8,pip sayimi,8,0.0,1287.75,0.016288449162654713
+99,cards-[H8]-004.jpg,hearts,8,sayili,emin degil,grup tutarsiz,2,pip sayimi,2,0.03909556694141234,1253.0,0.028731045490822026
+100,cards-[H9]-002.jpg,hearts,9,sayili,emin degil,grup tutarsiz,9,pip sayimi,9,0.0,1279.0,0.010129402985142321
+101,cards-[H9]-003.jpg,hearts,9,sayili,hearts,>=2 blob,rutbe emin degil,grup alan cv yuksek,4,0.025284027623078638,1093.0,0.10772574606868585
+102,cards-[H9]-004.jpg,hearts,9,sayili,hearts,>=2 blob,4,pip sayimi,4,0.023446201826687458,1217.75,0.01210363721355808
+103,cards-[HA]-002.jpg,hearts,A,as,hearts,>=2 blob,3,pip sayimi,3,0.010637112942748942,259.0,0.04812127368951856
+104,cards-[HA]-003.jpg,hearts,A,as,hearts,>=2 blob,2,pip sayimi,2,0.010525729561149477,284.0,0.07042253521126761
+105,cards-[HA]-004.jpg,hearts,A,as,emin degil,tek blob (sart saglanmadi),2,pip sayimi,2,0.01080418801514814,250.0,0.01
+106,cards-[HJ]-002.jpg,hearts,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,6,0.2319558921808866,0.0,0.0
+107,cards-[HJ]-003.jpg,hearts,RESIM,resim,emin degil,aday yok,RESIM,merkez kenar yogunlugu,4,0.25161505903319226,0.0,0.0
+108,cards-[HJ]-004.jpg,hearts,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.2329583426152818,0.0,0.0
+109,cards-[HK]-002.jpg,hearts,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,2,0.21290933392737804,0.0,0.0
+110,cards-[HK]-003.jpg,hearts,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,4,0.22048340387614168,0.0,0.0
+111,cards-[HK]-005.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.26308754733793716,0.0,0.0
+112,cards-[HQ]-002.jpg,hearts,RESIM,resim,diamonds,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.2786255290710626,0.0,0.0
+113,cards-[HQ]-003.jpg,hearts,RESIM,resim,emin degil,grup tutarsiz,RESIM,merkez kenar yogunlugu,4,0.27968367119625753,0.0,0.0
+114,cards-[HQ]-005.jpg,hearts,RESIM,resim,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,3,0.18394965471151703,0.0,0.0
+115,cards-[S0]-002.jpg,spades,10,sayili,emin degil,grup tutarsiz,10,pip sayimi,10,0.0,1097.75,0.008574639589046938
+116,cards-[S0]-003.jpg,spades,10,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,8,0.0008353753619959902,1038.75,0.13320296338044654
+117,cards-[S0]-004.jpg,spades,10,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,7,0.03179995544664736,1097.5,0.12302281125776694
+118,cards-[S2]-002.jpg,spades,2,sayili,spades,>=2 blob,2,pip sayimi,2,0.0,1113.25,0.0038176510217830676
+119,cards-[S2]-003.jpg,spades,2,sayili,spades,>=2 blob,2,pip sayimi,2,0.0,1093.5,0.010973936899862825
+120,cards-[S2]-004.jpg,spades,2,sayili,emin degil,tek blob (sart saglanmadi),rutbe emin degil,tek pip cok kucuk,1,0.010414346179550012,832.0,0.0
+121,cards-[S3]-002.jpg,spades,3,sayili,spades,>=2 blob,3,pip sayimi,3,0.0,1105.0,0.016415760074435494
+122,cards-[S3]-003.jpg,spades,3,sayili,spades,>=2 blob,3,pip sayimi,3,0.0,1111.5,0.013130968894247823
+123,cards-[S3]-004.jpg,spades,3,sayili,spades,>=2 blob,rutbe emin degil,grup alan cv yuksek,2,0.022610826464691466,392.5,0.18980891719745224
+124,cards-[S4]-002.jpg,spades,4,sayili,emin degil,grup tutarsiz,4,pip sayimi,4,0.00044553352639786146,1093.75,0.019182901560736976
+125,cards-[S4]-004.jpg,spades,4,sayili,spades,>=2 blob,rutbe emin degil,tek pip cok kucuk,1,0.019436400089106704,1096.5,0.0
+126,cards-[S4]-005.jpg,spades,4,sayili,emin degil,grup tutarsiz,2,pip sayimi,2,0.0,1251.0,0.06594724220623502
+127,cards-[S5]-002.jpg,spades,5,sayili,emin degil,grup tutarsiz,5,pip sayimi,5,0.0,1111.5,0.008109237299643015
+128,cards-[S5]-004.jpg,spades,5,sayili,emin degil,grup tutarsiz,4,pip sayimi,4,0.007741145021162843,1074.5,0.08491353667717107
+129,cards-[S5]-005.jpg,spades,5,sayili,emin degil,grup tutarsiz,3,pip sayimi,3,0.0,1138.5,0.05616003621510366
+130,cards-[S6]-002.jpg,spades,6,sayili,emin degil,grup tutarsiz,6,pip sayimi,6,0.0,1100.25,0.010814540486296962
+131,cards-[S6]-003.jpg,spades,6,sayili,emin degil,grup tutarsiz,6,pip sayimi,6,0.0,1092.5,0.011649046489462744
+132,cards-[S6]-004.jpg,spades,6,sayili,spades,>=2 blob,2,pip sayimi,2,0.028569837380262864,1100.0,0.0009090909090909091
+133,cards-[S7]-002.jpg,spades,7,sayili,emin degil,grup tutarsiz,7,pip sayimi,7,0.0,1095.5,0.02573849241454473
+134,cards-[S7]-003.jpg,spades,7,sayili,emin degil,grup tutarsiz,7,pip sayimi,7,0.0,1108.5,0.01049163482605034
+135,cards-[S7]-004.jpg,spades,7,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,4,0.025451102695477835,1104.25,0.11618923362298918
+136,cards-[S8]-002.jpg,spades,8,sayili,emin degil,grup tutarsiz,8,pip sayimi,8,0.0025618177767877033,1102.75,0.00904285347043519
+137,cards-[S8]-003.jpg,spades,8,sayili,emin degil,grup tutarsiz,8,pip sayimi,8,0.0016707507239919804,1094.75,0.011254412273701062
+138,cards-[S8]-004.jpg,spades,8,sayili,emin degil,grup tutarsiz,rutbe emin degil,grup alan cv yuksek,4,0.04594564490977946,1099.0,0.13522745455503016
+139,cards-[S9]-002.jpg,spades,9,sayili,emin degil,grup tutarsiz,9,pip sayimi,9,0.0,1104.0,0.011326947025280565
+140,cards-[S9]-003.jpg,spades,9,sayili,emin degil,grup tutarsiz,9,pip sayimi,9,0.0,1109.0,0.015269889534868578
+141,cards-[S9]-004.jpg,spades,9,sayili,emin degil,grup tutarsiz,4,pip sayimi,4,0.04421920249498775,1114.5,0.011075090505602752
+142,cards-[SA]-002.jpg,spades,A,as,spades,tek blob,RESIM,merkez kenar yogunlugu,3,0.22198707952773447,0.0,0.0
+143,cards-[SA]-003.jpg,spades,A,as,spades,tek blob,rutbe emin degil,resim/sayili belirsiz bolge,1,0.2024392960570283,0.0,0.0
+144,cards-[SA]-004.jpg,spades,A,as,clubs,tek blob,RESIM,merkez kenar yogunlugu,2,0.22944976609489864,0.0,0.0
+145,cards-[SJ]-002.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.21084874136778792,0.0,0.0
+146,cards-[SJ]-003.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.21903541991534864,0.0,0.0
+147,cards-[SJ]-004.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,4,0.22371352194252617,0.0,0.0
+148,cards-[SJ]-005.jpg,spades,RESIM,resim,clubs,tek blob,RESIM,merkez kenar yogunlugu,2,0.2542882601915794,0.0,0.0
+149,cards-[SK]-002.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,1,0.13655602584094453,0.0,0.0
+150,cards-[SK]-003.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),rutbe emin degil,resim/sayili belirsiz bolge,1,0.11856760971263088,0.0,0.0
+151,cards-[SK]-005.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,1,0.2380819781688572,0.0,0.0
+152,cards-[SQ]-002.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,5,0.2617509467587436,0.0,0.0
+153,cards-[SQ]-003.jpg,spades,RESIM,resim,spades,>=2 blob,RESIM,merkez kenar yogunlugu,3,0.2116841167297839,0.0,0.0
+154,cards-[SQ]-004.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,5,0.2513922922699933,0.0,0.0
+155,cards-[SQ]-005.jpg,spades,RESIM,resim,emin degil,tek blob (sart saglanmadi),RESIM,merkez kenar yogunlugu,2,0.2763978614390733,0.0,0.0
