@@ -5,9 +5,10 @@
 **Kullanılan yöntemler:** HSV renk uzayı, uyarlamalı/Otsu eşikleme, morfolojik açma-kapama, kontur analizi (`RETR_CCOMP`), dışbükey zarf (`convexHull`), dışbükeylik kusurları (`convexityDefects`), `approxPolyDP`, `minAreaRect`, Hu momentleri, radyal mesafe profili ve yerel tepe sayısı, perspektif dönüşümü (`cv2.warpPerspective`).  
 **Kullanılmayanlar:** Derin öğrenme, `sklearn`, YOLO veya hazır sınıflandırıcı yoktur; tüm karar kuralları ve eşikler elle belirlenmiştir.
 
-Proje sade bir **iki dosya** yapısındadır:
-- **[`cekirdek.py`](cekirdek.py)** (~245 satır): Yalnızca asıl görüntü işleme algoritması (`ESIKLER`, `KART_BULMA`, aday bulma, özellikler, karar kuralları, kart kesme ve tek kart CLI denemesi). Sunumda sadece bu dosya anlatılabilir.
-- **[`deneyler.ipynb`](deneyler.ipynb)** / **[`deneyler.py`](deneyler.py)** (8 hücre): `cekirdek.py` dosyasını içe aktararak Kaggle VALID/TEST, bağımsız `playing-cards-master` ve `kendi_kartlarim` değerlendirmelerini çalıştırır.
+Proje sade bir **üç modül** yapısındadır:
+- **[`cekirdek.py`](cekirdek.py)** (~310 satır): Donmuş takım tanıma algoritması (`ESIKLER`, `KART_BULMA`, aday bulma, özellikler, karar kuralları, kart kesme) ve tek kart CLI denemesi.
+- **[`rutbe.py`](rutbe.py)** (~95 satır): Donmuş rütbe tanıma algoritması (`ESIKLER_RUTBE`: `A`, `2..10`, `RESIM`).
+- **[`deneyler.ipynb`](deneyler.ipynb)** / **[`deneyler.py`](deneyler.py)** (~110 satır, 7 hücre): `cekirdek.py` ve `rutbe.py` modüllerini içe aktararak Kaggle VALID/TEST, bağımsız `playing-cards-master` ve `kendi_kartlarim` değerlendirmelerini çalıştırır.
 
 ---
 
@@ -42,7 +43,7 @@ Proje sade bir **iki dosya** yapısındadır:
 | `tek blob` kararı doğruluk *(n<30)* | %92,86 (13/14) | %50,00 (2/4) |
 
 ### Kendi Kartlarım (`n=5`, gözlem amaçlı — istatistiksel olarak güvenilmez)
-İki önişleme ayrı ayrı gösterilir; hangisinin seçileceğine sonuca bakarak karar verilmemiştir (`kendi_kartlarim_karsilastirma.py`).
+İki önişleme ayrı ayrı gösterilir; hangisinin seçileceğine sonuca bakarak karar verilmemiştir.
 
 | Önişleme | Karar | Karar verilenlerde doğru | Uçtan uca |
 |---|---:|---:|---:|

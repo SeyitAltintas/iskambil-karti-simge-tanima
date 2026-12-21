@@ -1,10 +1,10 @@
 # Hoca Sunumu ve Soru-Cevap Hazırlığı
 
-Bu belge `cekirdek.py` (~245 satır) üzerinden hocaya yapılacak 3 dakikalık sunum ve olası sorulara sayılarla destekli kısa cevaplar için hazırlanmıştır. Tüm sayılar `rapor.md` ve `ciktilar/` altındaki JSON/CSV dosyalarından alınmıştır.
+Bu belge `cekirdek.py` (~310 satır) ve `rutbe.py` (~95 satır) üzerinden hocaya yapılacak 3 dakikalık sunum ve olası sorulara sayılarla destekli kısa cevaplar için hazırlanmıştır. Tüm sayılar `rapor.md` ve `ciktilar/` altındaki JSON/CSV dosyalarından alınmıştır.
 
 ---
 
-## (i) `cekirdek.py`'de Kullanılan OpenCV (`cv2`) Fonksiyonları
+## (i) `cekirdek.py` ve `rutbe.py`'de Kullanılan OpenCV (`cv2`) Fonksiyonları
 
 1. **`cv2.imdecode(buf, cv2.IMREAD_COLOR)`**: Bellekten (byte dizisinden) renkli BGR görüntü okur. Windows'ta Türkçe karakterli dosya yollarında `cv2.imread` hata verebildiği için `np.fromfile` ile birlikte kullanıldı.
 2. **`cv2.resize(img, dsize, interpolation=cv2.INTER_AREA)`**: Görüntüyü yeniden boyutlandırır. Küçültmede piksel alan ortalaması alan `INTER_AREA` keskinliği korur ve örtüşme (aliasing) gürültüsünü azaltır.
@@ -23,7 +23,7 @@ Bu belge `cekirdek.py` (~245 satır) üzerinden hocaya yapılacak 3 dakikalık s
 15. **`cv2.minAreaRect(c)`** ve **`cv2.boxPoints(rect)`**: Konturu saran **dönmeye dayanıklı** en küçük alanlı dikdörtgeni ve bunun 4 köşesini verir. Dönük kartlarda simgenin gerçek en/boy oranını, dikdörtgenselliğini ve 4 köşe yedeğini üretir.
 16. **`cv2.moments(c)`** ve **`cv2.HuMoments(m)`**: Konturun geometrik momentlerini (ağırlık merkezi `cx, cy` dahil) ve ölçek/dönme/ötelemeden bağımsız 7 Hu moment değişmezini hesaplar. `hu3` özelliği elmas vs kalp ayrımında en güçlü özelliktir (AYAR dengeli doğruluk %96,3).
 17. **`cv2.drawContours(img, contours, idx, color, thickness)`**: Konturları görüntü üzerine çizer. `thickness=-1` verildiğinde konturun içini doldurarak sadece blob'un içindeki renk piksellerini ölçmek için maske üretir.
-18. **`cv2.minEnclosingCircle(c)`**: Konturu tamamen içine alan en küçük çemberin merkez ve yarıçapını bulur. Alanın bu çember alanına oranı (`daire_oran`) şeklin dolgunluğunu ölçer.
+18. **`cv2.Canny(gray, alt, ust)`** ve **`cv2.dilate(mask, kernel)`** (`rutbe.py`): `cv2.dilate` bulunan pip maskesini hafifçe genişleterek kenarlarını örter; `cv2.Canny` ise kartın merkez bölgesindeki kalan çizgi/figür yoğunluğunu ölçerek `RESIM` (J/Q/K) kartlarını sayılı kartlardan ayırır.
 19. **`cv2.GaussianBlur(img, (5, 5), 0)`**: 5×5 Gauss çekirdeğiyle görüntüyü hafifçe yumuşatır. Telefon fotoğraflarında Otsu eşiklemeden önce ahşap masa dokusundaki yüksek frekanslı gürültüyü bastırır.
 20. **`cv2.threshold(img, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)`**: Sınıf içi varyansı en aza indiren eşik değerini otomatik (Otsu) seçerek görüntüyü ikili (0/255) maskeye çevirir. Telefon fotoğrafında beyaz kartı (`V - 2*S` skoru yüksek) masadan ayırmak için kullanılır.
 21. **`cv2.getPerspectiveTransform(src, dst)`** ve **`cv2.warpPerspective(img, M, (224, 224))`**: Bulunan 4 kart köşesinden 224×224 hedef karesine 3×3 homografi matrisi hesaplar ve eğik/perspektifli kartı düzleştirerek kırpar.
