@@ -18,9 +18,8 @@ import cv2
 TAKIMLAR = ["hearts", "diamonds", "spades", "clubs"]
 RESIM_KARTLARI = ["jack", "queen", "king"]
 OZ_ADLARI = [
-    "alan", "solidity", "dairesellik", "kose", "kusur_say", "kusur_max", "oran",
-    "hu1", "hu2", "kirmizi_oran", "S_ort", "V_ort",
-    "tepe_say", "tepe_oran", "daire_oran", "cevre_oran", "dikdortgen", "hu3",
+    "alan", "solidity", "kose", "kusur_say", "kirmizi_oran",
+    "tepe_say", "cevre_oran", "dikdortgen", "hu3",
 ]
 
 # =====================================================================
@@ -91,14 +90,16 @@ def rank_grubu(rank):
 # =====================================================================
 # 3) ADAY SİMGE (BLOB) BULMA, FİLTRELEME VE GRUP SEÇİMİ
 # =====================================================================
-def adaylari_bul(img):
+def adaylari_bul(img, kapama=True):
+    # kapama=True: takım modülü (5x5 kapama + 3x3 açma); kapama=False: rütbe modülü (sadece 3x3 açma)
     E = ESIKLER
     h, s, v = cv2.split(cv2.cvtColor(img, cv2.COLOR_BGR2HSV))
     kirmizi = (((h <= E["KIRMIZI_H1"]) | (h >= E["KIRMIZI_H2"])) & (s >= E["KIRMIZI_S"]) & (v >= E["KIRMIZI_V"])).astype(np.uint8) * 255
     koyu_esik = int(np.clip(E["KOYU_ORAN"] * np.median(v), E["KOYU_V"], E["KOYU_V_MAX"]))
     koyu = (v <= koyu_esik).astype(np.uint8) * 255
     maske = cv2.bitwise_or(kirmizi, koyu)
-    maske = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    if kapama:
+        maske = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
     maske = cv2.morphologyEx(maske, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
     konturlar, hier = cv2.findContours(maske, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
@@ -176,12 +177,12 @@ def tepe_bul(d, w=7, derinlik=0.08):
 
 
 def blob_ozellik(c, img, hsv):
+    # Yalnızca karar kuralında kullanılan 9 dönmeye dayanıklı özellik hesaplanır
     E = ESIKLER
     alan = cv2.contourArea(c)
     cevre = cv2.arcLength(c, True)
     hull = cv2.convexHull(c)
     solidity = alan / max(1.0, cv2.contourArea(hull))
-    dairesellik = 4 * np.pi * alan / max(1.0, cevre ** 2)
     kose = len(cv2.approxPolyDP(c, 0.02 * cevre, True))
     hull_idx = cv2.convexHull(c, returnPoints=False)
     derinlikler = []
@@ -190,27 +191,20 @@ def blob_ozellik(c, img, hsv):
         if d is not None:
             derinlikler = list(d.reshape(-1, 4)[:, 3] / 256.0 / np.sqrt(alan))
     kusur_say = sum(1 for x in derinlikler if x > E["DEFECT_DERIN"])
-    kusur_max = max(derinlikler) if derinlikler else 0.0
     (_, _), (w, h), _ = cv2.minAreaRect(c)
-    oran = min(w, h) / max(1.0, max(w, h))
     hu = cv2.HuMoments(cv2.moments(c)).flatten()
-    hu1, hu2, hu3 = [-np.sign(hu[i]) * np.log10(abs(hu[i]) + 1e-12) for i in range(3)]
+    hu3 = -np.sign(hu[2]) * np.log10(abs(hu[2]) + 1e-12)
 
     # Renk kararı: sadece blob'un İÇİNDEKİ pikseller
     m = np.zeros(img.shape[:2], np.uint8)
     cv2.drawContours(m, [c], -1, 255, -1)
-    hh, ss, vv = [hsv[:, :, i][m > 0] for i in range(3)]
+    hh, ss = hsv[:, :, 0][m > 0], hsv[:, :, 1][m > 0]
     kirmizi_oran = np.mean(((hh <= E["KIRMIZI_H1"]) | (hh >= E["KIRMIZI_H2"])) & (ss >= E["KIRMIZI_S"]))
 
-    tepeler = tepe_bul(radyal_profil(c))
-    (_, _), r = cv2.minEnclosingCircle(c)
-    return [
-        alan, solidity, dairesellik, kose, kusur_say, kusur_max, oran, hu1, hu2,
-        kirmizi_oran, ss.mean(), vv.mean(),
-        len(tepeler), (min(tepeler) / max(tepeler)) if tepeler else 1.0,
-        alan / max(1.0, np.pi * r * r), cevre / max(1.0, cv2.arcLength(hull, True)),
-        alan / max(1.0, w * h), hu3,
-    ]
+    tepe_say = len(tepe_bul(radyal_profil(c)))
+    cevre_oran = cevre / max(1.0, cv2.arcLength(hull, True))
+    dikdortgen = alan / max(1.0, w * h)
+    return [alan, solidity, kose, kusur_say, kirmizi_oran, tepe_say, cevre_oran, dikdortgen, hu3]
 
 
 def kart_ozellik(img):

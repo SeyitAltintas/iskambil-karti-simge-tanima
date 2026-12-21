@@ -50,7 +50,7 @@ Proje sade bir **iki dosya** yapısındadır:
 | (2) Kart bul + kareye gerdir (`karti_kes_224`) | 2/5 | 2/2 | 2/5 |
 
 (2) yönteminde 3 fotoğrafta kart bulunamadı: beyazlık skoru + Otsu bu fotoğraflarda (açık renkli arka plan) tüm resmi tek kontur yaptı (en büyük kontur alan oranı 0,994–0,998; kabul aralığı 0,05–0,75).
-Görsel: [`ciktilar/grafikler/takim/g_kendi_kartlarim_iki_onisleme.png`](ciktilar/grafikler/takim/g_kendi_kartlarim_iki_onisleme.png), ham sonuç: [`ciktilar/veriler/sonuc_kendi_kartlarim_iki_onisleme.json`](ciktilar/veriler/sonuc_kendi_kartlarim_iki_onisleme.json).
+Görsel: [`ciktilar/grafikler/takim/g_kendi_kartlarim_uc_onisleme.png`](ciktilar/grafikler/takim/g_kendi_kartlarim_uc_onisleme.png), ham sonuç: [`ciktilar/veriler/sonuc_kendi_kartlarim_uc_onisleme.json`](ciktilar/veriler/sonuc_kendi_kartlarim_uc_onisleme.json).
 
 ---
 
@@ -115,14 +115,9 @@ Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı b
 ├── belgeler/
 │   ├── rapor.md                # Tam proje raporu (Sonuç özeti, Wilson CI, hata analizi, sınırlar)
 │   └── hoca_hazirligi.md       # OpenCV sözlüğü, soru-cevaplar, mekanizma deneyi ve 3 dk sunum
-├── arastirma/                  # Tek seferlik araştırma/deney betikleri (sonuçları ciktilar/veriler/'de)
-│   ├── ayar_b_sonuclari.py     # AYAR (480) ve DOĞRULAMA-B (400) özellik/eğri JSON'unu üretti
-│   ├── analiz.py               # Wilson güven aralıkları, kart düzeyi analiz ve neden tabloları
-│   ├── kendi_kartlarim_karsilastirma.py  # 2 önişleme karşılaştırması (3'lü hâli Faz 1 betiğinde)
-│   └── g2_faz1_teshis.py, g2_faz2_gelistirme.py, g2_faz2_kapi.py, g2_faz2_final.py  # Rütbe aşaması
 └── ciktilar/
-    ├── grafikler/takim/        # Takım grafikleri (a* ROI, b* aday, c* özellik, d* eğri, e*/ozet_* matris, f* bağımsız, g_* kendi)
-    ├── grafikler/rutbe/        # Rütbe grafikleri (g2_f1_* teşhis, g2_f2_* kapı, final matris, 20 kart demo, 6 yanlış)
+    ├── grafikler/takim/        # 14 temel takım grafiği (ROI, aday, özellik, eğri, TEST, bağımsız, kendi)
+    ├── grafikler/rutbe/        # 8 temel rütbe grafiği (spades mekanizma, RESİM, matris/bar, 20 kart demo, 6 yanlış)
     └── veriler/                # Tüm ham JSON ve CSV sonuç dosyaları (yerel *.pkl önbellekleri .gitignore'da)
 ```
 

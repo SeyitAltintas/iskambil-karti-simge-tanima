@@ -45,38 +45,9 @@ def esik_rutbe_kontrol():
     assert ESIKLER_RUTBE == ESIKLER_RUTBE_DONDURULDU, "ESIKLER_RUTBE değiştirilmiş!"
 
 
-def rutbe_adaylari_bul(img224, morf=None):
-    # Takım pipeline'ındaki HSV eşikleri aynı kalır; sadece morfoloji kapamasız 3x3 açmadır.
-    E = ck.ESIKLER
-    if morf is None:
-        morf = ESIKLER_RUTBE["MORFOLOJI"]
-    h, s, v = cv2.split(cv2.cvtColor(img224, cv2.COLOR_BGR2HSV))
-    kirmizi = (((h <= E["KIRMIZI_H1"]) | (h >= E["KIRMIZI_H2"])) & (s >= E["KIRMIZI_S"]) & (v >= E["KIRMIZI_V"])).astype(np.uint8) * 255
-    koyu_esik = int(np.clip(E["KOYU_ORAN"] * np.median(v), E["KOYU_V"], E["KOYU_V_MAX"]))
-    koyu = (v <= koyu_esik).astype(np.uint8) * 255
-    maske = cv2.bitwise_or(kirmizi, koyu)
-
-    k3 = np.ones((3, 3), np.uint8)
-    k5 = np.ones((5, 5), np.uint8)
-    if morf == "a_kapamasiz_3x3_ac":
-        maske = cv2.morphologyEx(maske, cv2.MORPH_OPEN, k3)
-    elif morf == "b_3x3_ac_kapa":
-        maske = cv2.morphologyEx(maske, cv2.MORPH_OPEN, k3)
-        maske = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, k3)
-    else:
-        maske = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, k5)
-        maske = cv2.morphologyEx(maske, cv2.MORPH_OPEN, k3)
-
-    kt, hier = cv2.findContours(maske, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
-    sonuc = []
-    if hier is not None:
-        for i, c in enumerate(kt):
-            if hier[0][i][3] == -1:
-                sonuc.append(c)
-                x, y, w, hh = cv2.boundingRect(c)
-                kenarda = x <= 1 or y <= 1 or x + w >= 223 or y + hh >= 223
-                if kenarda and cv2.contourArea(c) > E["ZEMIN_ALAN_ORAN"] * 224 * 224:
-                    sonuc += [kt[j] for j in range(len(kt)) if hier[0][j][3] == i]
+def rutbe_adaylari_bul(img224):
+    # Ortak HSV maskesi; rütbe için kapamasız 3x3 açma (kapama=False) kullanılır.
+    maske, sonuc = ck.adaylari_bul(img224, kapama=False)
     return maske, ck.aday_filtrele(sonuc)
 
 
