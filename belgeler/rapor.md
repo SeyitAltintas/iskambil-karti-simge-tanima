@@ -104,7 +104,7 @@ Kapsama–doğruluk eğrisinden (DOĞRULAMA-B, `sonuc_ayar_dogrulama_b.json`) g�
 
 ## 5. Vazgeçilen yöntem: sabit köşe ROI
 
-İlk yaklaşım sol üst köşedeki rütbe altındaki küçük simgeyi sabit bir pencereyle kesmekti. 20 rastgele kartta **görsel inceleme** ile bu pencerenin kartların yaklaşık yarısında simgeyi yakalamadığı görüldü (kartlar eğik, elde tutuluyor, arka plan var, köşe konumu değişiyor). Bu bir **sayısal ölçüm değil, görsel sayımdır**; kanıt: `ciktilar/a2_roi_20kart.png`. Bu nedenle tüm karttan aday simge bulup grup seçen yönteme geçildi.
+İlk yaklaşım sol üst köşedeki rütbe altındaki küçük simgeyi sabit bir pencereyle kesmekti. 20 rastgele kartta **görsel inceleme** ile bu pencerenin kartların yaklaşık yarısında simgeyi yakalamadığı görüldü (kartlar eğik, elde tutuluyor, arka plan var, köşe konumu değişiyor). Bu bir **sayısal ölçüm değil, görsel sayımdır**; kanıt: `ciktilar/grafikler/takim/a2_roi_20kart.png`. Bu nedenle tüm karttan aday simge bulup grup seçen yönteme geçildi.
 
 ## 6. Sonuçlar (Kaggle)
 
@@ -295,7 +295,7 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 
 ## 14. Ek Aşama (g2): Rütbe Tanıma ve Tam Kart Sonuçları (`rutbe.py`)
 
-> Tüm sayılar `ciktilar/g2_faz1_teshis.json`, `ciktilar/g2_f2_kapi_sonuc_v1.json`, `ciktilar/g2_f2_kapi_sonuc.json` ve `ciktilar/g2_f2_final_sonuc.json` dosyalarından alınmıştır. ⚠ = `n<30` (**güvenilmez**). Takım pipeline'ı (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) bu aşamada **hiç değiştirilmemiştir**.
+> Tüm sayılar `ciktilar/veriler/g2_faz1_teshis.json`, `ciktilar/veriler/g2_f2_kapi_sonuc_v1.json`, `ciktilar/veriler/g2_f2_kapi_sonuc.json` ve `ciktilar/veriler/g2_f2_final_sonuc.json` dosyalarından alınmıştır. ⚠ = `n<30` (**güvenilmez**). Takım pipeline'ı (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) bu aşamada **hiç değiştirilmemiştir**.
 
 ### 14.1 Faz 1 Teşhis Özeti ve Yöntem (`rutbe.py`, SHA256: `05A80AB7...`)
 - **Neden doğrudan `n_blob` yetmedi?** Faz 1 teşhisinde (`g2_faz1_teshis.json`) `d > 0` vakalarının **20/24 (%83,3)**'ünün köşe indeksi (simge/rakam) kaynaklı, `d < 0` vakalarının ise iki ana pip birleşmesi (**0/24**) değil, süslü tasarımlar (**10/24**), filtre/maske kaybı (**9/24**) ve `playing-cards-master`'da `5×5` kapamanın köşe simgesini köşedeki 2 ana pip'e yapıştırması (`d = -2`: **22/45 kart** ve `spades` 19/19 `grup tutarsiz`) olduğu görüldü.

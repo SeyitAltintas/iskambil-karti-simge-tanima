@@ -13,7 +13,7 @@ Proje sade bir **iki dosya** yapısındadır:
 
 ## Yöntem Özeti
 
-1. **Vazgeçilen yöntem (sabit köşe ROI):** İlk incelemede kartların eğik, elde tutulan veya arka planlı olabildiği görüldü (`ciktilar/a2_roi_20kart.png`). Sabit köşe ROI'si, 20 rastgele kartın görsel incelemesinde yaklaşık yarısında simgeyi ıskaladığı için bırakıldı (sayısal ölçüm yoktur).
+1. **Vazgeçilen yöntem (sabit köşe ROI):** İlk incelemede kartların eğik, elde tutulan veya arka planlı olabildiği görüldü (`ciktilar/grafikler/takim/a2_roi_20kart.png`). Sabit köşe ROI'si, 20 rastgele kartın görsel incelemesinde yaklaşık yarısında simgeyi ıskaladığı için bırakıldı (sayısal ölçüm yoktur).
 2. **Aday blob + grup seçimi:** Tüm kartta kırmızı (`H ≤ 10` veya `H ≥ 170`, `S ≥ 110`, `V ≥ 60`) ve koyu (`V ≤ clip(0.6 * medyan(V), 80, 140)`) maskeleri birleştirilir. Kenara değen büyük zemin konturlarının iç delikleri de aday olarak alınır (`RETR_CCOMP`). Alan (`40–12000 px²`), en/boy oranı (`≤ 2.2`) ve `solidity ≥ 0.70` filtresinden sonra benzer alanlı (`±%35`) en güçlü tekrar eden grup (`n² × ortalama alan`) seçilir.
 3. **Dönmeye dayanıklı özellikler ve karar (`ESIKLER` dondurulmuş):**
    - **Güven kontrolü:** Grup `≥ 2` blob içerip alan CV ≤ 0.225 ve solidity std ≤ 0.06 ise karar verilir; tek bloblu gruplarda sıkı şartlar (`2500 ≤ alan ≤ 12000`, `solidity ≥ 0.80`, resmin en büyük adayı) aranır. Aksi hâlde `"emin degil"` döner.
@@ -97,7 +97,7 @@ Veri dosyaları **repoya dahil değildir** (`.gitignore`: `archive/`, `playing-c
 Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı bir **`rutbe.py`** modülü eklendi (`ESIKLER_RUTBE` v2 dondurulmuş, yerel tag `v2-rutbe-dondurulmus`).
 - **Yöntem:** Kapamasız `3×3` morfolojik açma (köşe pip'inin ana pip'e yapışmasını önler), grup medyanına göre köşe ayıklama, merkez Canny kenar yoğunluğu ile `RESIM` (`>= 0,21`) / `rutbe emin degil` (`[0,06, 0,21)`) / sayılı-As (`< 0,06`) ayrımı. J/Q/K ayrımı yoktur.
 - **Revizyon notu:** v1 DOĞRULAMA-B (%68,42) ve `valid` (%68,03) kapısında kaldı; yalnızca DOĞRULAMA-B yanlışlarına bakılarak v2 donduruldu (`valid` v1 sonuçlarını önceden görmüştü). v2 kapıyı geçti: DOĞRULAMA-B sayılı %77,01 (kap %64,93), `valid` sayılı %79,49 (kap %65,00).
-- **Final (Faz 1'de görülmemiş kartlar, `ciktilar/g2_f2_final_sonuc.json`):**
+- **Final (Faz 1'de görülmemiş kartlar, `ciktilar/veriler/g2_f2_final_sonuc.json`):**
   - **Kaggle TEST (`N=245`):** Rütbe kapsama %74,29, karar verilenlerde **%79,12** (sayılı %71,19, RESİM %98,18), uçtan uca %58,78. Tam kart (takım+rütbe): ikisi kararlıda **%69,59** (103/148), kısmi %20,41, uçtan uca **%42,04**.
   - **Bağımsız `f_deg` (`N=133`):** Rütbe kapsama %79,70, karar verilenlerde **%73,58** (sayılı %66,67, RESİM %100,00), uçtan uca %58,65. Tam kart: ikisi kararlıda **%63,41** (52/82), kısmi %27,82, uçtan uca **%39,10**. Kart düzeyi (52 kart): rütbe %88,89 (32/36, uçtan uca %61,54), tam kart uçtan uca %38,46.
 - **Tek kart demo:** `python cekirdek.py "<resim>" [--kes]` artık `"Karo 7"`, `"Sinek As"`, `"Maça (resim kartı)"`, `"Karo emin değil"` şeklinde Türkçe tam kart çıktısı verir.
