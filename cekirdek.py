@@ -347,13 +347,43 @@ if __name__ == "__main__":
     r_tr = {"A": "As", "RESIM": "(resim kartı)", "rutbe emin degil": "emin değil"}.get(r_tah, r_tah)
     tam_yazi = "Emin değil" if (t_tah == "emin degil" and r_tah == "rutbe emin degil") else f"{t_tr} {r_tr}"
 
+    TAKIM_CUMLE = {
+        ">=2 blob": f"Birden fazla simgenin rengi ve şekli incelendi → {t_tr}",
+        "tek blob": f"Tek büyük simgenin rengi ve şekli incelendi → {t_tr}",
+        "aday yok": "Takım için yeterli simge bulunamadı → Takım emin değil",
+        "grup tutarsiz": "Bulunan simgeler birbirinden çok farklı → Takım emin değil",
+        "tek blob (sart saglanmadi)": "Tek simge güvenilir bulunmadı → Takım emin değil",
+    }
+    RUTBE_CUMLE = {
+        "pip sayimi": f"Ortada {r_det['n']} adet simge sayıldı → {r_tr}",
+        "tek buyuk pip": "Ortada 1 büyük simge bulundu → As",
+        "merkez kenar yogunlugu": "Ortada figür çizimi tespit edildi → Resim kartı (J / Q / K)",
+        "resim/sayili belirsiz bolge": "Resim kartı mı sayılı mı ayırt edilemedi → Rütbe emin değil",
+        "aday yok": "Ortada sayılacak simge bulunamadı → Rütbe emin değil",
+        "kose sonrasi bos": "Ortada sayılacak simge bulunamadı → Rütbe emin değil",
+        "tek pip cok kucuk": "Tek simge çok küçük kaldı → Rütbe emin değil",
+        "pip alani kucuk (kose grubu)": "Yalnızca köşedeki küçük simgeler bulundu → Rütbe emin değil",
+        "grup alan cv yuksek": "Simgelerin boyutları tutarsız → Rütbe emin değil",
+        "n>10": "10'dan fazla simge sayıldı → Rütbe emin değil",
+    }
+    t_cumle = TAKIM_CUMLE.get(t_ned, f"{t_tr} ({t_ned})")
+    r_cumle = RUTBE_CUMLE.get(r_ned, f"{r_tr} ({r_ned})")
+
     print(f"Tahmin: {tam_yazi}")
-    print(f"  Takım : {t_tah} ({t_ned})")
-    print(f"  Rütbe : {r_tah} ({r_ned}, n={r_det['n']}, kenar={r_det['kenar_yog']:.3f})")
+    print(f"  {t_cumle}")
+    print(f"  {r_cumle}")
+
     _, kt = rb.rutbe_adaylari_bul(im224)
     sec = rb.kose_ayikla(grup_sec(kt))
     cz = im224.copy()
     cv2.drawContours(cz, sec, -1, (0, 255, 0), 2)
-    plt.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
-    plt.title(f"{tam_yazi}\n[takım:{t_ned} | rütbe:{r_ned}, n={r_det['n']}]", fontsize=9)
-    plt.axis("off"); plt.show()
+
+    fig, ax = plt.subplots(figsize=(5.6, 6.0))
+    ax.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title(f"Tahmin: {tam_yazi}", fontsize=13, fontweight="bold", pad=10)
+    ax.set_xlabel(f"{t_cumle}\n{r_cumle}", fontsize=9.5, labelpad=10, color="#222222")
+    plt.tight_layout()
+    plt.show()
