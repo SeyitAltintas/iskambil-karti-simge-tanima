@@ -29,7 +29,7 @@ Bu projede derin öğrenme veya hazır sınıflandırıcı kullanmadan, yalnızc
 
 ## 1. Amaç
 
-Bir iskambil kartı görüntüsünden **simgeyi** (hearts, diamonds, spades, clubs) yalnızca **klasik görüntü işleme** yöntemleriyle (HSV, eşikleme, morfoloji, kontur, momentler, `approxPolyDP`, `convexHull`, `convexityDefects`) tanımak. Derin öğrenme, sklearn, YOLO ve hazır sınıflandırıcı kullanılmamıştır; karar kuralları ve eşikler elle yazılmıştır. Sistem yalnızca **takımı** tahmin eder; kartın rütbesini (7, K gibi) tahmin etmez.
+Bir iskambil kartı görüntüsünden **simgeyi (takım)** (`hearts`, `diamonds`, `spades`, `clubs`) ve **rütbeyi** (`A`, `2..10`, `RESIM`) yalnızca **klasik görüntü işleme** yöntemleriyle (HSV, eşikleme, morfoloji, kontur, momentler, `approxPolyDP`, `convexHull`, `convexityDefects`, Canny) tanımak. Derin öğrenme, sklearn, YOLO ve hazır sınıflandırıcı kullanılmamıştır; karar kuralları ve eşikler elle yazılmıştır. (Bölüm 2–13 ilk takım aşamasını, Bölüm 14 bağımsız rütbe aşamasını, Bölüm 15 ise sonraki iyileştirmeleri belgeler.)
 
 Ölçüler (üç sayı birlikte verilir):
 - **Kapsama** = karar verilen kart / tüm kart. Sistem emin olmadığında `"emin degil"` der.
@@ -278,8 +278,8 @@ Kaggle TEST (`analiz_neden_test.csv`):
 ## 11. Ek gözlem (pipeline'a eklenmedi): pip sayısı ile rütbe
 Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` ile gerçek rütbenin eşleşmesi (`analiz_sonuclari.json`): Kaggle TEST 88/141 = %62,41 [54,2–70,0]; bağımsız 33/79 = %41,77 [31,5–52,8]. Yani pip sayısı rütbeyi güvenilir biçimde vermez; sistem rütbe tanımaz.
 
-## 12. Sınırlar ve bilinen hatalar
-- Yalnızca takım tahmin edilir; rütbe tahmin edilmez (§11).
+## 12. Sınırlar ve bilinen hatalar (İlk takım aşaması — bkz. §14 ve §15)
+- Bu bölüm ilk takım aşamasına aittir; rütbe tanıma §14'te, resim kartı iş birliği ve sonraki iyileştirmeler §15'te eklenmiştir.
 - **Kapsama düşüktür:** Kaggle TEST'te kartların %26,54'ında, bağımsız sette %34,62'inde karar verilmez. Uçtan uca doğruluk %63,08 ve %61,54 düzeyindedir.
 - **Resim kartları (J, Q, K)** en zayıf gruptur: TEST %71,43 (karar verilenlerde), uçtan uca %41,67; figür desenleri pip grubu gibi seçilebilir.
 - **As kartları:** tek blob kuralı güvenilmez (TEST'te 13/14, bağımsızda 2/4; her ikisi n<30). Mutlak alan sınırları desteye bağlıdır.
@@ -343,3 +343,25 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
   - **(f) `n<30` hücreler:** As satırları ve bağımsız resim tam kartı dahil `n<30` olan tüm hücreler istatistiksel olarak **güvenilmezdir**.
 - **Uçtan uca tavan:** İki bağımsız kararın (takım VE rütbe) ikisinin birden karar verip doğru çıkması gerektiğinden uçtan uca tam kart doğruluğu **~%40** (`%42,04` TEST, `%39,10` bağımsız), tek başına rütbe uçtan uca **~%59** bandında kalır. J/Q/K ayrımı yapılmaz.
 - **Görseller:** `g2_f2_test_karisiklik.png`, `g2_f2_fdeg_karisiklik.png`, `g2_f2_test_rutbe_bar.png`, `g2_f2_fdeg_rutbe_bar.png`, `g2_f2_demo_20kart.png` (20 rastgele kart, cherry-pick yok), `g2_f2_yanlis_6kart.png`.
+
+---
+
+## 15. Ek Geliştirmeler (v3 — Klasik Görüntü İşleme İyileştirmeleri)
+
+### 15.1 Resim Kartlarında (`J/Q/K`) Takım–Rütbe İş Birliği (`merkez_disi_filtre` + `tam_kart_tahmin`)
+- **Sorun:** §14.4(e)'de görüldüğü gibi `rutbe.py` resim kartlarını `%98–%100` doğrulukla tespit ederken, `cekirdek.py` bağımsız çalıştığı için figür içindeki elbise/yüz desenlerini pip sanıp takım hatası üretiyordu (bağımsız `f_deg`'deki 6 hatanın 5'i, Kaggle TEST'teki 27 hatanın 10'u resim kartı).
+- **Yöntem (yalnızca `train` ve `f_gel` üzerinde seçildi):** `rutbe.tam_kart_tahmin(img224)` önce rütbeyi tahmin eder; `RESIM` tespit edildiğinde `cekirdek.kart_tahmin(img224, resim_karti=True)` çağrılır. Bu kolda:
+  1. `adaylari_bul(img224, kapama=False)` ile köşedeki `J/Q/K` harfinin köşe simgesine yapışması önlenir.
+  2. `merkez_disi_filtre(adaylar, pay=50)` ile merkezdeki `[50..174, 50..174]` figür bölgesi elenip yalnızca dış/köşe şeridindeki simgeler değerlendirilir (`ESIKLER["RESIM_MERKEZ_PAY"] = 50`).
+- **Öncesi / Sonrası Sonuçlar (tüm kartlar):**
+
+| Küme | Grup | Takım Doğruluk (Eski → Yeni) | Takım Uçtan Uca (Eski → Yeni) | Tam Kart Doğruluk (Eski → Yeni) | Tam Kart Uçtan Uca (Eski → Yeni) |
+|---|---|---:|---:|---:|---:|
+| **Kaggle VALID** | GENEL (N=260) | %84,0 → **%84,7** | %68,5 → **%70,0** | %70,2 → **%74,7** | %40,8 → **%44,2** |
+| **Kaggle VALID** | RESİM (N=60) | %62,9 → **%75,6** | %36,7 → **%51,7** | %58,1 → **%73,0** | %30,0 → **%45,0** |
+| **Kaggle TEST** | GENEL (N=260) | %85,9 → **%86,3** | %63,1 → **%65,4** | %66,9 → **%68,7** | %40,4 → **%43,1** |
+| **Kaggle TEST** | RESİM (N=60) | %71,4 → **%76,2** | %41,7 → **%53,3** | %71,0 → **%76,3** | %36,7 → **%48,3** |
+| **Bağımsız `f_deg`** | GENEL (N=156) | %94,1 → **%98,1** *(101/103)* | %61,5 → **%64,7** | %63,1 → **%69,4** | %34,0 → **%37,8** |
+| **Bağımsız `f_deg`** | RESİM (N=36) | %68,8 → **%89,5** | %30,6 → **%47,2** | %66,7 → **%88,9** | %27,8 → **%44,4** |
+
+- **Yan etki kontrolü:** Sayılı kartlarda (2–10) Kaggle TEST uçtan uca `%70,6 → %70,6` ve bağımsız `f_deg` `%73,1 → %73,1` ile sıfır kayıp oluştu.

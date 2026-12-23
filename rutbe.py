@@ -92,3 +92,10 @@ def rutbe_tahmin(img224):
             return "rutbe emin degil", "grup alan cv yuksek", det
         return str(n), "pip sayimi", det
     return "rutbe emin degil", "n>10", det
+
+
+def tam_kart_tahmin(img224):
+    """Önce rütbeyi tahmin eder; resim kartı (RESIM) ise takımı merkez dışı köşe simgelerinden okur."""
+    r_tah, r_ned, r_det = rutbe_tahmin(img224)
+    t_tah, t_ned = ck.kart_tahmin(img224, resim_karti=(r_tah == "RESIM"))
+    return t_tah, t_ned, r_tah, r_ned, r_det

@@ -44,8 +44,10 @@ def kayit_hesapla(liste, kes=False):
     R = []
     for yol, takim, rank in liste:
         img = karti_kes_224(oku(yol)) if kes else oku(yol)
-        t_tah = kart_tahmin(img)[0] if img is not None else "emin degil"
-        r_tah = rb.rutbe_tahmin(img)[0] if img is not None else "rutbe emin degil"
+        if img is not None:
+            t_tah, _, r_tah, _, _ = rb.tam_kart_tahmin(img)
+        else:
+            t_tah, r_tah = "emin degil", "rutbe emin degil"
         R.append((takim, rank_grubu(rank), rb.RANK_ETIKET[rank], t_tah, r_tah))
     return np.array(R, dtype=object)
 
@@ -100,7 +102,7 @@ rb.esik_rutbe_kontrol()
 KENDI_KLASOR = r"C:\Users\seyit\Desktop\kendi_kartlarim"
 if os.path.isdir(KENDI_KLASOR):
     kendi = [
-        (ad, t, *kart_tahmin(im := kucult_dolgulu_224(oku(os.path.join(KENDI_KLASOR, t, ad)))), *rb.rutbe_tahmin(im)[:2])
+        (ad, t, *rb.tam_kart_tahmin(kucult_dolgulu_224(oku(os.path.join(KENDI_KLASOR, t, ad))))[:4])
         for t in TAKIMLAR if os.path.isdir(os.path.join(KENDI_KLASOR, t))
         for ad in sorted(os.listdir(os.path.join(KENDI_KLASOR, t))) if ad.lower().endswith((".jpg", ".jpeg", ".png"))
     ]
