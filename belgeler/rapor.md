@@ -417,6 +417,7 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 | **Kaggle TEST** (`N=260`) | %85,9 / **%68,1** | **%77,3** / **%58,8** *(say→RES: 22→18)* | **%71,1** / **%47,3** (123/260) |
 | **Bağımsız `f_deg`** (`N=156`) | **%97,7** / **%82,7** | %76,4 / **%62,2** *(say→RES: 0)* | **%73,6** / **%51,9** (81/156) |
 
-### 15.6 Sunum `--debug` Modu ve Kod Temizliği
-- `cekirdek.py` CLI'sine **`--debug`** bayrağı eklendi: tek kart için 4 panelli görsel özet (seçilen simgeler + resim maskesi, HSV aday maskesi, Bilateral+Canny haritası, medyan özellik ve karar tablosu) üretir.
-- `cekirdek.py` içinde `adaylari_bul` sabit `223` sınır kontrolü dinamik `img.shape` ile değiştirildi; `deneyler.py` içindeki `pickle` dosya okumaları `with open(...)` bağlam yöneticisine alındı.
+### 15.6 Sunum `--debug` Modu ve Kod Sadeleştirme (`demo.py`)
+- Tek kart CLI ve Matplotlib görselleştirme kodları `cekirdek.py`'den ayrılıp **`demo.py`** modülüne taşındı (`python demo.py <resim> [--kes] [--debug]`; geriye dönük uyumluluk için `python cekirdek.py` de `demo.main()` çağırır). `--debug` bayrağı tek kart için 4 panelli görsel özet (seçilen simgeler + resim maskesi, HSV aday maskesi, Bilateral+Canny haritası, medyan özellik ve karar tablosu) üretir.
+- `cekirdek.py` ve `rutbe.py` okunabilirlik için sadeleştirildi: tekrarlanan takım oylaması `takim_oyla()` fonksiyonunda toplandı, `tepe_bul`/`grup_sec`/`adaylari_bul` açık ara değişkenlerle yazıldı, tüm fonksiyonlara Türkçe docstring eklendi ve `tam_kart_tahmin`'deki ikinci As araması kaldırıldı (VALID 136/260, TEST 123/260, `f_deg` 81/156 sonuçları birebir aynı doğrulandı).
+- `deneyler.py` içindeki `pickle` dosya okumaları `with open(...)` bağlam yöneticisine alındı.

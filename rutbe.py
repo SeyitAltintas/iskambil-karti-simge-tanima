@@ -1,7 +1,8 @@
 """
 İskambil Kartı Rütbe Tanıma (A, 2..10, RESIM) — Klasik Görüntü İşleme
 =====================================================================
-Takım modülünden (cekirdek.py) bağımsız karar verir; kendi dondurulmuş ESIKLER_RUTBE sözlüğü vardır.
+Kendi dondurulmuş ESIKLER_RUTBE sözlüğüyle rütbeyi tahmin eder ve
+`tam_kart_tahmin` üzerinden takım modülüyle (cekirdek.py) iş birliği yapar.
 """
 import numpy as np
 import cv2
@@ -15,9 +16,12 @@ RANK_ETIKET = {
 
 ESIKLER_RUTBE = dict(
     MORFOLOJI="a_kapamasiz_3x3_ac",
+    # Merkez Canny kenar yoğunluğu (RESIM / belirsiz / sayılı-As ayrımı)
     MERKEZ_PAY_PX=45, BILAT_D=5, BILAT_SIGMA=50, CANNY_ALT=60, CANNY_UST=150,
     RESIM_KENAR_ALT=0.04, RESIM_KENAR_UST=0.15,
+    # Köşe simgesi ayıklama
     KOSE_ALAN_ORAN=0.55, KOSE_KENAR_PX=18, KOSE_KENAR_ALAN_ORAN=0.85,
+    # As (merkez benzersiz tek pip) ve sayılı pip sayımı
     AS_ALAN_MIN=600, AS_MERKEZ_DIST=18, AS_ES_ORAN=0.55,
     SAYILI_PIP_ALAN_MIN=250, SAYILI_ALAN_CV_MAX=0.10,
 )
@@ -25,104 +29,129 @@ ESIKLER_RUTBE_DONDURULDU = dict(ESIKLER_RUTBE)
 
 
 def esik_rutbe_kontrol():
+    """Tüm donmuş eşik sözlüklerinin değişmediğini doğrular."""
     ck.esik_kontrol()
     ck.kart_bulma_kontrol()
     assert ESIKLER_RUTBE == ESIKLER_RUTBE_DONDURULDU, "ESIKLER_RUTBE değiştirilmiş!"
 
 
 def rutbe_adaylari_bul(img224):
-    maske, sonuc = ck.adaylari_bul(img224, kapama=False)
-    return maske, ck.aday_filtrele(sonuc)
+    """Kapamasız 3x3 açma ile rütbe sayımı için aday simge konturlarını çıkarır."""
+    maske, ham_konturlar = ck.adaylari_bul(img224, kapama=False)
+    return maske, ck.aday_filtrele(ham_konturlar)
 
 
 def merkez_kenar_yogunlugu(img224, pip_konturlari):
-    R = ESIKLER_RUTBE
-    p = R["MERKEZ_PAY_PX"]
-    pip_mask = np.zeros((224, 224), np.uint8)
+    """Pip'leri maskeledikten sonra kart merkezindeki Bilateral+Canny kenar yoğunluğunu ölçer."""
+    ayar = ESIKLER_RUTBE
+    pay = ayar["MERKEZ_PAY_PX"]
+
+    pip_maske = np.zeros((224, 224), np.uint8)
     if pip_konturlari:
-        pip_mask = cv2.dilate(cv2.drawContours(pip_mask, pip_konturlari, -1, 255, -1), np.ones((5, 5), np.uint8))
-    gri = cv2.bilateralFilter(cv2.cvtColor(img224, cv2.COLOR_BGR2GRAY), R["BILAT_D"], R["BILAT_SIGMA"], R["BILAT_SIGMA"])
-    kenar = cv2.Canny(gri, R["CANNY_ALT"], R["CANNY_UST"])
-    kenar[pip_mask > 0] = 0
-    return float(np.mean(kenar[p:224 - p, p:224 - p] > 0))
+        cv2.drawContours(pip_maske, pip_konturlari, -1, 255, -1)
+        pip_maske = cv2.dilate(pip_maske, np.ones((5, 5), np.uint8))
+
+    gri = cv2.cvtColor(img224, cv2.COLOR_BGR2GRAY)
+    yumusak = cv2.bilateralFilter(gri, ayar["BILAT_D"], ayar["BILAT_SIGMA"], ayar["BILAT_SIGMA"])
+    kenar = cv2.Canny(yumusak, ayar["CANNY_ALT"], ayar["CANNY_UST"])
+    kenar[pip_maske > 0] = 0
+    return float(np.mean(kenar[pay:224 - pay, pay:224 - pay] > 0))
 
 
 def kose_ayikla(secilen):
-    R = ESIKLER_RUTBE
+    """Seçilen gruptaki küçük ve kenara yapışık köşe simgelerini ayıklar."""
+    ayar = ESIKLER_RUTBE
     if len(secilen) <= 1:
         return secilen
+
     alanlar = np.array([cv2.contourArea(c) for c in secilen])
-    med, mx = float(np.median(alanlar)), float(alanlar.max())
+    medyan_alan = float(np.median(alanlar))
+    en_buyuk_alan = float(alanlar.max())
+
     temiz = []
-    for c, a in zip(secilen, alanlar):
-        if a < R["KOSE_ALAN_ORAN"] * med:
+    for kontur, alan in zip(secilen, alanlar):
+        if alan < ayar["KOSE_ALAN_ORAN"] * medyan_alan:
             continue
-        x, y, w, h = cv2.boundingRect(c)
-        if len(secilen) >= 3 and min(x, y, 224 - (x + w), 224 - (y + h)) < R["KOSE_KENAR_PX"] and a < R["KOSE_KENAR_ALAN_ORAN"] * mx:
+        x, y, w, h = cv2.boundingRect(kontur)
+        kenara_mesafe = min(x, y, 224 - (x + w), 224 - (y + h))
+        kose_simgesi_mi = (
+            len(secilen) >= 3
+            and kenara_mesafe < ayar["KOSE_KENAR_PX"]
+            and alan < ayar["KOSE_KENAR_ALAN_ORAN"] * en_buyuk_alan
+        )
+        if kose_simgesi_mi:
             continue
-        temiz.append(c)
+        temiz.append(kontur)
     return temiz
 
 
 def tek_merkez_as_bul(adaylar):
     """Kart merkezine yakın ve kendisiyle benzer boyutta başka pip olmayan tek büyük simgeyi (As) bulur."""
-    R = ESIKLER_RUTBE
+    ayar = ESIKLER_RUTBE
     if not adaylar:
         return None
+
     alanlar = [cv2.contourArea(c) for c in adaylar]
-    i_max = int(np.argmax(alanlar))
-    a_max = alanlar[i_max]
-    if a_max < R["AS_ALAN_MIN"]:
+    en_buyuk_idx = int(np.argmax(alanlar))
+    en_buyuk_alan = alanlar[en_buyuk_idx]
+    if en_buyuk_alan < ayar["AS_ALAN_MIN"]:
         return None
-    if sum(1 for a in alanlar if a >= R["AS_ES_ORAN"] * a_max) != 1:
+
+    # 3, 5, 7, 9 gibi ortada pip'i olan sayılı kartları elemek için benzersizlik kontrolü
+    benzer_buyuk_sayisi = sum(1 for a in alanlar if a >= ayar["AS_ES_ORAN"] * en_buyuk_alan)
+    if benzer_buyuk_sayisi != 1:
         return None
-    x, y, w, h = cv2.boundingRect(adaylar[i_max])
-    dist = float(np.hypot((x + w / 2.0) - 112.0, (y + h / 2.0) - 112.0))
-    return adaylar[i_max] if dist <= R["AS_MERKEZ_DIST"] else None
+
+    x, y, w, h = cv2.boundingRect(adaylar[en_buyuk_idx])
+    merkeze_mesafe = float(np.hypot((x + w / 2.0) - 112.0, (y + h / 2.0) - 112.0))
+    return adaylar[en_buyuk_idx] if merkeze_mesafe <= ayar["AS_MERKEZ_DIST"] else None
 
 
 def rutbe_tahmin(img224):
-    R = ESIKLER_RUTBE
+    """224x224 karttan rütbe tahmini ('A', '2'..'10', 'RESIM' veya 'rutbe emin degil') döndürür."""
+    ayar = ESIKLER_RUTBE
     adaylar = rutbe_adaylari_bul(img224)[1]
-    sec = ck.grup_sec(adaylar)
-    as_c = tek_merkez_as_bul(adaylar)
-    kenar_yog = merkez_kenar_yogunlugu(img224, [as_c] if as_c is not None else sec)
-    det = dict(n=len(sec), kenar_yog=kenar_yog)
+    secilen = ck.grup_sec(adaylar)
+    as_konturu = tek_merkez_as_bul(adaylar)
 
-    if kenar_yog >= R["RESIM_KENAR_UST"]:
-        return "RESIM", "merkez kenar yogunlugu", det
-    if kenar_yog >= R["RESIM_KENAR_ALT"]:
-        return "rutbe emin degil", "resim/sayili belirsiz bolge", det
-    if as_c is not None:
-        return "A", "merkez tek buyuk pip", dict(n=1, kenar_yog=kenar_yog)
-    if not sec:
-        return "rutbe emin degil", "aday yok", dict(n=0, kenar_yog=kenar_yog)
+    maske_konturlari = [as_konturu] if as_konturu is not None else secilen
+    kenar_yog = merkez_kenar_yogunlugu(img224, maske_konturlari)
+    detay = dict(n=len(secilen), kenar_yog=kenar_yog, as_konturu=as_konturu)
 
-    temiz = kose_ayikla(sec)
+    if kenar_yog >= ayar["RESIM_KENAR_UST"]:
+        return "RESIM", "merkez kenar yogunlugu", detay
+    if kenar_yog >= ayar["RESIM_KENAR_ALT"]:
+        return "rutbe emin degil", "resim/sayili belirsiz bolge", detay
+    if as_konturu is not None:
+        return "A", "merkez tek buyuk pip", dict(n=1, kenar_yog=kenar_yog, as_konturu=as_konturu)
+    if not secilen:
+        return "rutbe emin degil", "aday yok", dict(n=0, kenar_yog=kenar_yog, as_konturu=None)
+
+    temiz = kose_ayikla(secilen)
     if not temiz:
-        return "rutbe emin degil", "kose sonrasi bos", dict(n=0, kenar_yog=kenar_yog)
+        return "rutbe emin degil", "kose sonrasi bos", dict(n=0, kenar_yog=kenar_yog, as_konturu=None)
 
     alanlar = np.array([cv2.contourArea(c) for c in temiz])
-    n, med_alan = len(temiz), float(np.median(alanlar))
-    det = dict(n=n, kenar_yog=kenar_yog)
+    n_pip = len(temiz)
+    medyan_alan = float(np.median(alanlar))
+    detay = dict(n=n_pip, kenar_yog=kenar_yog, as_konturu=None)
 
-    if n == 1:
-        return "rutbe emin degil", "tek pip merkezde degil", det
-    if 2 <= n <= 10:
-        if med_alan < R["SAYILI_PIP_ALAN_MIN"]:
-            return "rutbe emin degil", "pip alani kucuk (kose grubu)", det
-        if float(alanlar.std() / alanlar.mean()) > R["SAYILI_ALAN_CV_MAX"]:
-            return "rutbe emin degil", "grup alan cv yuksek", det
-        return str(n), "pip sayimi", det
-    return "rutbe emin degil", "n>10", det
+    if n_pip == 1:
+        return "rutbe emin degil", "tek pip merkezde degil", detay
+    if 2 <= n_pip <= 10:
+        if medyan_alan < ayar["SAYILI_PIP_ALAN_MIN"]:
+            return "rutbe emin degil", "pip alani kucuk (kose grubu)", detay
+        if float(alanlar.std() / alanlar.mean()) > ayar["SAYILI_ALAN_CV_MAX"]:
+            return "rutbe emin degil", "grup alan cv yuksek", detay
+        return str(n_pip), "pip sayimi", detay
+    return "rutbe emin degil", "n>10", detay
 
 
 def tam_kart_tahmin(img224):
-    """Önce rütbeyi tahmin eder; RESIM ise köşe simgelerinden, As ise merkez tek simgeden takım okur."""
+    """Önce rütbeyi tahmin eder; RESIM ise köşe simgelerinden, As ise merkez simgeden takım okur."""
     r_tah, r_ned, r_det = rutbe_tahmin(img224)
     if r_tah == "A":
-        as_c = tek_merkez_as_bul(rutbe_adaylari_bul(img224)[1])
-        t_tah, t_ned = ck.kart_tahmin(img224, as_konturu=as_c)
+        t_tah, t_ned = ck.kart_tahmin(img224, as_konturu=r_det["as_konturu"])
     else:
         t_tah, t_ned = ck.kart_tahmin(img224, resim_karti=(r_tah == "RESIM"))
     return t_tah, t_ned, r_tah, r_ned, r_det

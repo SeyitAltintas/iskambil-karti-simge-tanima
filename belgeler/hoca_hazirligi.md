@@ -1,6 +1,6 @@
 # Hoca Sunumu ve Soru-Cevap Hazırlığı
 
-Bu belge `cekirdek.py` (~310 satır) ve `rutbe.py` (~95 satır) üzerinden hocaya yapılacak 3 dakikalık sunum ve olası sorulara sayılarla destekli kısa cevaplar için hazırlanmıştır. Tüm sayılar `rapor.md` ve `ciktilar/` altındaki JSON/CSV dosyalarından alınmıştır.
+Bu belge `cekirdek.py` (takım + kart kesme), `rutbe.py` (rütbe + `tam_kart_tahmin`) ve `demo.py` (tek kart CLI / `--debug`) üzerinden hocaya yapılacak 3 dakikalık sunum ve olası sorulara sayılarla destekli kısa cevaplar için hazırlanmıştır. Tüm sayılar `rapor.md` ve `ciktilar/` altındaki JSON/CSV dosyalarından alınmıştır.
 
 ---
 
@@ -73,7 +73,7 @@ Ders kısıtı gereği yalnızca klasik görüntü işleme yöntemleri kullandı
    - **Rütbe:** VALID **%88,0** (uçtan uca **%64,6**); TEST **%77,3** (uçtan uca **%58,8**; RESİM %98,2); bağımsız %76,4 (uçtan uca **%62,2**; RESİM %100,0).
    - **Tam kart:** VALID karar verilenlerde **%79,5** (uçtan uca **%52,3**), TEST karar verilenlerde **%71,1** (uçtan uca **%47,3**), bağımsız karar verilenlerde **%73,6** (uçtan uca **%51,9**).
 5. **Rastgele Demo, 6 Yanlış ve "Emin Değil" Örnekleri (2:15 – 2:45):** `g2_f2_demo_20kart.png` (20 rastgele kart, cherry-pick yok: doğru tam kartlar + `"emin değil"` + yanlışlar) ve `g2_f2_yanlis_6kart.png` (dokulu/süslü kartların RESİM kolunu tetiklemesi) üzerinden sistemin ne zaman bilip ne zaman çekildiğini göster.
-6. **Sınırlar ve Canlı Tek Kart Demo (2:45 – 3:00):** Standart dışı siyah/altın destelerdeki renk sınırını ve `J/Q/K` ayrımı yapılmadığını söyle; terminalden `python cekirdek.py "<resim>" --kes --debug` ile 4 panelli canlı tek kart çalıştırıp (HSV maskesi + Canny + özellik özeti) sunumu bitir.
+6. **Sınırlar ve Canlı Tek Kart Demo (2:45 – 3:00):** Standart dışı siyah/altın destelerdeki renk sınırını ve `J/Q/K` ayrımı yapılmadığını söyle; terminalden `python demo.py "<resim>" --kes --debug` ile 4 panelli canlı tek kart çalıştırıp (HSV maskesi + Canny + özellik özeti) sunumu bitir.
 
 ---
 

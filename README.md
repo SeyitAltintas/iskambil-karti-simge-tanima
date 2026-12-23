@@ -5,9 +5,10 @@
 **Kullanılan yöntemler:** HSV renk uzayı, uyarlamalı/Otsu eşikleme, morfolojik açma-kapama, kontur analizi (`RETR_CCOMP`), dışbükey zarf (`convexHull`), dışbükeylik kusurları (`convexityDefects`), `approxPolyDP`, `minAreaRect`, Hu momentleri, radyal mesafe profili ve yerel tepe sayısı, perspektif dönüşümü (`cv2.warpPerspective`).  
 **Kullanılmayanlar:** Derin öğrenme, `sklearn`, YOLO veya hazır sınıflandırıcı yoktur; tüm karar kuralları ve eşikler elle belirlenmiştir.
 
-Proje sade bir **üç modül** yapısındadır:
-- **[`cekirdek.py`](cekirdek.py)** (~310 satır): Donmuş takım tanıma algoritması (`ESIKLER`, `KART_BULMA`, aday bulma, özellikler, karar kuralları, kart kesme) ve tek kart CLI denemesi.
-- **[`rutbe.py`](rutbe.py)** (~95 satır): Donmuş rütbe tanıma algoritması (`ESIKLER_RUTBE`: `A`, `2..10`, `RESIM`).
+Proje sade bir **dört modül** yapısındadır:
+- **[`cekirdek.py`](cekirdek.py)** (~330 satır): Donmuş takım tanıma algoritması (`ESIKLER`, `KART_BULMA`, aday bulma, özellikler, `takim_oyla`, kart kesme).
+- **[`rutbe.py`](rutbe.py)** (~150 satır): Donmuş rütbe tanıma algoritması (`ESIKLER_RUTBE`: `A`, `2..10`, `RESIM`) ve `tam_kart_tahmin`.
+- **[`demo.py`](demo.py)** (~155 satır): Tek kart görsel deneme ve `--debug` 4 panelli sunum CLI'si.
 - **[`deneyler.ipynb`](deneyler.ipynb)** / **[`deneyler.py`](deneyler.py)** (~110 satır, 7 hücre): `cekirdek.py` ve `rutbe.py` modüllerini içe aktararak Kaggle VALID/TEST, bağımsız `playing-cards-master` ve `kendi_kartlarim` değerlendirmelerini çalıştırır.
 
 ---
@@ -73,13 +74,13 @@ pip install -r requirements.txt
 python deneyler.py
 
 # Tek bir kart fotoğrafını hemen denemek için:
-python cekirdek.py "C:\Users\seyit\Desktop\kendi_kartlarim\clubs\clubs_1.jpg"
+python demo.py "C:\Users\seyit\Desktop\kendi_kartlarim\clubs\clubs_1.jpg"
 
 # Masa üstü telefon fotoğrafı için (--kes önce kartı bulup 224x224'e keser):
-python cekirdek.py "playing-cards-master\img\cards-[H7]-002.jpg" --kes
+python demo.py "playing-cards-master\img\cards-[H7]-002.jpg" --kes
 
 # Sunum / hata ayıklama için 4 panelli görsel özet (--debug):
-python cekirdek.py "playing-cards-master\img\cards-[S7]-002.jpg" --kes --debug
+python demo.py "playing-cards-master\img\cards-[S7]-002.jpg" --kes --debug
 ```
 
 *(Önbelleksiz ilk çalıştırma için `TEST_CALISTIR=1` ve `F_DEG_CALISTIR=1` ortam değişkenleri gerekir.)*
@@ -113,8 +114,9 @@ Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı b
 
 ```
 .
-├── cekirdek.py                 # Donmuş takım tanıma + kart kesme + tek kart CLI
-├── rutbe.py                    # Donmuş rütbe tanıma (A, 2..10, RESIM)
+├── cekirdek.py                 # Donmuş takım tanıma + kart kesme (saf algoritma)
+├── rutbe.py                    # Donmuş rütbe tanıma (A, 2..10, RESIM) + tam_kart_tahmin
+├── demo.py                     # Tek kart CLI + --debug 4 panelli sunum görselleştirmesi
 ├── deneyler.py / .ipynb        # VALID, TEST, bağımsız f_deg ve kendi_kartlarim değerlendirmesi
 ├── README.md / requirements.txt
 ├── belgeler/
