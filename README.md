@@ -5,10 +5,11 @@
 **Kullanılan yöntemler:** HSV renk uzayı, uyarlamalı/Otsu eşikleme, morfolojik açma-kapama, kontur analizi (`RETR_CCOMP`), dışbükey zarf (`convexHull`), dışbükeylik kusurları (`convexityDefects`), `approxPolyDP`, `minAreaRect`, Hu momentleri, radyal mesafe profili ve yerel tepe sayısı, perspektif dönüşümü (`cv2.warpPerspective`).  
 **Kullanılmayanlar:** Derin öğrenme, `sklearn`, YOLO veya hazır sınıflandırıcı yoktur; tüm karar kuralları ve eşikler elle belirlenmiştir.
 
-Proje sade bir **dört modül** yapısındadır:
+Proje sade bir **beş modül** yapısındadır:
 - **[`cekirdek.py`](cekirdek.py)** (~330 satır): Donmuş takım tanıma algoritması (`ESIKLER`, `KART_BULMA`, aday bulma, özellikler, `takim_oyla`, kart kesme).
 - **[`rutbe.py`](rutbe.py)** (~150 satır): Donmuş rütbe tanıma algoritması (`ESIKLER_RUTBE`: `A`, `2..10`, `RESIM`) ve `tam_kart_tahmin`.
-- **[`demo.py`](demo.py)** (~155 satır): Tek kart görsel deneme ve `--debug` 4 panelli sunum CLI'si.
+- **[`arayuz.py`](arayuz.py)** (~115 satır): Dosya seçme butonlu sade masaüstü arayüzü (`tkinter`: tek tıkla kart yükleme, kesme aç/kapa ve 4 panelli Debug).
+- **[`demo.py`](demo.py)** (~155 satır): Komut satırından tek kart görsel deneme ve `--debug` 4 panelli sunum CLI'si.
 - **[`deneyler.ipynb`](deneyler.ipynb)** / **[`deneyler.py`](deneyler.py)** (~110 satır, 7 hücre): `cekirdek.py` ve `rutbe.py` modüllerini içe aktararak Kaggle VALID/TEST, bağımsız `playing-cards-master` ve `kendi_kartlarim` değerlendirmelerini çalıştırır.
 
 ---
@@ -70,6 +71,9 @@ Görsel: [`ciktilar/grafikler/takim/g_kendi_kartlarim_uc_onisleme.png`](ciktilar
 
 ```bash
 pip install -r requirements.txt
+# En pratik kullanım — dosya seçme butonlu masaüstü penceresi:
+python arayuz.py
+
 # Tüm değerlendirmeleri çalıştırmak için:
 python deneyler.py
 
@@ -116,6 +120,7 @@ Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı b
 .
 ├── cekirdek.py                 # Donmuş takım tanıma + kart kesme (saf algoritma)
 ├── rutbe.py                    # Donmuş rütbe tanıma (A, 2..10, RESIM) + tam_kart_tahmin
+├── arayuz.py                   # Dosya seçme butonlu sade masaüstü arayüzü (tkinter)
 ├── demo.py                     # Tek kart CLI + --debug 4 panelli sunum görselleştirmesi
 ├── deneyler.py / .ipynb        # VALID, TEST, bağımsız f_deg ve kendi_kartlarim değerlendirmesi
 ├── README.md / requirements.txt
