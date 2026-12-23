@@ -416,3 +416,7 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 | **Kaggle VALID** (`N=260`) | %85,3 / **%73,8** | **%88,0** / **%64,6** | **%79,5** / **%52,3** (136/260) |
 | **Kaggle TEST** (`N=260`) | %85,9 / **%68,1** | **%77,3** / **%58,8** *(say→RES: 22→18)* | **%71,1** / **%47,3** (123/260) |
 | **Bağımsız `f_deg`** (`N=156`) | **%97,7** / **%82,7** | %76,4 / **%62,2** *(say→RES: 0)* | **%73,6** / **%51,9** (81/156) |
+
+### 15.6 Sunum `--debug` Modu ve Kod Temizliği
+- `cekirdek.py` CLI'sine **`--debug`** bayrağı eklendi: tek kart için 4 panelli görsel özet (seçilen simgeler + resim maskesi, HSV aday maskesi, Bilateral+Canny haritası, medyan özellik ve karar tablosu) üretir.
+- `cekirdek.py` içinde `adaylari_bul` sabit `223` sınır kontrolü dinamik `img.shape` ile değiştirildi; `deneyler.py` içindeki `pickle` dosya okumaları `with open(...)` bağlam yöneticisine alındı.

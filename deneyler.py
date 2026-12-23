@@ -55,10 +55,12 @@ def kayit_hesapla(liste, kes=False):
 def onbellekli_hesapla(dosya, env_ad, liste, kes=False):
     yol = os.path.join(CIKTI, dosya)
     if os.path.exists(yol):
-        return pickle.load(open(yol, "rb"))
+        with open(yol, "rb") as f:
+            return pickle.load(f)
     if os.environ.get(env_ad) == "1":
         R = kayit_hesapla(liste, kes=kes)
-        pickle.dump(R, open(yol, "wb"))
+        with open(yol, "wb") as f:
+            pickle.dump(R, f)
         return R
     return None
 

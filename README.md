@@ -77,6 +77,9 @@ python cekirdek.py "C:\Users\seyit\Desktop\kendi_kartlarim\clubs\clubs_1.jpg"
 
 # Masa üstü telefon fotoğrafı için (--kes önce kartı bulup 224x224'e keser):
 python cekirdek.py "playing-cards-master\img\cards-[H7]-002.jpg" --kes
+
+# Sunum / hata ayıklama için 4 panelli görsel özet (--debug):
+python cekirdek.py "playing-cards-master\img\cards-[S7]-002.jpg" --kes --debug
 ```
 
 *(Önbelleksiz ilk çalıştırma için `TEST_CALISTIR=1` ve `F_DEG_CALISTIR=1` ortam değişkenleri gerekir.)*
@@ -101,7 +104,8 @@ Takım pipeline'ına (`cekirdek.py`, `ESIKLER`, `KART_BULMA`) dokunmadan ayrı b
 - **Final (Faz 1'de görülmemiş kartlar, `ciktilar/veriler/g2_f2_final_sonuc.json`):**
   - **Kaggle TEST (`N=245`):** Rütbe kapsama %74,29, karar verilenlerde **%79,12** (sayılı %71,19, RESİM %98,18), uçtan uca %58,78. Tam kart (takım+rütbe): ikisi kararlıda **%69,59** (103/148), kısmi %20,41, uçtan uca **%42,04**.
   - **Bağımsız `f_deg` (`N=133`):** Rütbe kapsama %79,70, karar verilenlerde **%73,58** (sayılı %66,67, RESİM %100,00), uçtan uca %58,65. Tam kart: ikisi kararlıda **%63,41** (52/82), kısmi %27,82, uçtan uca **%39,10**. Kart düzeyi (52 kart): rütbe %88,89 (32/36, uçtan uca %61,54), tam kart uçtan uca %38,46.
-- **Tek kart demo:** `python cekirdek.py "<resim>" [--kes]` artık `"Karo 7"`, `"Sinek As"`, `"Maça (resim kartı)"`, `"Karo emin değil"` şeklinde Türkçe tam kart çıktısı verir.
+- **Tek kart demo:** `python cekirdek.py "<resim>" [--kes] [--debug]` artık `"Karo 7"`, `"Sinek As"`, `"Maça (resim kartı)"`, `"Karo emin değil"` şeklinde Türkçe tam kart çıktısı verir (`--debug` ile maske, Canny ve özellik özeti 4 panelde gösterilir).
+- **v3 Geliştirmeleri (bkz. `belgeler/rapor.md` §15):** Resim kartı köşe iş birliği (`tam_kart_tahmin`), `grup tutarsiz` kapamasız yedeği, merkez-yakınlık As kuralı (`tek_merkez_as_bul`), açık zemin Canny kart bulma yedeği ve Canny öncesi `bilateralFilter` eklendi. Kümülatif tam kart uçtan uca doğruluğu: **Kaggle VALID %52,3** (kararlıda %79,5), **Kaggle TEST %47,3** (kararlıda %71,1), **bağımsız `f_deg` %51,9** (kararlıda %73,6; takım doğruluk **%97,7**, uçtan uca **%82,7**).
 
 ---
 

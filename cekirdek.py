@@ -86,13 +86,14 @@ def adaylari_bul(img, kapama=True):
     maske = cv2.morphologyEx(maske, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
     konturlar, hier = cv2.findContours(maske, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    h_img, w_img = img.shape[:2]
     sonuc = []
     if hier is not None:
         for i, c in enumerate(konturlar):
             if hier[0][i][3] == -1:
                 sonuc.append(c)
                 x, y, w, hh = cv2.boundingRect(c)
-                if (x <= 1 or y <= 1 or x + w >= 223 or y + hh >= 223) and cv2.contourArea(c) > E["ZEMIN_ALAN_ORAN"] * img.shape[0] * img.shape[1]:
+                if (x <= 1 or y <= 1 or x + w >= w_img - 1 or y + hh >= h_img - 1) and cv2.contourArea(c) > E["ZEMIN_ALAN_ORAN"] * h_img * w_img:
                     sonuc += [konturlar[j] for j in range(len(konturlar)) if hier[0][j][3] == i]
     return maske, sonuc
 
@@ -306,7 +307,7 @@ def karti_kes_224(img):
 # =====================================================================
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        sys.exit("Kullanım: python cekirdek.py <resim_yolu> [--kes]")
+        sys.exit("Kullanım: python cekirdek.py <resim_yolu> [--kes] [--debug]")
     import matplotlib.pyplot as plt
     import rutbe as rb
 
@@ -351,13 +352,53 @@ if __name__ == "__main__":
     }.get(r_ned, f"{r_tr} ({r_ned})")
 
     print(f"Tahmin: {tam_yazi}\n  {t_cumle}\n  {r_cumle}")
-    sec = rb.kose_ayikla(grup_sec(rb.rutbe_adaylari_bul(im224)[1]))
+    maske, ham_aday = adaylari_bul(im224, kapama=(r_tah != "RESIM" and "kapamasiz" not in t_ned))
+    filtreli = aday_filtrele(ham_aday)
+    if r_tah == "RESIM":
+        sec = grup_sec(merkez_disi_filtre(filtreli, ESIKLER["RESIM_MERKEZ_PAY"]))
+    elif r_tah == "A":
+        as_c = rb.tek_merkez_as_bul(rb.rutbe_adaylari_bul(im224)[1])
+        sec = [as_c] if as_c is not None else grup_sec(filtreli)
+    else:
+        sec = rb.kose_ayikla(grup_sec(rb.rutbe_adaylari_bul(im224)[1]))
     cz = cv2.drawContours(im224.copy(), sec, -1, (0, 255, 0), 2)
-    fig, ax = plt.subplots(figsize=(5.6, 6.0))
-    ax.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
-    ax.set_xticks([]); ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    ax.set_title(f"Tahmin: {tam_yazi}", fontsize=13, fontweight="bold", pad=10)
-    ax.set_xlabel(f"{t_cumle}\n{r_cumle}", fontsize=9.5, labelpad=10, color="#222222")
-    plt.tight_layout(); plt.show()
+
+    if "--debug" in sys.argv:
+        R = rb.ESIKLER_RUTBE
+        p = R["MERKEZ_PAY_PX"]
+        gri = cv2.bilateralFilter(cv2.cvtColor(im224, cv2.COLOR_BGR2GRAY), R["BILAT_D"], R["BILAT_SIGMA"], R["BILAT_SIGMA"])
+        kenar = cv2.Canny(gri, R["CANNY_ALT"], R["CANNY_UST"])
+        fig, ax = plt.subplots(2, 2, figsize=(9.5, 8.8))
+        ax[0, 0].imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
+        if r_tah == "RESIM":
+            mp = ESIKLER["RESIM_MERKEZ_PAY"]
+            ax[0, 0].add_patch(plt.Rectangle((mp, mp), 224 - 2 * mp, 224 - 2 * mp, fill=False, edgecolor="red", ls="--", lw=1.5))
+        ax[0, 0].set_title(f"1) Seçilen Simgeler (n={len(sec)})")
+        ax[0, 1].imshow(maske, cmap="gray")
+        ax[0, 1].set_title("2) HSV Aday Maskesi (Kırmızı ∪ Koyu)")
+        ax[1, 0].imshow(kenar, cmap="gray")
+        ax[1, 0].add_patch(plt.Rectangle((p, p), 224 - 2 * p, 224 - 2 * p, fill=False, edgecolor="cyan", ls="--", lw=1.2))
+        ax[1, 0].set_title(f"3) Bilateral + Canny (merkez={r_det['kenar_yog']:.3f})")
+        ax[1, 1].axis("off")
+        satirlar = [f"TAHMİN: {tam_yazi}", f"Takım: {t_tah} ({t_ned})", f"Rütbe: {r_tah} ({r_ned})", f"Merkez Canny: {r_det['kenar_yog']:.3f} (alt={R['RESIM_KENAR_ALT']}, üst={R['RESIM_KENAR_UST']})", ""]
+        if sec:
+            hsv = cv2.cvtColor(im224, cv2.COLOR_BGR2HSV)
+            med = dict(zip(OZ_ADLARI, np.median([blob_ozellik(c, im224, hsv) for c in sec], axis=0)))
+            satirlar.append("Medyan Blob Özellikleri:")
+            for k in ("alan", "solidity", "kirmizi_oran", "hu3", "tepe_say", "dikdortgen", "kusur_say", "cevre_oran", "kose"):
+                satirlar.append(f"  {k:13s}: {med[k]:.3f}")
+        ax[1, 1].text(0.03, 0.96, "\n".join(satirlar), va="top", family="monospace", fontsize=9.5)
+        ax[1, 1].set_title("4) Karar ve Özellik Özeti")
+        for a in (ax[0, 0], ax[0, 1], ax[1, 0]):
+            a.set_xticks([]); a.set_yticks([])
+        fig.suptitle(f"Debug Görünümü — {tam_yazi}", fontsize=13, fontweight="bold")
+        plt.tight_layout(); plt.show()
+    else:
+        fig, ax = plt.subplots(figsize=(5.6, 6.0))
+        ax.imshow(cv2.cvtColor(cz, cv2.COLOR_BGR2RGB))
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_title(f"Tahmin: {tam_yazi}", fontsize=13, fontweight="bold", pad=10)
+        ax.set_xlabel(f"{t_cumle}\n{r_cumle}", fontsize=9.5, labelpad=10, color="#222222")
+        plt.tight_layout(); plt.show()
