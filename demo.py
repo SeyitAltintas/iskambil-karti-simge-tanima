@@ -137,10 +137,10 @@ def main():
     if img is None:
         sys.exit("Görsel okunamadı.")
 
-    im224 = ck.karti_kes_224(img) if "--kes" in sys.argv else ck.kucult_dolgulu_224(img)
+    im224, onisleme_modu = ck.hazirla_224(img, zorla_kes=("--kes" in sys.argv))
     t_tah, t_ned, r_tah, r_ned, r_det = rb.tam_kart_tahmin(im224)
     tam_yazi, t_cumle, r_cumle = aciklama_olustur(t_tah, t_ned, r_tah, r_ned, r_det)
-    print(f"Tahmin: {tam_yazi}\n  {t_cumle}\n  {r_cumle}")
+    print(f"Tahmin: {tam_yazi}  [{onisleme_modu}]\n  {t_cumle}\n  {r_cumle}")
 
     maske, secilen = gorsel_konturlari_sec(im224, t_ned, r_tah, r_det)
     cizim = cv2.drawContours(im224.copy(), secilen, -1, (0, 255, 0), 2)

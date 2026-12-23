@@ -410,6 +410,14 @@ def kart_kontur_bul_kenar(kucuk, min_alan_oran, max_alan_oran):
 
 def karti_kes_224(img):
     """Telefon fotoğrafından kartı bulur ve perspektif dönüşümüyle 224x224'e düzleştirir."""
+    return hazirla_224(img, zorla_kes=True)[0]
+
+
+def hazirla_224(img, zorla_kes=False):
+    """Kartın kesilmeye ihtiyacı olup olmadığını otomatik anlar; (img224, mod_etiketi) döndürür."""
+    if not zorla_kes and img.shape[0] == 224 and img.shape[1] == 224:
+        return img.copy(), "Hazır 224×224 (kesilmedi)"
+
     ayar = KART_BULMA
     yukseklik, genislik = img.shape[:2]
     uzun_kenar = max(yukseklik, genislik)
@@ -420,10 +428,12 @@ def karti_kes_224(img):
         kucuk = img.copy()
 
     kontur = kart_kontur_bul(kucuk, ayar["ALAN_MIN_ORAN"], ayar["ALAN_MAX_ORAN"], ayar["MORF_KAPAMA_1"], ayar["MORF_ACMA_1"])
+    mod = "Otomatik kesildi (Otsu)"
     if kontur is None:
         kontur = kart_kontur_bul_kenar(kucuk, ayar["ALAN_MIN_ORAN"], ayar["KENAR_ALAN_MAX"])
+        mod = "Otomatik kesildi (Canny kenar)"
     if kontur is None:
-        return kucult_dolgulu_224(img)
+        return kucult_dolgulu_224(img), "Doğrudan küçültüldü (arka plan yok)"
 
     hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
     kesilmis = cv2.warpPerspective(kucuk, cv2.getPerspectiveTransform(dort_kose_bul(kontur), hedef), (224, 224))
@@ -432,7 +442,8 @@ def karti_kes_224(img):
         kontur_2 = kart_kontur_bul(kesilmis, ayar["ALAN_MIN_ORAN_2"], ayar["ALAN_MAX_ORAN_2"], ayar["MORF_KAPAMA_2"], ayar["MORF_ACMA_2"])
         if kontur_2 is not None:
             kesilmis = cv2.warpPerspective(kesilmis, cv2.getPerspectiveTransform(dort_kose_bul(kontur_2), hedef), (224, 224))
-    return kesilmis
+            mod = "Otomatik kesildi (Otsu, 2. geçiş)"
+    return kesilmis, mod
 
 
 if __name__ == "__main__":
