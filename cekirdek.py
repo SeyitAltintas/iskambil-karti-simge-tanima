@@ -37,6 +37,7 @@ KART_BULMA = dict(
     EPS_LIST=(0.02, 0.03, 0.04, 0.05, 0.06),
     IKI_GECIS=True, IKI_GECIS_AHSAP_ESIK=0.05,
     ALAN_MIN_ORAN_2=0.40, ALAN_MAX_ORAN_2=0.98, MORF_KAPAMA_2=7, MORF_ACMA_2=3,
+    KENAR_CANNY_ALT=30, KENAR_CANNY_UST=100, KENAR_KAPAMA=9, KENAR_ALAN_MAX=0.96,
     KENAR_SERIT_PX=6, WARP_MOD="kare",
 )
 KART_BULMA_DONDURULDU = dict(KART_BULMA)
@@ -268,6 +269,19 @@ def kenar_ahsap_orani(img224):
     return float(np.mean(ahsap[mask]))
 
 
+def kart_kontur_bul_kenar(kucuk, amin, amax):
+    """Açık renkli zeminde Otsu başarısız olduğunda Canny kenar + kapama ile kart sınırını bulur."""
+    K = KART_BULMA
+    kh, kw = kucuk.shape[:2]
+    gri = cv2.GaussianBlur(cv2.cvtColor(kucuk, cv2.COLOR_BGR2GRAY), (5, 5), 0)
+    kenar = cv2.Canny(gri, K["KENAR_CANNY_ALT"], K["KENAR_CANNY_UST"])
+    kenar = cv2.morphologyEx(kenar, cv2.MORPH_CLOSE, np.ones((K["KENAR_KAPAMA"], K["KENAR_KAPAMA"]), np.uint8))
+    kenar = cv2.dilate(kenar, np.ones((3, 3), np.uint8))
+    kt, _ = cv2.findContours(kenar, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    aday = [c for c in kt if amin * kh * kw <= cv2.contourArea(c) <= amax * kh * kw]
+    return max(aday, key=cv2.contourArea) if aday else None
+
+
 def karti_kes_224(img):
     K = KART_BULMA
     h, w = img.shape[:2]
@@ -275,7 +289,9 @@ def karti_kes_224(img):
     kucuk = cv2.resize(img, (int(w * olcek), int(h * olcek)), interpolation=cv2.INTER_AREA) if olcek < 1 else img.copy()
     c = kart_kontur_bul(kucuk, K["ALAN_MIN_ORAN"], K["ALAN_MAX_ORAN"], K["MORF_KAPAMA_1"], K["MORF_ACMA_1"])
     if c is None:
-        return None
+        c = kart_kontur_bul_kenar(kucuk, K["ALAN_MIN_ORAN"], K["KENAR_ALAN_MAX"])
+    if c is None:
+        return kucult_dolgulu_224(img)
     hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
     kes = cv2.warpPerspective(kucuk, cv2.getPerspectiveTransform(dort_kose_bul(c), hedef), (224, 224))
     if K["IKI_GECIS"] and kenar_ahsap_orani(kes) > K["IKI_GECIS_AHSAP_ESIK"]:
@@ -296,6 +312,8 @@ if __name__ == "__main__":
 
     TAKIM_TR = {"hearts": "Kupa", "diamonds": "Karo", "spades": "Maça", "clubs": "Sinek"}
     img = oku(sys.argv[1])
+    if img is None:
+        sys.exit("Görsel okunamadı.")
     im224 = karti_kes_224(img) if "--kes" in sys.argv else kucult_dolgulu_224(img)
     if im224 is None:
         sys.exit("Kart bulunamadı.")

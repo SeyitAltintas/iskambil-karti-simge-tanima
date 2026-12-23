@@ -396,3 +396,12 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 | **Kaggle TEST** | AS (N=20) ⚠ | %84,2 / **%80,0** | %84,6 / **%55,0** | %84,6 / **%55,0** (11/20) |
 | **Bağımsız `f_deg`** | GENEL (N=156) | **%98,5** / **%83,3** (130/156) | %76,6 / **%62,8** | %73,0 / **%51,9** (81/156) |
 | **Bağımsız `f_deg`** | AS (N=12) ⚠ | **%100,0** / **%75,0** | %80,0 / **%66,7** | **%100,0** / **%66,7** (8/12) |
+
+### 15.4 Açık Zeminli Fotoğraflarda Kart Bulma Yedeği (`kart_kontur_bul_kenar`)
+- **Sorun:** §9'da `kendi_kartlarim` (n=5, gözlem amaçlı) setindeki 5 fotoğrafın 3'ünde açık renkli arka plan nedeniyle beyazlık skoru (`V - 2*S`) + Otsu tüm görüntüyü tek kontur yapmış (`%99,4–99,8`) ve `karti_kes_224` kart bulamamıştı (`2/5`).
+- **Yöntem (`KART_BULMA`):** `kart_kontur_bul` (Otsu) başarısız olduğunda (`c is None`) iki kademeli yedek eklendi:
+  1. `kart_kontur_bul_kenar`: `GaussianBlur(5×5)` → `Canny(30, 100)` → `MORPH_CLOSE(9×9)` → `dilate(3×3)` ile açık zeminde bile kartın dış kenar konturunu bulur (`ALAN_MIN_ORAN=0.05`, `KENAR_ALAN_MAX=0.96`).
+  2. Kenar konturu da bulunamazsa (fotoğraf zaten sıfırdan kırpılmış kartsa) `kucult_dolgulu_224(img)` döndürülür.
+- **Sonuçlar:**
+  - **`kendi_kartlarim` (`karti_kes_224`, n=5 ⚠ gözlem):** Önceki `2/5` bulma (`2/5` doğru) → **`5/5` bulma ve `5/5` doğru** (`hearts/RESIM`, `diamonds/7`, `spades/RESIM`, `clubs/3`, `clubs/5`).
+  - **Bağımsız `f_deg` (156 fotoğraf):** Otsu 156/156 başarılı olduğu için yedek tetiklenmedi; sonuçlar birebir korundu (`Takım %98,5 [uc %83,3]`, `Tam Kart uc %51,9`).
