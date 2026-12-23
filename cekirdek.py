@@ -208,7 +208,16 @@ def _adaydan_tahmin(img224, adaylar, ek=""):
     return ("clubs" if oy >= E["SC_MIN_OY"] else "spades"), kaynak
 
 
-def kart_tahmin(img224, resim_karti=False):
+def kart_tahmin(img224, resim_karti=False, as_konturu=None):
+    if as_konturu is not None:
+        E = ESIKLER
+        hsv = cv2.cvtColor(img224, cv2.COLOR_BGR2HSV)
+        o = dict(zip(OZ_ADLARI, blob_ozellik(as_konturu, img224, hsv)))
+        if o["kirmizi_oran"] >= E["RENK_KIRMIZI_ORAN"]:
+            oy = int(o["hu3"] > E["DM_HU3"]) + int(o["tepe_say"] > E["DM_TEPE"]) + int(o["dikdortgen"] > E["DM_DIKDORTGEN"])
+            return ("diamonds" if oy >= E["DM_MIN_OY"] else "hearts"), "merkez as"
+        oy = int(o["kusur_say"] > E["SC_KUSUR_SAY"]) + int(o["cevre_oran"] > E["SC_CEVRE_ORAN"]) + int(o["kose"] > E["SC_KOSE"])
+        return ("clubs" if oy >= E["SC_MIN_OY"] else "spades"), "merkez as"
     if resim_karti:
         adaylar = merkez_disi_filtre(aday_filtrele(adaylari_bul(img224, kapama=False)[1]), ESIKLER["RESIM_MERKEZ_PAY"])
         return _adaydan_tahmin(img224, adaylar, ek=" (resim kose)")
@@ -301,6 +310,7 @@ if __name__ == "__main__":
         ">=2 blob (kapamasiz)": f"Kapamasız geçişte birden fazla simge incelendi → {t_tr}",
         ">=2 blob (resim kose)": f"Resim kartı: merkez figür maskelendi, köşe simgeleri incelendi → {t_tr}",
         "tek blob": f"Tek büyük simgenin rengi ve şekli incelendi → {t_tr}",
+        "merkez as": f"Kart merkezindeki tek büyük As simgesi incelendi → {t_tr}",
         "tek blob (kapamasiz)": f"Kapamasız geçişte tek büyük simge incelendi → {t_tr}",
         "tek blob (resim kose)": f"Resim kartı: merkez maskelendi, tek simge incelendi → {t_tr}",
         "aday yok": "Takım için yeterli simge bulunamadı → Takım emin değil",
@@ -309,7 +319,9 @@ if __name__ == "__main__":
     }.get(t_ned, f"{t_tr} ({t_ned})")
     r_cumle = {
         "pip sayimi": f"Ortada {r_det['n']} adet simge sayıldı → {r_tr}",
+        "merkez tek buyuk pip": "Kart merkezinde benzersiz tek büyük simge bulundu → As",
         "tek buyuk pip": "Ortada 1 büyük simge bulundu → As",
+        "tek pip merkezde degil": "Tek simge kart merkezinde değil → Rütbe emin değil",
         "merkez kenar yogunlugu": "Ortada figür çizimi tespit edildi → Resim kartı (J / Q / K)",
         "resim/sayili belirsiz bolge": "Resim kartı mı sayılı mı ayırt edilemedi → Rütbe emin değil",
         "aday yok": "Ortada sayılacak simge bulunamadı → Rütbe emin değil",

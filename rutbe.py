@@ -18,7 +18,8 @@ ESIKLER_RUTBE = dict(
     MERKEZ_PAY_PX=45, CANNY_ALT=60, CANNY_UST=150,
     RESIM_KENAR_ALT=0.06, RESIM_KENAR_UST=0.21,
     KOSE_ALAN_ORAN=0.55, KOSE_KENAR_PX=18, KOSE_KENAR_ALAN_ORAN=0.85,
-    AS_ALAN_MIN=2000, SAYILI_PIP_ALAN_MIN=250, SAYILI_ALAN_CV_MAX=0.10,
+    AS_ALAN_MIN=600, AS_MERKEZ_DIST=18, AS_ES_ORAN=0.55,
+    SAYILI_PIP_ALAN_MIN=250, SAYILI_ALAN_CV_MAX=0.10,
 )
 ESIKLER_RUTBE_DONDURULDU = dict(ESIKLER_RUTBE)
 
@@ -62,16 +63,37 @@ def kose_ayikla(secilen):
     return temiz
 
 
+def tek_merkez_as_bul(adaylar):
+    """Kart merkezine yakın ve kendisiyle benzer boyutta başka pip olmayan tek büyük simgeyi (As) bulur."""
+    R = ESIKLER_RUTBE
+    if not adaylar:
+        return None
+    alanlar = [cv2.contourArea(c) for c in adaylar]
+    i_max = int(np.argmax(alanlar))
+    a_max = alanlar[i_max]
+    if a_max < R["AS_ALAN_MIN"]:
+        return None
+    if sum(1 for a in alanlar if a >= R["AS_ES_ORAN"] * a_max) != 1:
+        return None
+    x, y, w, h = cv2.boundingRect(adaylar[i_max])
+    dist = float(np.hypot((x + w / 2.0) - 112.0, (y + h / 2.0) - 112.0))
+    return adaylar[i_max] if dist <= R["AS_MERKEZ_DIST"] else None
+
+
 def rutbe_tahmin(img224):
     R = ESIKLER_RUTBE
-    sec = ck.grup_sec(rutbe_adaylari_bul(img224)[1])
-    kenar_yog = merkez_kenar_yogunlugu(img224, sec)
+    adaylar = rutbe_adaylari_bul(img224)[1]
+    sec = ck.grup_sec(adaylar)
+    as_c = tek_merkez_as_bul(adaylar)
+    kenar_yog = merkez_kenar_yogunlugu(img224, [as_c] if as_c is not None else sec)
     det = dict(n=len(sec), kenar_yog=kenar_yog)
 
     if kenar_yog >= R["RESIM_KENAR_UST"]:
         return "RESIM", "merkez kenar yogunlugu", det
     if kenar_yog >= R["RESIM_KENAR_ALT"]:
         return "rutbe emin degil", "resim/sayili belirsiz bolge", det
+    if as_c is not None:
+        return "A", "merkez tek buyuk pip", dict(n=1, kenar_yog=kenar_yog)
     if not sec:
         return "rutbe emin degil", "aday yok", dict(n=0, kenar_yog=kenar_yog)
 
@@ -84,7 +106,7 @@ def rutbe_tahmin(img224):
     det = dict(n=n, kenar_yog=kenar_yog)
 
     if n == 1:
-        return ("A", "tek buyuk pip", det) if med_alan >= R["AS_ALAN_MIN"] else ("rutbe emin degil", "tek pip cok kucuk", det)
+        return "rutbe emin degil", "tek pip merkezde degil", det
     if 2 <= n <= 10:
         if med_alan < R["SAYILI_PIP_ALAN_MIN"]:
             return "rutbe emin degil", "pip alani kucuk (kose grubu)", det
@@ -95,7 +117,11 @@ def rutbe_tahmin(img224):
 
 
 def tam_kart_tahmin(img224):
-    """Önce rütbeyi tahmin eder; resim kartı (RESIM) ise takımı merkez dışı köşe simgelerinden okur."""
+    """Önce rütbeyi tahmin eder; RESIM ise köşe simgelerinden, As ise merkez tek simgeden takım okur."""
     r_tah, r_ned, r_det = rutbe_tahmin(img224)
-    t_tah, t_ned = ck.kart_tahmin(img224, resim_karti=(r_tah == "RESIM"))
+    if r_tah == "A":
+        as_c = tek_merkez_as_bul(rutbe_adaylari_bul(img224)[1])
+        t_tah, t_ned = ck.kart_tahmin(img224, as_konturu=as_c)
+    else:
+        t_tah, t_ned = ck.kart_tahmin(img224, resim_karti=(r_tah == "RESIM"))
     return t_tah, t_ned, r_tah, r_ned, r_det

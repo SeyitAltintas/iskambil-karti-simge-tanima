@@ -378,3 +378,21 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 | **Bağımsız `f_deg`** | GENEL (N=156) | **%82,1** | **%98,4** (126/128) | **%80,8** (126/156) | %69,5 | **%46,8** (73/156) |
 | **Bağımsız `f_deg`** | Sayılı (N=108) | **%96,3** | **%100,0** (104/104) | **%96,3** (104/108) | %67,1 | **%52,8** (57/108) |
 | **Bağımsız `f_deg`** | `spades` (N=41) | **%80,5** *(önceki: %39,0)* | **%100,0** (33/33) | **%80,5** (33/41) | %80,8 | **%51,2** (21/41) |
+
+### 15.3 As (`A`) Kartları İçin Merkez-Yakınlık ve Benzersizlik Kuralı (`tek_merkez_as_bul`)
+- **Sorun:** Önceki sürümde As tespiti mutlak alan eşiğine (`AS_ALAN_MIN=2000`, `TEK_ALAN_MIN=2500`) bağlıydı ve `n² × alan` grup seçimi standart destelerde (`playing-cards-master`) 3–4 köşe simgesini merkezdeki tek As pip'ine (916–1264 px²) tercih ediyordu; bu nedenle `f_deg` As tam kart başarısı `0/12 (%0,0)` çıkmıştı.
+- **Yöntem (yalnızca `train` ve `f_gel` üzerinde seçildi):** `train` analizinde gerçek As merkez pip'lerinin kart ortasına (`(112, 112)`) medyan **5,4 px** mesafede, kırık 2/3 kartlarındaki tek kalan pip'lerin ise medyan **48–50 px** mesafede olduğu görüldü. `rutbe.tek_merkez_as_bul(adaylar)` üç sade koşulu kontrol eder (`ESIKLER_RUTBE`: `AS_ALAN_MIN=600`, `AS_MERKEZ_DIST=18`, `AS_ES_ORAN=0.55`):
+  1. En büyük adayın alanı `≥ 600 px²`,
+  2. Kartta bu alanın `%55`'i veya üzerinde başka bir aday yok (3, 5, 7, 9 gibi ortada pip'i olan sayılı kartları eler),
+  3. Konturun merkezi `(112, 112)` kart merkezine `≤ 18 px` mesafede.
+  - `tam_kart_tahmin` içinde `A` tespit edildiğinde, takım tahmini de doğrudan bu merkez As konturu (`cekirdek.kart_tahmin(img224, as_konturu=as_c)`) üzerinden yapılır.
+- **Sonuçlar (§15.1–15.2 üzerine eklenen kümülatif sonuçlar):**
+
+| Küme | Grup | Takım Doğruluk / Uçtan Uca | Rütbe Doğruluk / Uçtan Uca | Tam Kart Doğruluk / Uçtan Uca |
+|---|---|---:|---:|---:|
+| **Kaggle VALID** | GENEL (N=260) | %85,6 / **%73,1** | %84,1 / **%58,8** | %75,6 / **%46,5** (121/260) |
+| **Kaggle VALID** | AS (N=20) ⚠ | %84,6 / **%55,0** | %61,5 / **%40,0** | %88,9 / **%40,0** (8/20) |
+| **Kaggle TEST** | GENEL (N=260) | %86,4 / **%68,5** | %77,0 / **%58,1** | %70,9 / **%46,9** (122/260) |
+| **Kaggle TEST** | AS (N=20) ⚠ | %84,2 / **%80,0** | %84,6 / **%55,0** | %84,6 / **%55,0** (11/20) |
+| **Bağımsız `f_deg`** | GENEL (N=156) | **%98,5** / **%83,3** (130/156) | %76,6 / **%62,8** | %73,0 / **%51,9** (81/156) |
+| **Bağımsız `f_deg`** | AS (N=12) ⚠ | **%100,0** / **%75,0** | %80,0 / **%66,7** | **%100,0** / **%66,7** (8/12) |
