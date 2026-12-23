@@ -1,6 +1,7 @@
 # Büyük veri setleri (GitHub'a yüklenmez, README'deki bağlantılardan indirilir)
 archive/
 playing-cards-master/
+belgeler/
 
 # Önbellek ve geçici dosyalar
 *.pkl
