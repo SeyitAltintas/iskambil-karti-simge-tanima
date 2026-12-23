@@ -15,8 +15,8 @@ RANK_ETIKET = {
 
 ESIKLER_RUTBE = dict(
     MORFOLOJI="a_kapamasiz_3x3_ac",
-    MERKEZ_PAY_PX=45, CANNY_ALT=60, CANNY_UST=150,
-    RESIM_KENAR_ALT=0.06, RESIM_KENAR_UST=0.21,
+    MERKEZ_PAY_PX=45, BILAT_D=5, BILAT_SIGMA=50, CANNY_ALT=60, CANNY_UST=150,
+    RESIM_KENAR_ALT=0.04, RESIM_KENAR_UST=0.15,
     KOSE_ALAN_ORAN=0.55, KOSE_KENAR_PX=18, KOSE_KENAR_ALAN_ORAN=0.85,
     AS_ALAN_MIN=600, AS_MERKEZ_DIST=18, AS_ES_ORAN=0.55,
     SAYILI_PIP_ALAN_MIN=250, SAYILI_ALAN_CV_MAX=0.10,
@@ -41,7 +41,8 @@ def merkez_kenar_yogunlugu(img224, pip_konturlari):
     pip_mask = np.zeros((224, 224), np.uint8)
     if pip_konturlari:
         pip_mask = cv2.dilate(cv2.drawContours(pip_mask, pip_konturlari, -1, 255, -1), np.ones((5, 5), np.uint8))
-    kenar = cv2.Canny(cv2.cvtColor(img224, cv2.COLOR_BGR2GRAY), R["CANNY_ALT"], R["CANNY_UST"])
+    gri = cv2.bilateralFilter(cv2.cvtColor(img224, cv2.COLOR_BGR2GRAY), R["BILAT_D"], R["BILAT_SIGMA"], R["BILAT_SIGMA"])
+    kenar = cv2.Canny(gri, R["CANNY_ALT"], R["CANNY_UST"])
     kenar[pip_mask > 0] = 0
     return float(np.mean(kenar[p:224 - p, p:224 - p] > 0))
 

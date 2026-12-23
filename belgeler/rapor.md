@@ -405,3 +405,14 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 - **Sonuçlar:**
   - **`kendi_kartlarim` (`karti_kes_224`, n=5 ⚠ gözlem):** Önceki `2/5` bulma (`2/5` doğru) → **`5/5` bulma ve `5/5` doğru** (`hearts/RESIM`, `diamonds/7`, `spades/RESIM`, `clubs/3`, `clubs/5`).
   - **Bağımsız `f_deg` (156 fotoğraf):** Otsu 156/156 başarılı olduğu için yedek tetiklenmedi; sonuçlar birebir korundu (`Takım %98,5 [uc %83,3]`, `Tam Kart uc %51,9`).
+
+### 15.5 Canny Öncesi Kenar Koruyan Yumuşatma (`cv2.bilateralFilter`)
+- **Sorun:** §14.4'te Kaggle TEST'te 22 sayılı kartın parşömen/kağıt dokusu yüzünden yüksek Canny kenar yoğunluğu üretip yanlışlıkla `RESIM` tahmin edildiği görülmüştü.
+- **Yöntem (yalnızca `train` üzerinde seçildi):** `rutbe.merkez_kenar_yogunlugu` içinde `cv2.Canny` öncesinde `cv2.bilateralFilter(gri, d=5, sigmaColor=50, sigmaSpace=50)` uygulanarak kağıt dokusu gürültüsü yumuşatılırken resim kartı çizgileri korundu; `ESIKLER_RUTBE` eşikleri bu filtreye göre `RESIM_KENAR_ALT=0.04`, `RESIM_KENAR_UST=0.15` olarak yeniden kalibre edildi.
+- **Kümülatif Final Sonuçlar (v3 — tüm 5 geliştirme birlikte):**
+
+| Küme | Takım Doğruluk / Uçtan Uca | Rütbe Doğruluk / Uçtan Uca | Tam Kart Doğruluk / Uçtan Uca |
+|---|---:|---:|---:|
+| **Kaggle VALID** (`N=260`) | %85,3 / **%73,8** | **%88,0** / **%64,6** | **%79,5** / **%52,3** (136/260) |
+| **Kaggle TEST** (`N=260`) | %85,9 / **%68,1** | **%77,3** / **%58,8** *(say→RES: 22→18)* | **%71,1** / **%47,3** (123/260) |
+| **Bağımsız `f_deg`** (`N=156`) | **%97,7** / **%82,7** | %76,4 / **%62,2** *(say→RES: 0)* | **%73,6** / **%51,9** (81/156) |
