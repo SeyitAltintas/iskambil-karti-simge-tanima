@@ -180,12 +180,8 @@ def merkez_disi_filtre(adaylar, pay, boyut=224):
     return temiz
 
 
-def kart_tahmin(img224, resim_karti=False):
+def _adaydan_tahmin(img224, adaylar, ek=""):
     E = ESIKLER
-    if resim_karti:
-        adaylar = merkez_disi_filtre(aday_filtrele(adaylari_bul(img224, kapama=False)[1]), E["RESIM_MERKEZ_PAY"])
-    else:
-        adaylar = aday_filtrele(adaylari_bul(img224)[1])
     secilen = grup_sec(adaylar)
     if not secilen:
         return "emin degil", "aday yok"
@@ -198,18 +194,28 @@ def kart_tahmin(img224, resim_karti=False):
     if n >= E["GRUP_MIN_BLOB"]:
         if alan_cv > E["GRUP_ALAN_CV"] or sol_std > E["GRUP_SOL_STD"]:
             return "emin degil", "grup tutarsiz"
-        kaynak = ">=2 blob (resim kose)" if resim_karti else ">=2 blob"
+        kaynak = f">=2 blob{ek}"
     else:
         if not (E["TEK_BLOB_KABUL"] and E["TEK_ALAN_MIN"] <= o["alan"] <= E["ALAN_MAX"]
                 and o["solidity"] >= E["TEK_SOL_MIN"] and en_buyuk):
             return "emin degil", "tek blob (sart saglanmadi)"
-        kaynak = "tek blob (resim kose)" if resim_karti else "tek blob"
+        kaynak = f"tek blob{ek}"
 
     if o["kirmizi_oran"] >= E["RENK_KIRMIZI_ORAN"]:
         oy = int(o["hu3"] > E["DM_HU3"]) + int(o["tepe_say"] > E["DM_TEPE"]) + int(o["dikdortgen"] > E["DM_DIKDORTGEN"])
         return ("diamonds" if oy >= E["DM_MIN_OY"] else "hearts"), kaynak
     oy = int(o["kusur_say"] > E["SC_KUSUR_SAY"]) + int(o["cevre_oran"] > E["SC_CEVRE_ORAN"]) + int(o["kose"] > E["SC_KOSE"])
     return ("clubs" if oy >= E["SC_MIN_OY"] else "spades"), kaynak
+
+
+def kart_tahmin(img224, resim_karti=False):
+    if resim_karti:
+        adaylar = merkez_disi_filtre(aday_filtrele(adaylari_bul(img224, kapama=False)[1]), ESIKLER["RESIM_MERKEZ_PAY"])
+        return _adaydan_tahmin(img224, adaylar, ek=" (resim kose)")
+    t_tah, t_ned = _adaydan_tahmin(img224, aday_filtrele(adaylari_bul(img224, kapama=True)[1]))
+    if t_ned == "grup tutarsiz":
+        return _adaydan_tahmin(img224, aday_filtrele(adaylari_bul(img224, kapama=False)[1]), ek=" (kapamasiz)")
+    return t_tah, t_ned
 
 
 # =====================================================================
@@ -292,8 +298,10 @@ if __name__ == "__main__":
 
     t_cumle = {
         ">=2 blob": f"Birden fazla simgenin rengi ve şekli incelendi → {t_tr}",
+        ">=2 blob (kapamasiz)": f"Kapamasız geçişte birden fazla simge incelendi → {t_tr}",
         ">=2 blob (resim kose)": f"Resim kartı: merkez figür maskelendi, köşe simgeleri incelendi → {t_tr}",
         "tek blob": f"Tek büyük simgenin rengi ve şekli incelendi → {t_tr}",
+        "tek blob (kapamasiz)": f"Kapamasız geçişte tek büyük simge incelendi → {t_tr}",
         "tek blob (resim kose)": f"Resim kartı: merkez maskelendi, tek simge incelendi → {t_tr}",
         "aday yok": "Takım için yeterli simge bulunamadı → Takım emin değil",
         "grup tutarsiz": "Bulunan simgeler birbirinden çok farklı → Takım emin değil",

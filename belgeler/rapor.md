@@ -365,3 +365,16 @@ Sayılı kartlarda, karar verilen kartlarda seçilen grubun blob sayısı `n` il
 | **Bağımsız `f_deg`** | RESİM (N=36) | %68,8 → **%89,5** | %30,6 → **%47,2** | %66,7 → **%88,9** | %27,8 → **%44,4** |
 
 - **Yan etki kontrolü:** Sayılı kartlarda (2–10) Kaggle TEST uçtan uca `%70,6 → %70,6` ve bağımsız `f_deg` `%73,1 → %73,1` ile sıfır kayıp oluştu.
+
+### 15.2 `grup tutarsiz` Durumunda Kapamasız Morfoloji Yedeği (`spades` Kapsama Düzeltmesi)
+- **Sorun:** §8.4 ve §14.1'deki mekanizma deneyinde, `cekirdek.py`'deki `5×5` morfolojik kapamanın bağımsız `playing-cards-master` fotoğraflarında köşe simgesini ana pip'e yapıştırarak `spades` kapsamalarını `%39,0`'a düşürdüğü (`19/19 grup tutarsiz`) gösterilmişti.
+- **Yöntem (yalnızca `train` ve `f_gel` üzerinde seçildi):** `cekirdek.kart_tahmin` içindeki karar akışı `_adaydan_tahmin` yardımcı fonksiyonuna ayrıldı. Normal (`kapama=True`) geçiş `"grup tutarsiz"` döndüğünde, bir kez **`kapama=False`** ile ikinci geçiş (yedek) çalıştırılır. Böylece yıpranmış Kaggle kartlarında kapamanın faydası korunurken, yapışma kaynaklı tutarsız gruplar kurtarılır.
+- **Sonuçlar (§15.1 üzerine eklenen kümülatif sonuçlar):**
+
+| Küme | Grup | Takım Kapsama | Takım Doğruluk | Takım Uçtan Uca | Tam Kart Doğruluk | Tam Kart Uçtan Uca |
+|---|---|---:|---:|---:|---:|---:|
+| **Kaggle VALID** | GENEL (N=260) | %84,2 | %84,5 | **%71,2** (185/260) | %75,0 | **%45,0** (117/260) |
+| **Kaggle TEST** | GENEL (N=260) | %77,3 | %86,1 | **%66,5** (173/260) | %69,3 | **%44,2** (115/260) |
+| **Bağımsız `f_deg`** | GENEL (N=156) | **%82,1** | **%98,4** (126/128) | **%80,8** (126/156) | %69,5 | **%46,8** (73/156) |
+| **Bağımsız `f_deg`** | Sayılı (N=108) | **%96,3** | **%100,0** (104/104) | **%96,3** (104/108) | %67,1 | **%52,8** (57/108) |
+| **Bağımsız `f_deg`** | `spades` (N=41) | **%80,5** *(önceki: %39,0)* | **%100,0** (33/33) | **%80,5** (33/41) | %80,8 | **%51,2** (21/41) |
