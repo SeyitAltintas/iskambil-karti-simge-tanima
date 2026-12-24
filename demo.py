@@ -26,10 +26,12 @@ def aciklama_olustur(t_tah, t_ned, r_tah, r_ned, r_det):
         ">=2 blob": f"Birden fazla simgenin rengi ve şekli incelendi → {t_tr}",
         ">=2 blob (kapamasiz)": f"Kapamasız geçişte birden fazla simge incelendi → {t_tr}",
         ">=2 blob (resim kose)": f"Resim kartı: merkez figür maskelendi, köşe simgeleri incelendi → {t_tr}",
+        ">=2 blob (dar kose)": f"Resim kartı: dar yan köşe şeridindeki simgeler incelendi → {t_tr}",
         "tek blob": f"Tek büyük simgenin rengi ve şekli incelendi → {t_tr}",
         "merkez as": f"Kart merkezindeki tek büyük As simgesi incelendi → {t_tr}",
         "tek blob (kapamasiz)": f"Kapamasız geçişte tek büyük simge incelendi → {t_tr}",
         "tek blob (resim kose)": f"Resim kartı: merkez maskelendi, tek simge incelendi → {t_tr}",
+        "tek blob (dar kose)": f"Resim kartı: dar yan köşe şeridinde tek simge incelendi → {t_tr}",
         "aday yok": "Takım için yeterli simge bulunamadı → Takım emin değil",
         "grup tutarsiz": "Bulunan simgeler birbirinden çok farklı → Takım emin değil",
         "tek blob (sart saglanmadi)": "Tek simge güvenilir bulunmadı → Takım emin değil",
@@ -60,7 +62,10 @@ def gorsel_konturlari_sec(im224, t_ned, r_tah, r_det):
     filtreli = ck.aday_filtrele(ham_aday)
 
     if r_tah == "RESIM":
-        secilen = ck.grup_sec(ck.merkez_disi_filtre(filtreli, ck.ESIKLER["RESIM_MERKEZ_PAY"]))
+        if "dar kose" in t_ned:
+            secilen = ck.grup_sec(ck.yan_serit_filtre(filtreli, ck.ESIKLER["RESIM_YAN_SERIT"]))
+        else:
+            secilen = ck.grup_sec(ck.merkez_disi_filtre(filtreli, ck.ESIKLER["RESIM_MERKEZ_PAY"]))
     elif r_tah == "A" and r_det.get("as_konturu") is not None:
         secilen = [r_det["as_konturu"]]
     else:

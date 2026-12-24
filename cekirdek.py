@@ -32,7 +32,7 @@ ESIKLER = dict(
     # Güven kontrolü ve resim kartı merkez payı
     GRUP_MIN_BLOB=2, GRUP_ALAN_CV=0.225, GRUP_SOL_STD=0.06,
     TEK_BLOB_KABUL=True, TEK_ALAN_MIN=2500, TEK_SOL_MIN=0.80,
-    RESIM_MERKEZ_PAY=50,
+    RESIM_MERKEZ_PAY=50, RESIM_YAN_SERIT=40,
 )
 ESIKLER_DONDURULDU = dict(ESIKLER)
 
@@ -257,6 +257,17 @@ def merkez_disi_filtre(adaylar, pay, boyut=224):
     return temiz
 
 
+def yan_serit_filtre(adaylar, serit, boyut=224):
+    """Yalnızca kartın en sol ve en sağ kenar şeridindeki (köşe bandı) adayları bırakır."""
+    temiz = []
+    for kontur in adaylar:
+        x, _, w, _ = cv2.boundingRect(kontur)
+        cx = x + w / 2.0
+        if cx < serit or cx > boyut - serit:
+            temiz.append(kontur)
+    return temiz
+
+
 def takim_oyla(ozellikler):
     """Renk ve 3'lü şekil oylamasıyla 4 takımdan birini seçer."""
     esik = ESIKLER
@@ -320,7 +331,11 @@ def kart_tahmin(img224, resim_karti=False, as_konturu=None):
     if resim_karti:
         adaylar = aday_filtrele(adaylari_bul(img224, kapama=False)[1])
         dis_adaylar = merkez_disi_filtre(adaylar, ESIKLER["RESIM_MERKEZ_PAY"])
-        return _adaydan_tahmin(img224, dis_adaylar, ek=" (resim kose)")
+        takim, neden = _adaydan_tahmin(img224, dis_adaylar, ek=" (resim kose)")
+        if takim == "emin degil":
+            dar_adaylar = yan_serit_filtre(adaylar, ESIKLER["RESIM_YAN_SERIT"])
+            return _adaydan_tahmin(img224, dar_adaylar, ek=" (dar kose)")
+        return takim, neden
 
     adaylar = aday_filtrele(adaylari_bul(img224, kapama=True)[1])
     takim, neden = _adaydan_tahmin(img224, adaylar)
