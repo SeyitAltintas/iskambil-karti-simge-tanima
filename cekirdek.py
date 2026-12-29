@@ -350,7 +350,7 @@ def kart_tahmin(img224, resim_karti=False, as_konturu=None):
 # =====================================================================
 def koseleri_sirala(noktalar):
     """4 köşe noktasını [sol-üst, sağ-üst, sağ-alt, sol-alt] ve dikey hizada sıralar."""
-    pts = np.array(noktalar, dtype=np.float32).reshape(4, 2)
+    pts = np.array(noktalar, dtype=np.float32).reshape(4, 2) #Noktaları düzgün bir tabloya çevirir: 4 satır 2 sütun 
     toplam = pts.sum(axis=1)
     fark = np.diff(pts, axis=1).reshape(-1)
     sirali = np.array([

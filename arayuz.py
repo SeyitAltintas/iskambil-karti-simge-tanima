@@ -1,12 +1,3 @@
-"""
-İskambil Kartı Simge ve Rütbe Tanıma — Sade Masaüstü Arayüzü
-============================================================
-Komut satırına dosya yolu yazmadan, tek tıkla kart resmi seçip
-takım + rütbe tespiti yapmak için kullanılır.
-
-Çalıştırma:
-    python arayuz.py
-"""
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox
