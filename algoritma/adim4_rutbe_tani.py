@@ -6,9 +6,9 @@ Akış sırası: rutbe_adaylari_bul -> merkez_kenar_yogunlugu / tek_merkez_as_bu
 """
 import numpy as np
 import cv2
-from adim0_ayarlar import esik_kontrol, kart_bulma_kontrol
-from adim2_simge_bul import adaylari_bul, aday_filtrele, grup_sec
-from adim3_takim_tani import kart_tahmin
+from algoritma.adim0_ayarlar import esik_kontrol, kart_bulma_kontrol
+from algoritma.adim2_simge_bul import adaylari_bul, aday_filtrele, grup_sec
+from algoritma.adim3_takim_tani import kart_tahmin
 
 RANK_ETIKET = {
     "ace": "A", "two": "2", "three": "3", "four": "4", "five": "5",

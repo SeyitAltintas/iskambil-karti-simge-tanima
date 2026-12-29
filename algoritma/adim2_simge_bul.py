@@ -5,7 +5,7 @@ Akış sırası: adaylari_bul -> aday_filtrele -> (merkez_disi / yan_serit) -> g
 """
 import numpy as np
 import cv2
-from adim0_ayarlar import ESIKLER
+from algoritma.adim0_ayarlar import ESIKLER
 
 
 def adaylari_bul(img, kapama=True):

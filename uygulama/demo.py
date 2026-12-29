@@ -2,16 +2,19 @@
 İskambil Kartı Simge ve Rütbe Tanıma — Tek Kart Görsel Demo CLI
 ===============================================================
 Kullanım:
-    python demo.py "C:\\Users\\seyit\\Desktop\\kendi_kartlarim\\clubs\\clubs_1.jpg"
-    python demo.py "playing-cards-master\\img\\cards-[H7]-002.jpg" --kes
-    python demo.py "playing-cards-master\\img\\cards-[S7]-002.jpg" --kes --debug
+    python uygulama/demo.py "playing-cards-master\\img\\cards-[S7]-002.jpg" --debug
 """
+import os
 import sys
+
+PROJE_KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJE_KOK not in sys.path:
+    sys.path.insert(0, PROJE_KOK)
+
 import numpy as np
 import cv2
 import matplotlib.pyplot as plt
-import cekirdek as ck
-import rutbe as rb
+import algoritma as alg
 
 TAKIM_TR = {"hearts": "Kupa", "diamonds": "Karo", "spades": "Maça", "clubs": "Sinek"}
 
@@ -58,18 +61,18 @@ def aciklama_olustur(t_tah, t_ned, r_tah, r_ned, r_det):
 def gorsel_konturlari_sec(im224, t_ned, r_tah, r_det):
     """Kararda kullanılan HSV maskesini ve yeşil çizilecek konturları döndürür."""
     kapama = (r_tah != "RESIM") and ("kapamasiz" not in t_ned)
-    maske, ham_aday = ck.adaylari_bul(im224, kapama=kapama)
-    filtreli = ck.aday_filtrele(ham_aday)
+    maske, ham_aday = alg.adaylari_bul(im224, kapama=kapama)
+    filtreli = alg.aday_filtrele(ham_aday)
 
     if r_tah == "RESIM":
         if "dar kose" in t_ned:
-            secilen = ck.grup_sec(ck.yan_serit_filtre(filtreli, ck.ESIKLER["RESIM_YAN_SERIT"]))
+            secilen = alg.grup_sec(alg.yan_serit_filtre(filtreli, alg.ESIKLER["RESIM_YAN_SERIT"]))
         else:
-            secilen = ck.grup_sec(ck.merkez_disi_filtre(filtreli, ck.ESIKLER["RESIM_MERKEZ_PAY"]))
+            secilen = alg.grup_sec(alg.merkez_disi_filtre(filtreli, alg.ESIKLER["RESIM_MERKEZ_PAY"]))
     elif r_tah == "A" and r_det.get("as_konturu") is not None:
         secilen = [r_det["as_konturu"]]
     else:
-        secilen = rb.kose_ayikla(ck.grup_sec(rb.rutbe_adaylari_bul(im224)[1]))
+        secilen = alg.kose_ayikla(alg.grup_sec(alg.rutbe_adaylari_bul(im224)[1]))
     return maske, secilen
 
 
@@ -89,7 +92,7 @@ def goster_ozet(cizim, tam_yazi, t_cumle, r_cumle):
 
 def goster_debug(im224, cizim, maske, secilen, tam_yazi, t_tah, t_ned, r_tah, r_ned, r_det):
     """Sunum ve hata ayıklama için 4 panelli adım adım görsel özet çizer."""
-    ayar = rb.ESIKLER_RUTBE
+    ayar = alg.ESIKLER_RUTBE
     pay = ayar["MERKEZ_PAY_PX"]
     gri = cv2.bilateralFilter(cv2.cvtColor(im224, cv2.COLOR_BGR2GRAY), ayar["BILAT_D"], ayar["BILAT_SIGMA"], ayar["BILAT_SIGMA"])
     kenar = cv2.Canny(gri, ayar["CANNY_ALT"], ayar["CANNY_UST"])
@@ -97,7 +100,7 @@ def goster_debug(im224, cizim, maske, secilen, tam_yazi, t_tah, t_ned, r_tah, r_
     fig, ax = plt.subplots(2, 2, figsize=(9.5, 8.8))
     ax[0, 0].imshow(cv2.cvtColor(cizim, cv2.COLOR_BGR2RGB))
     if r_tah == "RESIM":
-        mp = ck.ESIKLER["RESIM_MERKEZ_PAY"]
+        mp = alg.ESIKLER["RESIM_MERKEZ_PAY"]
         ax[0, 0].add_patch(plt.Rectangle((mp, mp), 224 - 2 * mp, 224 - 2 * mp, fill=False, edgecolor="red", ls="--", lw=1.5))
     ax[0, 0].set_title(f"1) Seçilen Simgeler (n={len(secilen)})")
 
@@ -118,7 +121,7 @@ def goster_debug(im224, cizim, maske, secilen, tam_yazi, t_tah, t_ned, r_tah, r_
     ]
     if secilen:
         hsv = cv2.cvtColor(im224, cv2.COLOR_BGR2HSV)
-        medyan = dict(zip(ck.OZ_ADLARI, np.median([ck.blob_ozellik(c, im224, hsv) for c in secilen], axis=0)))
+        medyan = dict(zip(alg.OZ_ADLARI, np.median([alg.blob_ozellik(c, im224, hsv) for c in secilen], axis=0)))
         satirlar.append("Medyan Blob Özellikleri:")
         for ad in ("alan", "solidity", "kirmizi_oran", "hu3", "tepe_say", "dikdortgen", "kusur_say", "cevre_oran", "kose"):
             satirlar.append(f"  {ad:13s}: {medyan[ad]:.3f}")
@@ -133,24 +136,25 @@ def goster_debug(im224, cizim, maske, secilen, tam_yazi, t_tah, t_ned, r_tah, r_
     plt.show()
 
 
-def main():
+def main(argv=None):
     """Komut satırı giriş noktası."""
-    if len(sys.argv) < 2:
-        sys.exit("Kullanım: python demo.py <resim_yolu> [--kes] [--debug]")
+    args = sys.argv[1:] if argv is None else list(argv)
+    if not args:
+        sys.exit("Kullanım: python uygulama/demo.py <resim_yolu> [--kes] [--debug]")
 
-    img = ck.oku(sys.argv[1])
+    img = alg.oku(args[0])
     if img is None:
         sys.exit("Görsel okunamadı.")
 
-    im224, onisleme_modu = ck.hazirla_224(img, zorla_kes=("--kes" in sys.argv))
-    t_tah, t_ned, r_tah, r_ned, r_det = rb.tam_kart_tahmin(im224)
+    im224, onisleme_modu = alg.hazirla_224(img, zorla_kes=("--kes" in args))
+    t_tah, t_ned, r_tah, r_ned, r_det = alg.tam_kart_tahmin(im224)
     tam_yazi, t_cumle, r_cumle = aciklama_olustur(t_tah, t_ned, r_tah, r_ned, r_det)
     print(f"Tahmin: {tam_yazi}  [{onisleme_modu}]\n  {t_cumle}\n  {r_cumle}")
 
     maske, secilen = gorsel_konturlari_sec(im224, t_ned, r_tah, r_det)
     cizim = cv2.drawContours(im224.copy(), secilen, -1, (0, 255, 0), 2)
 
-    if "--debug" in sys.argv:
+    if "--debug" in args:
         goster_debug(im224, cizim, maske, secilen, tam_yazi, t_tah, t_ned, r_tah, r_ned, r_det)
     else:
         goster_ozet(cizim, tam_yazi, t_cumle, r_cumle)

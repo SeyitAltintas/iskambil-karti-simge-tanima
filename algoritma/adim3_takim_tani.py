@@ -5,8 +5,8 @@ Akış sırası: kart_tahmin -> _adaydan_tahmin -> blob_ozellik (radyal_profil, 
 """
 import numpy as np
 import cv2
-from adim0_ayarlar import ESIKLER, OZ_ADLARI
-from adim2_simge_bul import adaylari_bul, aday_filtrele, merkez_disi_filtre, yan_serit_filtre, grup_sec
+from algoritma.adim0_ayarlar import ESIKLER, OZ_ADLARI
+from algoritma.adim2_simge_bul import adaylari_bul, aday_filtrele, merkez_disi_filtre, yan_serit_filtre, grup_sec
 
 
 def radyal_profil(kontur, nokta_sayisi=120, pencere=5):

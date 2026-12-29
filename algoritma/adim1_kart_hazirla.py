@@ -6,7 +6,7 @@ Akış sırası: oku -> hazirla_224 -> (kart_kontur_bul / kart_kontur_bul_kenar)
 """
 import numpy as np
 import cv2
-from adim0_ayarlar import KART_BULMA
+from algoritma.adim0_ayarlar import KART_BULMA
 
 
 def oku(yol):

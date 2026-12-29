@@ -10,16 +10,16 @@
 ## Kurulum ve Çalıştırma
 
 ```bash
-pip install -r requirements.txt
+pip install opencv-python numpy matplotlib pillow
 
 # 1) Sade masaüstü arayüzü (tek tıkla kart seç, otomatik kes + tanı + 4 panelli Debug):
-python arayuz.py
+python baslat.py
 
 # 2) Komut satırından tek kart deneme:
-python demo.py "playing-cards-master\img\cards-[S7]-002.jpg" --debug
+python baslat.py "playing-cards-master\img\cards-[S7]-002.jpg" --debug
 
 # 3) Tüm veri setlerinde toplu doğruluk raporu (VALID, TEST, bağımsız telefon seti):
-python deneyler.py
+python baslat.py --test
 ```
 
 ---
@@ -28,17 +28,20 @@ python deneyler.py
 
 ```
 .
-├── adim0_ayarlar.py          # Sabitler ve dondurulmuş eşikler (ESIKLER, KART_BULMA)
-├── adim1_kart_hazirla.py     # Resmi oku, kartı bul (Otsu / Canny yedeği) ve 224×224 düzleştir
-├── adim2_simge_bul.py        # HSV kırmızı+koyu maske, filtreleme ve benzer alanlı grup seçimi
-├── adim3_takim_tani.py       # 9 dönmeye dayanıklı özellik, güven kontrolü ve 3'lü takım oylama
-├── adim4_rutbe_tani.py       # Bilateral+Canny (RESİM), merkez tek pip (As), pip sayımı (2..10)
-├── arayuz.py                 # Dosya seçme butonlu sade masaüstü arayüzü (Tkinter)
-├── demo.py                   # Tek kart CLI ve 4 panelli Debug görselleştirmesi
-├── deneyler.py / .ipynb      # Toplu değerlendirme (VALID, TEST, bağımsız f_deg)
-├── cekirdek.py / rutbe.py    # Uyumluluk çatı modülleri
-├── requirements.txt
-└── ciktilar/                 # Değerlendirme grafikleri (v3_gelisim_ozeti.png vb.) ve ham sonuçlar
+├── baslat.py                       # Tek giriş noktası (arayüz, --test veya tek kart CLI)
+├── algoritma/                      # Klasik görüntü işleme çekirdeği (çalışma sırasıyla 0 → 4)
+│   ├── __init__.py                 # Tek çatıdan dışa aktarım
+│   ├── adim0_ayarlar.py            # Sabitler ve dondurulmuş eşikler (ESIKLER, KART_BULMA)
+│   ├── adim1_kart_hazirla.py       # Resmi oku, kartı bul (Otsu / Canny) ve 224×224 düzleştir
+│   ├── adim2_simge_bul.py          # HSV kırmızı+koyu maske, filtreleme ve benzer alanlı grup seçimi
+│   ├── adim3_takim_tani.py         # 9 dönmeye dayanıklı özellik, güven kontrolü ve 3'lü oylama
+│   └── adim4_rutbe_tani.py         # Bilateral+Canny (RESİM), merkez As ve pip sayımı (2..10)
+├── uygulama/                       # Kullanıcı arayüzü, CLI demo ve toplu deneyler
+│   ├── arayuz.py                   # Dosya seçme butonlu sade masaüstü arayüzü (Tkinter)
+│   ├── demo.py                     # Tek kart CLI ve 4 panelli Debug görselleştirmesi
+│   └── deneyler.py                 # Toplu değerlendirme (VALID, TEST, bağımsız f_deg)
+├── ciktilar/                       # Değerlendirme grafikleri (v3_gelisim_ozeti.png vb.) ve ham sonuçlar
+└── README.md
 ```
 
 ---

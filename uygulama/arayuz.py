@@ -1,11 +1,17 @@
+"""Dosya seçme butonlu sade masaüstü arayüzü (Tkinter)."""
 import os
+import sys
+
+PROJE_KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJE_KOK not in sys.path:
+    sys.path.insert(0, PROJE_KOK)
+
 import tkinter as tk
 from tkinter import filedialog, messagebox
 import cv2
 from PIL import Image, ImageTk
-import cekirdek as ck
-import rutbe as rb
-import demo
+from algoritma import oku, hazirla_224, tam_kart_tahmin
+from uygulama import demo
 
 
 class KartTanimaArayuzu:
@@ -69,13 +75,13 @@ class KartTanimaArayuzu:
     def yeniden_tani(self):
         if not self.secili_yol:
             return
-        img = ck.oku(self.secili_yol)
+        img = oku(self.secili_yol)
         if img is None:
             messagebox.showerror("Hata", "Seçilen görsel okunamadı.")
             return
 
-        im224, onisleme_modu = ck.hazirla_224(img)
-        t_tah, t_ned, r_tah, r_ned, r_det = rb.tam_kart_tahmin(im224)
+        im224, onisleme_modu = hazirla_224(img)
+        t_tah, t_ned, r_tah, r_ned, r_det = tam_kart_tahmin(im224)
         tam_yazi, t_cumle, r_cumle = demo.aciklama_olustur(t_tah, t_ned, r_tah, r_ned, r_det)
 
         maske, secilen = demo.gorsel_konturlari_sec(im224, t_ned, r_tah, r_det)
