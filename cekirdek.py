@@ -34,6 +34,7 @@ ESIKLER = dict(
     TEK_BLOB_KABUL=True, TEK_ALAN_MIN=2500, TEK_SOL_MIN=0.80,
     RESIM_MERKEZ_PAY=50, RESIM_YAN_SERIT=40,
 )
+# Eşikleri kilitle (testte hile/değişiklik olmasın)
 ESIKLER_DONDURULDU = dict(ESIKLER)
 
 KART_BULMA = dict(
@@ -98,19 +99,26 @@ def rank_grubu(rank):
 def adaylari_bul(img, kapama=True):
     """HSV kırmızı ve uyarlamalı koyu maskelerini birleştirip aday konturları çıkarır."""
     esik = ESIKLER
+    # Resmi renk (H), canlılık (S), parlaklık (V) diye 3'e böl
     h_kanal, s_kanal, v_kanal = cv2.split(cv2.cvtColor(img, cv2.COLOR_BGR2HSV))
 
+    # Kırmızı yerleri beyaz (255), gerisini siyah (0) yap
     kirmizi_ton = (h_kanal <= esik["KIRMIZI_H1"]) | (h_kanal >= esik["KIRMIZI_H2"])
     kirmizi_maske = (kirmizi_ton & (s_kanal >= esik["KIRMIZI_S"]) & (v_kanal >= esik["KIRMIZI_V"])).astype(np.uint8) * 255
 
+    # Siyah/koyu yerleri beyaz (255) yap
     koyu_esik = int(np.clip(esik["KOYU_ORAN"] * np.median(v_kanal), esik["KOYU_V"], esik["KOYU_V_MAX"]))
     koyu_maske = (v_kanal <= koyu_esik).astype(np.uint8) * 255
 
+    # Kırmızı ve siyahı tek maskede birleştir
     maske = cv2.bitwise_or(kirmizi_maske, koyu_maske)
     if kapama:
+        # İçteki siyah delikleri kapat (yakın simgeler yapışmasın diye bazen kapalı)
         maske = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    # Dıştaki beyaz tozları sil
     maske = cv2.morphologyEx(maske, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
+    # Beyaz şekillerin dış sınırlarını ve iç deliklerini çiz
     konturlar, hiyerarsi = cv2.findContours(maske, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
     yukseklik, genislik = img.shape[:2]
     sonuc = []
@@ -140,15 +148,19 @@ def aday_filtrele(konturlar, boyut=224):
     pay = esik["KENAR_PAYI"]
     adaylar = []
     for kontur in konturlar:
+        # 1) Çok küçük tozları ve dev şekilleri at
         alan = cv2.contourArea(kontur)
         if not (esik["ALAN_MIN"] <= alan <= esik["ALAN_MAX"]):
             continue
+        # 2) Kenara yapışık gölge/masa artığını at
         x, y, w, h = cv2.boundingRect(kontur)
         if x <= pay or y <= pay or x + w >= boyut - pay or y + h >= boyut - pay:
             continue
+        # 3) Çok ince-uzun çizgileri at
         en_boy = max(w, h) / max(1, min(w, h))
         if en_boy > esik["EN_BOY_MAX"]:
             continue
+        # 4) İçi boş 7, J, K gibi harfleri at (doluluk >= %70)
         hull_alan = cv2.contourArea(cv2.convexHull(kontur))
         if hull_alan > 0 and (alan / hull_alan) >= esik["SOLIDITY_MIN"]:
             adaylar.append(kontur)
@@ -163,6 +175,7 @@ def grup_sec(adaylar):
     en_iyi_indeksler = None
     en_iyi_skor = -1.0
 
+    # Aynı boydaki şekilleri grupla; en yüksek (adet² × alan) puanlı ana grubu seç
     for referans_alan in alanlar:
         benzerler = np.where(np.abs(alanlar - referans_alan) <= ESIKLER["ALAN_TOLERANS"] * referans_alan)[0]
         skor = (len(benzerler) ** 2) * alanlar[benzerler].mean()
@@ -220,27 +233,33 @@ def blob_ozellik(kontur, img, hsv):
     cevre = cv2.arcLength(kontur, True)
     hull = cv2.convexHull(kontur)
 
+    # Doluluk, köşe sayısı (Sinek çok) ve çevre oranı (Sinek uzun)
     solidity = alan / max(1.0, cv2.contourArea(hull))
     kose = len(cv2.approxPolyDP(kontur, 0.02 * cevre, True))
     cevre_oran = cevre / max(1.0, cv2.arcLength(hull, True))
 
+    # İçe çentik sayısı: Sinek 4+, Maça 2
     hull_idx = cv2.convexHull(kontur, returnPoints=False)
     kusurlar = cv2.convexityDefects(kontur, hull_idx) if len(hull_idx) > 3 else None
     derinlikler = list(kusurlar.reshape(-1, 4)[:, 3] / 256.0 / np.sqrt(alan)) if kusurlar is not None else []
     kusur_say = sum(1 for d in derinlikler if d > esik["DEFECT_DERIN"])
 
+    # Kutu doluluğu: Karo daha dolu
     (_, _), (w, h), _ = cv2.minAreaRect(kontur)
     dikdortgen = alan / max(1.0, w * h)
 
+    # Simetri ölçüsü: Karo simetrik, Kupa değil
     hu2 = cv2.HuMoments(cv2.moments(kontur)).flatten()[2]
     hu3 = -np.sign(hu2) * np.log10(abs(hu2) + 1e-12)
 
+    # Simge kırmızı mı siyah mı?
     blob_maske = np.zeros(img.shape[:2], np.uint8)
     cv2.drawContours(blob_maske, [kontur], -1, 255, -1)
     h_ic = hsv[:, :, 0][blob_maske > 0]
     s_ic = hsv[:, :, 1][blob_maske > 0]
     kirmizi_oran = np.mean(((h_ic <= esik["KIRMIZI_H1"]) | (h_ic >= esik["KIRMIZI_H2"])) & (s_ic >= esik["KIRMIZI_S"]))
 
+    # Sivri tepe sayısı: Karo 4, Kupa 3
     tepe_say = len(tepe_bul(radyal_profil(kontur)))
     return [alan, solidity, kose, kusur_say, kirmizi_oran, tepe_say, cevre_oran, dikdortgen, hu3]
 
@@ -271,7 +290,9 @@ def yan_serit_filtre(adaylar, serit, boyut=224):
 def takim_oyla(ozellikler):
     """Renk ve 3'lü şekil oylamasıyla 4 takımdan birini seçer."""
     esik = ESIKLER
+    # True=1, False=0 şeklinde 3 özellikten oy topla
     if ozellikler["kirmizi_oran"] >= esik["RENK_KIRMIZI_ORAN"]:
+        # Kırmızı: 1+ oy -> Karo, yoksa Kupa
         karo_oyu = (
             int(ozellikler["hu3"] > esik["DM_HU3"])
             + int(ozellikler["tepe_say"] > esik["DM_TEPE"])
@@ -279,6 +300,7 @@ def takim_oyla(ozellikler):
         )
         return "diamonds" if karo_oyu >= esik["DM_MIN_OY"] else "hearts"
 
+    # Siyah: 2+ oy -> Sinek, yoksa Maça
     sinek_oyu = (
         int(ozellikler["kusur_say"] > esik["SC_KUSUR_SAY"])
         + int(ozellikler["cevre_oran"] > esik["SC_CEVRE_ORAN"])
@@ -298,11 +320,13 @@ def _adaydan_tahmin(img224, adaylar, ek=""):
     hsv = cv2.cvtColor(img224, cv2.COLOR_BGR2HSV)
     ozellik_matrisi = np.array([blob_ozellik(c, img224, hsv) for c in secilen])
 
+    # Simgeler birbirine benziyor mu? (medyan al ki 1 bozuk şekil sonucu bozmasın)
     n_blob = len(secilen)
     alan_cv = ozellik_matrisi[:, 0].std() / ozellik_matrisi[:, 0].mean()
     sol_std = ozellik_matrisi[:, 1].std()
     medyan_oz = dict(zip(OZ_ADLARI, np.median(ozellik_matrisi, axis=0)))
 
+    # Grup tutarsızsa yanlış atma, 'emin degil' de
     if n_blob >= esik["GRUP_MIN_BLOB"]:
         if alan_cv > esik["GRUP_ALAN_CV"] or sol_std > esik["GRUP_SOL_STD"]:
             return "emin degil", "grup tutarsiz"
@@ -323,20 +347,24 @@ def _adaydan_tahmin(img224, adaylar, ek=""):
 
 def kart_tahmin(img224, resim_karti=False, as_konturu=None):
     """224x224 kart görüntüsünden takım tahmini ve karar kaynağını döndürür."""
+    # 1. Kapı (As): ortadaki tek As simgesinden direkt takım oku
     if as_konturu is not None:
         hsv = cv2.cvtColor(img224, cv2.COLOR_BGR2HSV)
         ozellikler = dict(zip(OZ_ADLARI, blob_ozellik(as_konturu, img224, hsv)))
         return takim_oyla(ozellikler), "merkez as"
 
+    # 2. Kapı (Resim J/Q/K): ortadaki figürü kapat, köşelere bak
     if resim_karti:
         adaylar = aday_filtrele(adaylari_bul(img224, kapama=False)[1])
         dis_adaylar = merkez_disi_filtre(adaylar, ESIKLER["RESIM_MERKEZ_PAY"])
         takim, neden = _adaydan_tahmin(img224, dis_adaylar, ek=" (resim kose)")
+        # Olmazsa sadece en sol/sağ dar şeride bak
         if takim == "emin degil":
             dar_adaylar = yan_serit_filtre(adaylar, ESIKLER["RESIM_YAN_SERIT"])
             return _adaydan_tahmin(img224, dar_adaylar, ek=" (dar kose)")
         return takim, neden
 
+    # 3. Kapı (Sayılı 2..10): kapamalı dene, tutarsızsa kapamasız dene
     adaylar = aday_filtrele(adaylari_bul(img224, kapama=True)[1])
     takim, neden = _adaydan_tahmin(img224, adaylar)
     if neden == "grup tutarsiz":
@@ -380,11 +408,13 @@ def kart_kontur_bul(kucuk, min_alan_oran, max_alan_oran, kapama_boyut, acma_boyu
     """Beyazlık skoru (V - 2*S) ve Otsu eşikleme ile kartın dış konturunu bulur."""
     yukseklik, genislik = kucuk.shape[:2]
     hsv = cv2.cvtColor(kucuk, cv2.COLOR_BGR2HSV)
+    # Beyaz kart parlar, renkli masa kararır (V - 2*S)
     beyazlik = np.clip(
         hsv[:, :, 2].astype(np.float32) - KART_BULMA["BEYAZLIK_K_S"] * hsv[:, :, 1].astype(np.float32),
         0, 255,
     ).astype(np.uint8)
 
+    # Siyah-beyaz yap; CLOSE delikleri kapatır, OPEN tozları siler
     _, ikili = cv2.threshold(cv2.GaussianBlur(beyazlik, (5, 5), 0), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     ikili = cv2.morphologyEx(ikili, cv2.MORPH_CLOSE, np.ones((kapama_boyut, kapama_boyut), np.uint8))
     ikili = cv2.morphologyEx(ikili, cv2.MORPH_OPEN, np.ones((acma_boyut, acma_boyut), np.uint8))
@@ -442,6 +472,7 @@ def hazirla_224(img, zorla_kes=False):
     else:
         kucuk = img.copy()
 
+    # Önce Otsu ile bul; beyaz masada bulamazsa Canny dene; yine yoksa zaten kesilmiştir
     kontur = kart_kontur_bul(kucuk, ayar["ALAN_MIN_ORAN"], ayar["ALAN_MAX_ORAN"], ayar["MORF_KAPAMA_1"], ayar["MORF_ACMA_1"])
     mod = "Otomatik kesildi (Otsu)"
     if kontur is None:
@@ -450,6 +481,7 @@ def hazirla_224(img, zorla_kes=False):
     if kontur is None:
         return kucult_dolgulu_224(img), "Doğrudan küçültüldü (arka plan yok)"
 
+    # Eğik kartı 4 köşesinden tutup 224x224 düz kare yap
     hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
     kesilmis = cv2.warpPerspective(kucuk, cv2.getPerspectiveTransform(dort_kose_bul(kontur), hedef), (224, 224))
 
