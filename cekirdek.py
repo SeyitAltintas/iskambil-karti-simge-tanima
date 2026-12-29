@@ -1,13 +1,11 @@
 """
 İskambil Kartı Simge Tanıma — Çekirdek Çatı Modülü
 ==================================================
-Algoritma öğrenme ve okuma kolaylığı için çalışma sırasına göre 4 dosyaya ayrılmıştır:
     1) adim0_ayarlar.py       — Sabitler ve dondurulmuş eşikler
     2) adim1_kart_hazirla.py  — Resmi oku, kartı bul, 224x224 düzleştir
     3) adim2_simge_bul.py     — HSV maske, filtreleme, grup seçimi
     4) adim3_takim_tani.py    — 9 özellik, güven kontrolü, takım oylama
 
-Bu dosya mevcut tüm `import cekirdek` çağrılarının sorunsuz çalışması için hepsini dışa aktarır.
 """
 from adim0_ayarlar import (
     TAKIMLAR, RESIM_KARTLARI, OZ_ADLARI,

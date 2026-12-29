@@ -28,9 +28,17 @@ def kucult_dolgulu_224(img):
     return tuval
 
 
+def _en_buyuk_kontur(maske, min_alan_oran, max_alan_oran):
+    """Maskedeki alan aralığına uyan en büyük dış konturu döndürür."""
+    yukseklik, genislik = maske.shape[:2]
+    toplam_alan = yukseklik * genislik
+    konturlar, _ = cv2.findContours(maske, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    adaylar = [c for c in konturlar if min_alan_oran * toplam_alan <= cv2.contourArea(c) <= max_alan_oran * toplam_alan]
+    return max(adaylar, key=cv2.contourArea) if adaylar else None
+
+
 def kart_kontur_bul(kucuk, min_alan_oran, max_alan_oran, kapama_boyut, acma_boyut):
     """Beyazlık skoru (V - 2*S) ve Otsu eşikleme ile kartın dış konturunu bulur."""
-    yukseklik, genislik = kucuk.shape[:2]
     hsv = cv2.cvtColor(kucuk, cv2.COLOR_BGR2HSV)
     # Beyaz kart parlar, renkli masa kararır (V - 2*S)
     beyazlik = np.clip(
@@ -42,26 +50,17 @@ def kart_kontur_bul(kucuk, min_alan_oran, max_alan_oran, kapama_boyut, acma_boyu
     _, ikili = cv2.threshold(cv2.GaussianBlur(beyazlik, (5, 5), 0), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     ikili = cv2.morphologyEx(ikili, cv2.MORPH_CLOSE, np.ones((kapama_boyut, kapama_boyut), np.uint8))
     ikili = cv2.morphologyEx(ikili, cv2.MORPH_OPEN, np.ones((acma_boyut, acma_boyut), np.uint8))
-
-    konturlar, _ = cv2.findContours(ikili, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    toplam_alan = yukseklik * genislik
-    adaylar = [c for c in konturlar if min_alan_oran * toplam_alan <= cv2.contourArea(c) <= max_alan_oran * toplam_alan]
-    return max(adaylar, key=cv2.contourArea) if adaylar else None
+    return _en_buyuk_kontur(ikili, min_alan_oran, max_alan_oran)
 
 
 def kart_kontur_bul_kenar(kucuk, min_alan_oran, max_alan_oran):
     """Açık renkli zeminde Otsu başarısız olduğunda Canny kenar + kapama ile kart sınırını bulur."""
     ayar = KART_BULMA
-    yukseklik, genislik = kucuk.shape[:2]
     gri = cv2.GaussianBlur(cv2.cvtColor(kucuk, cv2.COLOR_BGR2GRAY), (5, 5), 0)
     kenar = cv2.Canny(gri, ayar["KENAR_CANNY_ALT"], ayar["KENAR_CANNY_UST"])
     kenar = cv2.morphologyEx(kenar, cv2.MORPH_CLOSE, np.ones((ayar["KENAR_KAPAMA"], ayar["KENAR_KAPAMA"]), np.uint8))
     kenar = cv2.dilate(kenar, np.ones((3, 3), np.uint8))
-
-    konturlar, _ = cv2.findContours(kenar, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    toplam_alan = yukseklik * genislik
-    adaylar = [c for c in konturlar if min_alan_oran * toplam_alan <= cv2.contourArea(c) <= max_alan_oran * toplam_alan]
-    return max(adaylar, key=cv2.contourArea) if adaylar else None
+    return _en_buyuk_kontur(kenar, min_alan_oran, max_alan_oran)
 
 
 def koseleri_sirala(noktalar):
@@ -106,6 +105,13 @@ def kenar_ahsap_orani(img224):
     return float(np.mean(ahsap[kenar_maske]))
 
 
+def _duzlestir_224(img, kontur):
+    """Bulunan kart konturunun 4 köşesini warpPerspective ile 224x224 düz kareye gerdirir."""
+    hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
+    matris = cv2.getPerspectiveTransform(dort_kose_bul(kontur), hedef)
+    return cv2.warpPerspective(img, matris, (224, 224))
+
+
 def hazirla_224(img, zorla_kes=False):
     """Kartın kesilmeye ihtiyacı olup olmadığını otomatik anlar; (img224, mod_etiketi) döndürür."""
     if not zorla_kes and img.shape[0] == 224 and img.shape[1] == 224:
@@ -130,13 +136,12 @@ def hazirla_224(img, zorla_kes=False):
         return kucult_dolgulu_224(img), "Doğrudan küçültüldü (arka plan yok)"
 
     # Eğik kartı 4 köşesinden tutup 224x224 düz kare yap
-    hedef = np.array([[0, 0], [223, 0], [223, 223], [0, 223]], dtype=np.float32)
-    kesilmis = cv2.warpPerspective(kucuk, cv2.getPerspectiveTransform(dort_kose_bul(kontur), hedef), (224, 224))
+    kesilmis = _duzlestir_224(kucuk, kontur)
 
     if ayar["IKI_GECIS"] and kenar_ahsap_orani(kesilmis) > ayar["IKI_GECIS_AHSAP_ESIK"]:
         kontur_2 = kart_kontur_bul(kesilmis, ayar["ALAN_MIN_ORAN_2"], ayar["ALAN_MAX_ORAN_2"], ayar["MORF_KAPAMA_2"], ayar["MORF_ACMA_2"])
         if kontur_2 is not None:
-            kesilmis = cv2.warpPerspective(kesilmis, cv2.getPerspectiveTransform(dort_kose_bul(kontur_2), hedef), (224, 224))
+            kesilmis = _duzlestir_224(kesilmis, kontur_2)
             mod = "Otomatik kesildi (Otsu, 2. geçiş)"
     return kesilmis, mod
 
