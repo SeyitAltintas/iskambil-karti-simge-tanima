@@ -82,7 +82,7 @@ def koseleri_sirala(noktalar):
 
 
 def dort_kose_bul(kontur):
-    """Konturdan kademeli approxPolyDP (gerekirse convexHull veya minAreaRect) ile 4 köşe bulur."""
+    """Konturdan approxPolyDP  ile 4 köşe bulur."""
     for hedef_kontur in (kontur, cv2.convexHull(kontur)):
         cevre = cv2.arcLength(hedef_kontur, True)
         for eps in KART_BULMA["EPS_LIST"]:

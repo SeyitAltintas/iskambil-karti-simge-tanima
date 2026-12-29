@@ -103,7 +103,7 @@ def yan_serit_filtre(adaylar, serit, boyut=224):
 
 
 def grup_sec(adaylar):
-    """Benzer alanlı (±%35) en güçlü tekrar eden simge grubunu (skor = n² × ortalama alan) seçer."""
+    """Benzer alanlı (±%35) en güçlü tekrar eden simge grubunu seçer."""
     if not adaylar:
         return []
     alanlar = np.array([cv2.contourArea(c) for c in adaylar])
