@@ -16,9 +16,7 @@
 
 ---
 
-## 📊 Özet Sonuçlar (Başlangıç → Final v3)
-
-![Başlangıçtan Final v3'e Gelişim Özeti](ciktilar/grafikler/v3_gelisim_ozeti.png)
+## 📊 Özet Sonuçlar (Final v3)
 
 Sistem emin olmadığı kartlarda yanlış tahmin üretmek yerine **`"emin değil"`** diyerek geri çekilir. Tüm eşikler yalnızca eğitim kümesinden seçilip dondurulmuştur:
 
